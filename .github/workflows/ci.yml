@@ -12,7 +12,7 @@ jobs:
   private-data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Look for secrets in the full history
@@ -28,7 +28,7 @@ jobs:
       run:
         working-directory: software/brain
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install uv
         run: pipx install uv==0.11.32
       - name: Install the locked dependencies
@@ -52,8 +52,8 @@ jobs:
       run:
         working-directory: software/brain
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm ci
@@ -68,7 +68,7 @@ jobs:
       run:
         working-directory: software/head-board/host
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install the tools
         run: |
           sudo apt-get update --quiet
@@ -96,7 +96,7 @@ jobs:
         shell: bash
         working-directory: software/head-board
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build for the ESP32-S3
         run: |
           . "$IDF_PATH/export.sh"
