@@ -6,6 +6,8 @@
 # Generated
 build/
 __pycache__/
+.coverage
+.venv/
 node_modules/
 *-backups/
 *.kicad_prl

@@ -10,3 +10,21 @@ repos:
         entry: python scripts/check_private_data.py
         language: system
         pass_filenames: false
+      - id: brain-lint
+        name: brain lint
+        entry: uv run --directory software/brain ruff check .
+        language: system
+        files: ^software/brain/
+        pass_filenames: false
+      - id: brain-format
+        name: brain format
+        entry: uv run --directory software/brain ruff format --check .
+        language: system
+        files: ^software/brain/
+        pass_filenames: false
+      - id: simulator-page
+        name: simulator page
+        entry: npm --prefix software/brain run check
+        language: system
+        files: ^software/brain/.*\.(js|css|html|json)$
+        pass_filenames: false

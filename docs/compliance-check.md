@@ -48,7 +48,7 @@ This check covers the design files: 3D model, board schematics, wiring plan and 
 
 ## To write
 
-The software does not exist yet: S2 and D2 to D8 become its specification. For D4, the software will have to block any sending of images or sounds outside the home, except in an alarm mode turned on deliberately. The light collar can serve as the indicator for D5. The N1 instructions, with their children's version, will be written once the battery and the dock are settled.
+S2 and D2 to D8 are the specification of the software. The [head software](head-software.md) covers part of them, in simulation only. For D4, the software will have to block any sending of images or sounds outside the home, except in an alarm mode turned on deliberately. The light collar can serve as the indicator for D5. The N1 instructions, with their children's version, will be written once the battery and the dock are settled.
 
 ## Compliant in the design files
 

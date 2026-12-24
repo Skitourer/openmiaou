@@ -48,7 +48,7 @@ Ce contrôle porte sur les plans : modèle 3D, schémas des cartes, plan de câb
 
 ## À écrire
 
-Le logiciel n’existe pas encore : S2 et D2 à D8 deviennent son cahier des charges. Pour D4, le logiciel devra bloquer tout envoi d’images ou de sons hors de la maison, sauf dans un mode alarme activé volontairement. Le collier lumineux peut servir de voyant pour D5. La notice N1, avec sa version pour les enfants, s’écrira quand la batterie et le dock seront fixés.
+S2 et D2 à D8 forment le cahier des charges du logiciel. Le [logiciel de la tête](head-software.fr.md) en couvre une partie, en simulation seulement. Pour D4, le logiciel devra bloquer tout envoi d’images ou de sons hors de la maison, sauf dans un mode alarme activé volontairement. Le collier lumineux peut servir de voyant pour D5. La notice N1, avec sa version pour les enfants, s’écrira quand la batterie et le dock seront fixés.
 
 ## Conforme sur les plans
 
