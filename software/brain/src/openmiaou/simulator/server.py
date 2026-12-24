@@ -13,6 +13,7 @@ from typing import Final
 from openmiaou.head import Head
 from openmiaou.simulator.session import InvalidStimulusError, Session, parse_stimulus
 from openmiaou.sounds import synthesize, to_wav
+from openmiaou.speech import load_recordings
 from openmiaou.translations import load_texts
 from openmiaou.voice import Sound
 
@@ -55,11 +56,15 @@ class SimulatorServer(ThreadingHTTPServer):
             path: (page.joinpath(name).read_bytes(), content_type)
             for path, (name, content_type) in PAGE_FILES.items()
         }
+        recordings = load_recordings(language)
+        content = {"language": language, "texts": texts, "recorded": sorted(recordings)}
         self.resources["/texts.json"] = (
-            json.dumps({"language": language, "texts": texts}).encode(),
+            json.dumps(content).encode(),
             "application/json",
         )
         self.resources |= _sound_files()
+        for phrase, recording in recordings.items():
+            self.resources[f"/phrases/{phrase}.wav"] = (recording, "audio/wav")
 
 
 class SimulatorHandler(BaseHTTPRequestHandler):

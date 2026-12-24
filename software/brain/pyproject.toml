@@ -28,7 +28,7 @@ ignore = ["D105", "D107"]
 
 [tool.pyright]
 typeCheckingMode = "strict"
-include = ["src", "tests"]
+include = ["scripts", "src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

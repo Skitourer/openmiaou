@@ -15,7 +15,7 @@ uv run openmiaou-simulator
 
 Then open <http://127.0.0.1:8765>. The page is only reachable from this computer. The settings are environment variables, listed in `software/brain/.env.example`. To use a file: copy it to `.env`, then run `uv run --env-file .env openmiaou-simulator`.
 
-The page plays the cat sounds, and reads the phrases with a voice installed on the computer. Without one, the phrases are only written.
+The page plays the cat sounds and the phrases. French phrases are recorded with the robot's voice. In English, they are read by a voice installed on the computer, or only written if there is none.
 
 ## How it works
 
@@ -39,6 +39,7 @@ Every step takes the perceptions and the elapsed time, and returns the full stat
 | `expression` | Eyelids, pupils, ears and blinks |
 | `gaze` | The eyes jump first, then the neck follows |
 | `voice`, `sounds` | What to say, and the computed meow, trill and purr |
+| `speech` | Phrases recorded in advance |
 | `simulator` | Web page and its local server |
 
 ## Requirements covered in simulation
@@ -59,8 +60,19 @@ Left alone, the robot gets drowsy but never sad, so that nobody feels guilty for
 
 - Program of the head board, and serial protocol with the Pi.
 - Real drivers: servos, touch, camera, microphone, loudspeaker.
-- Face detection, speech recognition and the final voice.
+- Face detection, speech recognition and free speech: only the recorded phrases can be said.
+- Recorded English phrases.
 - Direction of the ears: the 3D model allows 30° one way and 80° the other. The program stays within ±30° until this is checked on real parts.
+
+## Change a phrase
+
+The phrases are recorded in advance with [Piper](https://github.com/OHF-Voice/piper1-gpl), so the robot needs neither Piper nor its voice model. After changing a text in `locales/fr.json`, download [the "siwis" voice, medium quality](https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium) (`.onnx` and `.onnx.json`) outside the repository, then, from `software/brain`:
+
+```bash
+uv run python scripts/record_phrases.py fr path/to/fr_FR-siwis-medium.onnx
+```
+
+A test fails as long as the recordings do not match the texts. Listen to them before committing.
 
 ## Checks
 

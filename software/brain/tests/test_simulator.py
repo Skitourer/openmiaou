@@ -54,6 +54,8 @@ def test_texts_are_in_the_chosen_language(server: SimulatorServer) -> None:
     data = json.loads(request(server, "GET", "/texts.json")[1])
     assert data["language"] == "fr"
     assert data["texts"]["emotion.calm"] == "Calme"
+    for phrase in data["recorded"]:
+        assert request(server, "GET", f"/phrases/{phrase}.wav")[1].startswith(b"RIFF")
 
 
 @pytest.mark.parametrize("path", ["/server.py", "/../server.py", "/sounds/none.wav"])

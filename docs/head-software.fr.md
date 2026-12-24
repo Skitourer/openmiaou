@@ -15,7 +15,7 @@ uv run openmiaou-simulator
 
 Ouvrir ensuite <http://127.0.0.1:8765>. La page n'est accessible que depuis cet ordinateur. Les réglages sont des variables d'environnement, listées dans `software/brain/.env.example`. Pour utiliser un fichier : le copier en `.env`, puis lancer `uv run --env-file .env openmiaou-simulator`. `OPENMIAOU_LANGUAGE=fr` met le robot et la page en français.
 
-La page joue les sons de chat, et lit les phrases avec une voix installée sur l'ordinateur. Sans voix installée, les phrases sont seulement écrites.
+La page joue les sons de chat et les phrases. Les phrases françaises sont enregistrées avec la voix du robot. En anglais, elles sont lues par une voix installée sur l'ordinateur, ou seulement écrites s'il n'y en a pas.
 
 ## Fonctionnement
 
@@ -39,6 +39,7 @@ Chaque pas prend les perceptions et le temps écoulé, et renvoie l'état comple
 | `expression` | Paupières, pupilles, oreilles et clignements |
 | `gaze` | Les yeux partent d'abord, puis le cou suit |
 | `voice`, `sounds` | Que dire, et le miaulement, le trille et le ronron calculés |
+| `speech` | Phrases enregistrées à l'avance |
 | `simulator` | Page web et son serveur local |
 
 ## Exigences couvertes en simulation
@@ -59,8 +60,19 @@ Laissé seul, le robot devient somnolent mais jamais triste, pour que personne n
 
 - Programme de la carte de tête, et protocole série avec le Pi.
 - Vrais pilotes : servos, toucher, caméra, micro, haut-parleur.
-- Détection des visages, reconnaissance vocale et voix définitive.
+- Détection des visages, reconnaissance vocale et parole libre : seules les phrases enregistrées peuvent être dites.
+- Phrases enregistrées en anglais.
 - Sens des oreilles : le modèle 3D permet 30° d'un côté et 80° de l'autre. Le programme reste entre ±30° tant que ce n'est pas vérifié sur les vraies pièces.
+
+## Changer une phrase
+
+Les phrases sont enregistrées à l'avance avec [Piper](https://github.com/OHF-Voice/piper1-gpl) : le robot n'a besoin ni de Piper ni de son modèle de voix. Après avoir changé un texte dans `locales/fr.json`, télécharger [la voix « siwis », qualité moyenne](https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium) (`.onnx` et `.onnx.json`) hors du dépôt, puis, depuis `software/brain` :
+
+```bash
+uv run python scripts/record_phrases.py fr chemin/vers/fr_FR-siwis-medium.onnx
+```
+
+Un test échoue tant que les enregistrements ne correspondent pas aux textes. Les écouter avant de valider.
 
 ## Contrôles
 

@@ -8,8 +8,8 @@ import { pointerDirection } from "./geometry.js";
 /** The server forgets a person after 3 seconds without news. */
 const REFRESH_PERIOD = 1000;
 
-/** @type {{ language: string, texts: Record<string, string> }} */
-const { language, texts } = await (await fetch("/texts.json")).json();
+/** @type {{ language: string, texts: Record<string, string>, recorded: string[] }} */
+const { language, texts, recorded } = await (await fetch("/texts.json")).json();
 
 /** @type {{ person: import("./geometry.js").Direction | null, petted: boolean }} */
 const lasting = { person: null, petted: false };
@@ -64,6 +64,10 @@ function play(utterance) {
 /** @param {string | null} phrase */
 function speak(phrase) {
   if (!phrase) {
+    return;
+  }
+  if (recorded.includes(phrase)) {
+    void new Audio(`/phrases/${phrase}.wav`).play();
     return;
   }
   // Only a voice installed on this computer: the others send the text to the internet.
