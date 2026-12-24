@@ -1,0 +1,32 @@
+AON6407, roues poussees jusqu'a 18 V, coupures ouvertes
+.model PM PMOS(LEVEL=1 VTO=-2.1 KP=90 RD=2m RS=1m)
+.model DB D(IS=1e-9 RS=5m)
+.model TVS15 D(IS=1e-12 RS=0.3 BV=17.6 IBV=1m)
+.model TVS13 D(IS=1e-12 RS=0.2 BV=15.2 IBV=1m)
+.subckt PF d g s
+M1 d g s s PM W=1 L=1
+Cgs g s 3n
+Cgd g d 0.5n
+DBD d s DB
+.ends
+Vw emf 0 PWL(0 0 0.2 18 0.5 18)
+Rw emf w 0.8
+Dw w V_RM DB
+Cr V_RM 0 440u
+D2 0 V_RM TVS15
+XQ10 V_RM G7 VC PF
+XQ7 V_MOT G7 VC PF
+R21 VC G7 100k
+C7 VC G7 220n
+Cm7 G7 V_RM 22n
+Rg G7 0 500Meg
+Cm V_MOT 0 500u
+Rl V_MOT 0 10k
+D1 0 V_MOT TVS13
+.tran 0.1m 0.5
+.control
+run
+meas tran vrm_max MAX v(v_rm)
+meas tran vmot_max MAX v(v_mot)
+.endc
+.end

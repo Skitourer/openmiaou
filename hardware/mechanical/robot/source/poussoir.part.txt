@@ -1,0 +1,20 @@
+partdown 2
+part "Bouton marche/veille (R1381B)" {
+  material "ABS"
+  mass 2 g
+  color "#22252b"
+  bought
+  // Vendeur : perçage 5 mm, 7 mm de diamètre, 21 mm de long en tout ; répartition des longueurs à mesurer
+  sketch body_plan on xz(-48.7) { body = circle(d: 7, center: [14.2, 118.2]) }
+  body = extrude(body_plan, 8.5)
+  sketch neck_plan on xz(-48.6) { neck = circle(d: 4.9, center: [14.2, 118.2]) }
+  neck = extrude(neck_plan, 5, down: true)
+  sketch nut_plan on xz(-51.05) { nut = polygon([[18.76, 118.2], [16.48, 122.15], [11.92, 122.15], [9.64, 118.2], [11.92, 114.25], [16.48, 114.25]]) - circle(d: 4.8, center: [14.2, 118.2]) }
+  nut = extrude(nut_plan, 1.6, down: true)
+  sketch cap_plan on xz(-53.5) { cap = circle(d: 3.6, center: [14.2, 118.2]) }
+  cap = extrude(cap_plan, 2.5, down: true)
+  color cap "#3f7fd0"
+  sketch pin_plan on xz(-40.3) { pins = rect(0.8, 1.2, center: [13, 118.2]) + rect(0.8, 1.2, center: [15.4, 118.2]) }
+  pins = extrude(pin_plan, 4)
+  frame home = place(origin: [0, -11.5, -10], z: [0, 0, 1])
+}

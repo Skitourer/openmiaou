@@ -1,0 +1,13 @@
+partdown 2
+part "Prise USB-C de recharge" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 4 g
+  color "#c8ccd4"
+  bought
+  // rough: platine Pololu 2585, 20,3 x 14 x 1 mm, 2 trous M2 ; la prise dépasse de 1,2 mm
+  sketch port_plan on xy(60.35) { b = rect(9.3, 7.4, center: [0, -54.2], corner: 1) }
+  port = extrude(port_plan, 3.3)
+  sketch board_plan on xy(59.33) { board = rect(20.3, 14, center: [0, -49.7]) - circle(d: 2.18, center: [7.6, -54.2]) - circle(d: 2.18, center: [-7.6, -54.2]) }
+  board = extrude(board_plan, 1.02)
+  frame home = place(origin: [0, 9.5, -10], z: [0, 0, 1])
+}

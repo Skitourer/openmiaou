@@ -1,0 +1,9 @@
+partdown 2
+part "Câble du capteur de distance (6 fils)" {
+  material "TPU 95A"
+  color "#3fb7a8"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[18.5, -42.1, 80.5], [16, -46, 82.1], [5, -57, 92.9], [1, -61, 94.5], [-3, -64.5, 98]], d: 1.8), limb([[5, -64.5, 98.5], [0, -64.5, 98], [-5, -64.5, 98.3]], d: 1.2)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

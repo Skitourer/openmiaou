@@ -1,0 +1,134 @@
+partdown 2
+part "Châssis du corps" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Pont : le Pi est dessus, les servos sont pendus dessous. S'imprime à l'envers, sans support sous le pont
+  sketch deck_plan on xy(102.9) { deck = polygon([[-60, -9], [-51, -9], [-51, -30], [-42, -35], [-42, -54.5], [-20, -54.5], [-20, -34], [20, -34], [20, -54.5], [42, -54.5], [42, -35], [51, -30], [51, -9], [60, -9], [60, 19], [46, 41], [-46, 41], [-60, 19]], corner: 1.5) }
+  deck = extrude(deck_plan, 2.7)
+  sketch notch_plan on xy(110) { notch = rect(19.6, 16, center: [0, -29], corner: 2) }
+  notch = cut(notch_plan, depth: 10)
+  // Flancs : la platine du moteur s'y accroche en bas par deux crochets, en haut par 2 vis M3 (un insert, un écrou)
+  sketch wing_plan_r on yz(57.2) { s = rect(26, 61, center: [1, 75.1], corner: 2) + rect(10, 11, center: [13.5, 99.1], corner: 2) }
+  wing_r = extrude(wing_plan_r, 2.8)
+  sketch web_plan_r on yz(57.2) { w = rect(8, 2.4, center: [8.6, 45.8]) + rect(8, 2.4, center: [-8.6, 45.8]) }
+  web_r = extrude(web_plan_r, 7.5)
+  sketch lip_plan_r on yz(62.7) { w = rect(8, 9, center: [8.6, 49.1]) + rect(8, 9, center: [-8.6, 49.1]) }
+  lip_r = extrude(lip_plan_r, 2)
+  sketch boss_plan_r on yz(52.4) { b = rect(9, 8.5, center: [13.4, 98.8]) }
+  boss_r = extrude(boss_plan_r, 7.6)
+  sketch rim_plan_r on yz(56) { b = rect(10, 8.4, center: [-7, 107.1]) }
+  rim_r = extrude(rim_plan_r, 4)
+  sketch nut_plan_r on xy(112) { nut = rect(2.7, 5.8, center: [58.3, -7]) }
+  nut_r = cut(nut_plan_r, depth: 9)
+  sketch wing_plan_l on yz(-60) { s = rect(26, 61, center: [1, 75.1], corner: 2) + rect(10, 11, center: [13.5, 99.1], corner: 2) }
+  wing_l = extrude(wing_plan_l, 2.8)
+  sketch web_plan_l on yz(-64.7) { w = rect(8, 2.4, center: [8.6, 45.8]) + rect(8, 2.4, center: [-8.6, 45.8]) }
+  web_l = extrude(web_plan_l, 7.5)
+  sketch lip_plan_l on yz(-64.7) { w = rect(8, 9, center: [8.6, 49.1]) + rect(8, 9, center: [-8.6, 49.1]) }
+  lip_l = extrude(lip_plan_l, 2)
+  sketch boss_plan_l on yz(-60) { b = rect(9, 8.5, center: [13.4, 98.8]) }
+  boss_l = extrude(boss_plan_l, 7.6)
+  sketch rim_plan_l on yz(-60) { b = rect(10, 8.4, center: [-7, 107.1]) }
+  rim_l = extrude(rim_plan_l, 4)
+  sketch nut_plan_l on xy(112) { nut = rect(2.7, 5.8, center: [-58.3, -7]) }
+  nut_l = cut(nut_plan_l, depth: 9)
+  // Bras qui tiennent l'axe de la queue
+  sketch arm_plan_r on yz(39.4) { s = polygon([[7, 43], [27.5, 44], [46, 58], [58, 58], [70, 70], [58, 82], [48, 84], [36, 105], [7, 105]], corner: 3) }
+  arm_r = extrude(arm_plan_r, 2.4)
+  sketch arm_plan_l on yz(-41.8) { s = polygon([[7, 43], [27.5, 44], [46, 58], [58, 58], [70, 70], [58, 82], [48, 84], [36, 105], [7, 105]], corner: 3) }
+  arm_l = extrude(arm_plan_l, 2.4)
+  // Paliers de la hanche : un bossage par bras, l'axe y est vissé par l'extérieur (2 inserts M3 chacun)
+  sketch hip_boss_plan on yz(39.4) { boss = circle(d: 20, center: [58, 70]) }
+  hip_boss_r = extrude(hip_boss_plan, 6.6)
+  sketch hip_boss_plan_l on yz(-46) { boss = circle(d: 20, center: [58, 70]) }
+  hip_boss_l = extrude(hip_boss_plan_l, 6.6)
+  sketch hip_insert_plan on yz(46) { holes = circle(d: 4, center: [58, 76.6]) + circle(d: 4, center: [58, 63.4]) }
+  hip_inserts_r = cut(hip_insert_plan, depth: 7)
+  sketch hip_insert_plan_l on yz(-39) { holes = circle(d: 4, center: [58, 76.6]) + circle(d: 4, center: [58, 63.4]) }
+  hip_inserts_l = cut(hip_insert_plan_l, depth: 7)
+  // Goussets entre les bras et les flancs, écartés de 10 mm de plus : ils portent le poids sur les roues
+  sketch rib_plan on xz(-16) { ribs = polygon([[40, 104], [58.5, 104], [58.5, 68], [40, 84]]) + polygon([[-40, 104], [-58.5, 104], [-58.5, 68], [-40, 84]]) }
+  ribs = extrude(rib_plan, 3, down: true)
+  // Support du module de charge : un insert M3 posé par le dessus, un trou de pion comme détrompeur
+  sketch charger_boss_plan on xy(98) { boss = circle(d: 8.4, center: [-51, 21.5]) }
+  charger_boss = extrude(charger_boss_plan, 5)
+  sketch charger_insert_plan on xy(106) { hole = circle(d: 4, center: [-51, 21.5]) }
+  charger_insert = cut(charger_insert_plan)
+  sketch charger_peg_plan on xy(106) { hole = circle(d: 4.4, center: [-50, -5.6]) }
+  charger_peg = cut(charger_peg_plan, depth: 3.5)
+  // Passage du tournevis vers la vis de la biellette
+  sketch rod_access_plan on yz(44) { access = circle(d: 10, center: [24.947, 80.165]) }
+  rod_access = cut(rod_access_plan, depth: 5)
+  // Joues du servo de queue
+  sketch cheek_plan on xy(104) { cheeks = rect(2.2, 24, center: [-18.9, 16]) + rect(2.2, 24, center: [21.4, 16]) }
+  cheeks = extrude(cheek_plan, 40, down: true)
+  // Retours derrière et devant le servo de queue : il ne peut que descendre, trois vis l'en empêchent
+  sketch keep_plan on xy(104) { keeps = rect(6, 2, center: [-17, 29.7]) + rect(5, 2, center: [20, 29.7]) + rect(2.2, 4, center: [-18.9, 28.7]) + rect(2.2, 4, center: [21.4, 28.7]) }
+  keeps = extrude(keep_plan, 14, down: true)
+  // Passage du palonnier de queue dans la joue droite
+  sketch tail_horn_plan on yz(24) { gap = rect(22.4, 22, center: [16, 67]) }
+  tail_horn_gap = cut(tail_horn_plan, depth: 5)
+  // Creux où tourne le bossage de la manivelle
+  sketch crank_room_plan on yz(22.6) { ring = circle(d: 43, center: [16, 66.9]) - circle(d: 20, center: [16, 66.9]) }
+  crank_room = cut(crank_room_plan, depth: 1.1)
+  // Passage des deux prises du servo dans la joue gauche
+  sketch tail_plug_plan on yz(-16) { gap = rect(19.6, 28, center: [16, 73]) }
+  tail_plug_gap = cut(tail_plug_plan, depth: 5)
+  // Appui du flanc gauche du servo de queue, là où se trouvent ses trous
+  sketch tail_pad_plan on yz(-18) { pad = rect(25, 6.6, center: [16, 100.6]) }
+  tail_pad = extrude(tail_pad_plan, 3.3)
+  // Butées entre les deux servos de pattes
+  sketch stop_plan on xy(104) { stops = rect(3.4, 9, center: [16.8, -12.5]) + rect(3.4, 9, center: [-16.8, -12.5]) }
+  stops = extrude(stop_plan, 14, down: true)
+  // Colonnes des brides de servos de pattes
+  sketch col_plan on xy(104) { cols = circle(d: 7, center: [41, 1.7]) + circle(d: 7, center: [-41, 1.7]) + circle(d: 7, center: [36, -50.9]) + circle(d: 7, center: [-36, -50.9]) }
+  cols = extrude(col_plan, 25.5, down: true)
+  // Axe et vis des moteurs, pivots de queue, vis des colonnes, de l'étagère et du bac
+  sketch side_plan on yz { side = circle(d: 14, center: [0, 60]) + rect(14, 13.5, center: [0, 66.75], corner: 3) + circle(d: 8.1, center: [58, 70]) + circle(d: 3.4, center: [24, 62.5]) + circle(d: 3.4, center: [17.8, 62.5]) }
+  side_holes = cut(side_plan)
+  sketch top_plan on xy(120) { top = circle(d: 2.6, center: [41, 1.7]) + circle(d: 2.6, center: [-41, 1.7]) + circle(d: 2.6, center: [36, -50.9]) + circle(d: 2.6, center: [-36, -50.9]) + circle(d: 3.4, center: [21, 37]) + circle(d: 3.4, center: [-21, 37]) + circle(d: 3.4, center: [25, -28.5]) + circle(d: 3.4, center: [-25, -28.5]) }
+  top_holes = cut(top_plan)
+  // Fraisures sous le pont : les 4 vis des entretoises sont à tête fraisée, noyées de 0,2 mm, pour laisser les servos plaquer
+  sketch sink_plan_1 on xz(28.5) { cone = polygon([[25, 102.5], [28.4, 102.5], [28.4, 102.9], [26.7, 104.6], [25, 104.6]]) }
+  sink_1 = cut(sink_plan_1, axis: y, at: 25)
+  sketch sink_plan_2 on xz(-37) { cone = polygon([[21, 102.5], [24.4, 102.5], [24.4, 102.9], [22.7, 104.6], [21, 104.6]]) }
+  sink_2 = cut(sink_plan_2, axis: y, at: 21)
+  sketch sink_plan_3 on xz(-37) { cone = polygon([[-21, 102.5], [-17.6, 102.5], [-17.6, 102.9], [-19.3, 104.6], [-21, 104.6]]) }
+  sink_3 = cut(sink_plan_3, axis: y, at: -21)
+  sketch sink_plan_4 on xz(28.5) { cone = polygon([[-25, 102.5], [-21.6, 102.5], [-21.6, 102.9], [-23.3, 104.6], [-25, 104.6]]) }
+  sink_4 = cut(sink_plan_4, axis: y, at: -25)
+  // Plots du Raspberry Pi, vis M2,5
+  sketch pi_plan on xy(105) { plots = circle(d: 6, center: [39, 30]) + circle(d: 6, center: [39, -19]) + circle(d: 6, center: [-19, 30]) + circle(d: 6, center: [-19, -19]) }
+  pi_plots = extrude(pi_plan, 2.6)
+  sketch pi_hole_plan on xy(120) { holes = circle(d: 2.1, center: [39, 30]) + circle(d: 2.1, center: [39, -19]) + circle(d: 2.1, center: [-19, 30]) + circle(d: 2.1, center: [-19, -19]) }
+  pi_holes = cut(pi_hole_plan)
+  // Détrompeur : ce plot gêne les prises USB si le Pi est posé à l'envers
+  sketch pi_key_plan on xy(105) { key = circle(d: 4, center: [45.7, 20]) }
+  pi_key = extrude(pi_key_plan, 10)
+  // Deux vis M2 du servo de queue par la gauche, avant de poser le moteur
+  sketch tail_screw_plan on yz(-17) { holes = circle(d: 2.4, center: [26.25, 99.7]) + circle(d: 2.4, center: [5.75, 99.7]) }
+  tail_screws = cut(tail_screw_plan, depth: 8, both: true)
+  sketch tail_well_plan on yz(-17.7) { wells = circle(d: 5.6, center: [26.25, 99.7]) + circle(d: 5.6, center: [5.75, 99.7]) }
+  tail_wells = cut(tail_well_plan, depth: 52)
+  // Trous des vis de platine : insert laiton M3 sous le pont, passage au-dessus
+  // Creux derrière l'insert de la joue, qui dépasse un peu de la platine
+  sketch cheek_room_plan on yz(60) { room = circle(d: 5.8, center: [-8, 99.7]) }
+  cheek_room = cut(cheek_room_plan, depth: 1)
+  sketch cheek_room_plan_l on yz(-59) { room = circle(d: 5.8, center: [-8, 99.7]) }
+  cheek_room_l = cut(cheek_room_plan_l, depth: 1)
+  sketch plat_plan on yz(70) { holes = circle(d: 4, center: [13.4, 99]) + circle(d: 3.4, center: [-7, 106.3]) }
+  plat_r = cut(plat_plan, depth: 18)
+  sketch plat_plan_l on yz(-52) { holes = circle(d: 4, center: [13.4, 99]) + circle(d: 3.4, center: [-7, 106.3]) }
+  plat_l = cut(plat_plan_l, depth: 18)
+  // Deux plots au bord arrière : la platine des boutons s'y visse par l'arrière, inserts M3
+  sketch button_lug_plan on xy(102.9) { lugs = rect(7.4, 18, center: [13.7, 44]) + rect(7.4, 18, center: [-13.7, 44]) }
+  button_lugs = extrude(button_lug_plan, 6.9)
+  sketch button_insert_plan on xz(-44) { holes = circle(d: 4, center: [13.7, 106.2]) + circle(d: 4, center: [-13.7, 106.2]) }
+  button_inserts = cut(button_insert_plan, depth: 9.5)
+  // Fentes à colliers : chaque faisceau est attaché avant son connecteur
+  sketch tie_plan on xy(120) { ties = rect(1.8, 4.5, center: [11.6, -29]) + rect(1.8, 4.5, center: [14.9, -29]) + rect(1.8, 4.5, center: [-11.6, -29]) + rect(1.8, 4.5, center: [-14.9, -29]) + rect(4.5, 1.8, center: [-4, 35.6]) + rect(4.5, 1.8, center: [-4, 38.8]) }
+  ties = cut(tie_plan)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

@@ -1,0 +1,55 @@
+partdown 2
+part "Cadre de batterie" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Cadre ouvert : la batterie descend au travers, coques et trappe se vissent dessous
+  sketch ring_plan on xy(39.2) { ring = polygon([[-39.2, -30.5], [-31.7, -38], [31.7, -38], [39.2, -30.5], [39.2, 30.5], [31.7, 38], [-31.7, 38], [-39.2, 30.5]], corner: 2) + rect(86.4, 21, center: [0, -14.5], corner: 3) - rect(71.4, 57, corner: 1) - rect(79.8, 14, center: [0, -14.5], corner: 2) }
+  ring = extrude(ring_plan, 3.6)
+  // Au milieu de chaque petit côté, une encoche de 4 mm laisse descendre les fils de la batterie, quel que soit le bout d'où ils sortent
+  // Rives hautes : elles raidissent le cadre, qui n'a plus que 3,5 mm de large au bout de la batterie
+  sketch rail_plan on xy(39.2) { rails = rect(3.5, 25.5, center: [37.45, 14.75]) + rect(3.5, 25.5, center: [-37.45, 14.75]) }
+  rails = extrude(rail_plan, 8)
+  // Oreilles : minces le long de la batterie, pleines au-dessus d'elle, là où se prennent les vis
+  sketch ear_r on yz(33.2) { ear = rect(13.5, 27, center: [20.75, 52.7]) }
+  ears_r = extrude(ear_r, 6)
+  sketch ear_l on yz(-39.2) { ear = rect(13.5, 27, center: [20.75, 52.7]) }
+  ears_l = extrude(ear_l, 6)
+  sketch boss_plan on xy(26.3) { bosses = circle(d: 8, center: [16, -33.5]) + circle(d: 8, center: [-16, -33.5]) + circle(d: 8, center: [16, 33.5]) + circle(d: 8, center: [-16, 33.5]) + circle(d: 8, center: [0, -33.5]) + circle(d: 8, center: [0, 33.5]) }
+  bosses = extrude(boss_plan, 14)
+  // Butées hautes : la batterie ne peut pas monter contre les servos, mousse de 1 mm entre les deux
+  // Place de la batterie (et 1 mm de mousse) sous le haut des oreilles, plafond en pente de 45° pour l'impression
+  sketch bay_plan on xz(-10) { bay = polygon([[-35.7, 39], [35.7, 39], [35.7, 56.2], [33, 58.9], [-33, 58.9], [-35.7, 56.2]]) }
+  bay = cut(bay_plan, depth: 20)
+  sketch lip_plan on xz(-3.2) { lips = polygon([[35.7, 41], [39.2, 41], [39.2, 67.4], [25.6, 67.4], [25.6, 62.1], [31.5, 56.2], [35.7, 56.2]]) + polygon([[-35.7, 41], [-39.2, 41], [-39.2, 67.4], [-25.6, 67.4], [-25.6, 62.1], [-31.5, 56.2], [-35.7, 56.2]]) }
+  lips = extrude(lip_plan, 6.4)
+  // La carte maison pose sur le cadre et se visse par devant sur deux montants ; rien devant ses prises
+  // Deux blocs sous le cadre reçoivent les vis du porte-prises
+  sketch block_plan on xy(33) { blocks = rect(7.6, 9.5, center: [8, -33.25]) + rect(7.6, 9.5, center: [-8, -33.25]) }
+  blocks = extrude(block_plan, 7)
+  sketch post_plan on yz(25.5) { post = polygon([[-31, 42], [-28.4, 42], [-28.4, 58], [-24.5, 60], [-24.5, 73.5], [-31, 73.5]]) }
+  post_r = extrude(post_plan, 6.5)
+  sketch post_plan_l on yz(-32) { post = polygon([[-31, 42], [-28.4, 42], [-28.4, 58], [-24.5, 60], [-24.5, 73.5], [-31, 73.5]]) }
+  post_l = extrude(post_plan_l, 6.5)
+  // Glissières : la partie arrière de la carte maison coulisse dans les montants et dans les deux bras
+  sketch groove_plan on xy(65.75) { groove = rect(53.2, 40, center: [0, -13]) }
+  groove = cut(groove_plan, depth: 1.9)
+  // Dégagement de 0,5 mm pour la prise du Pi quand la carte maison coulisse
+  sketch plug_room_plan on xy(74) { s = rect(1, 8, center: [-25.5, -27.75]) }
+  plug_room = cut(plug_room_plan, depth: 8.4)
+  // Reste à 0,4 mm de l'intérieur des coques
+  sketch room_half on xz { room = path([0, 26.3], line([42.2, 26.3]), spline([[62.3, 43.9], [71.7, 86.2], [64.8, 132], [51.4, 172.1], [38.4, 192]]), line([0, 192])) }
+  room = cut(room_half, axis: y, outside: true)
+  // Inserts laiton M3 par le dessous, vis des bras sur les côtés
+  sketch insert_plan on xy { holes = circle(d: 4, center: [16, -33.5]) + circle(d: 4, center: [-16, -33.5]) + circle(d: 4, center: [16, 33.5]) + circle(d: 4, center: [-16, 33.5]) + circle(d: 4, center: [0, -33.5]) + circle(d: 4, center: [0, 33.5]) }
+  inserts = cut(insert_plan)
+  sketch side_plan on yz { holes = circle(d: 2.6, center: [24, 62.5]) + circle(d: 2.6, center: [17.8, 62.5]) }
+  side_holes = cut(side_plan)
+  // Vis de la carte (hauteurs différentes : détrompeur) et du porte-prises
+  sketch board_plan on xz(70) { holes = circle(d: 2.1, center: [8, 37.4]) + circle(d: 2.1, center: [-8, 37.4]) }
+  board_holes = cut(board_plan, depth: 41.4)
+  sketch board_screw_plan on xz(70) { holes = circle(d: 2.1, center: [29.4, 69]) + circle(d: 2.1, center: [-29.4, 63.5]) }
+  board_screws = cut(board_screw_plan, depth: 46)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Pneu souple" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  color "#5b5e66"
+  made by print(walls: 3, infill: 15)
+  or made by mold, material "Silicone rubber"
+  param d: length = 140 in 130..150 "Diamètre du pneu"
+  param inner_d: length = 126 in 118..134 "Diamètre de jante"
+  param width: length = 28 in 24..32 "Largeur"
+  // Bande arrondie, silencieuse sur le parquet
+  sketch half on xz { section = polygon([[inner_d / 2, 0], [d / 2, 0], [d / 2, width], [inner_d / 2, width]], corner: [0, 5, 5, 0]) }
+  tyre = revolve(half, axis: y)
+  // Sculptures
+  sketch tread_plan on xy(width) { notch = spin(circle(d: 5, center: [d / 2 + 1, 0]), count: 36) }
+  tread = cut(tread_plan, depth: width)
+  // Passages de la clé de 1,5 mm vers les vis de blocage
+  frame rad_1 = place(origin: [72.8205, 17.9490, 9.5], z: [0.97094, 0.23932, 0], x: [0, 0, 1])
+  frame rad_2 = place(origin: [-42.6045, 61.7235, 9.5], z: [-0.56806, 0.82298, 0], x: [0, 0, 1])
+  frame rad_3 = place(origin: [-9.0405, -74.4532, 9.5], z: [-0.12054, -0.99271, 0], x: [0, 0, 1])
+  sketch key_plan_1 on rad_1 { h = circle(d: 3) }
+  key_1 = cut(key_plan_1, depth: 20)
+  sketch key_plan_2 on rad_2 { h = circle(d: 3) }
+  key_2 = cut(key_plan_2, depth: 20)
+  sketch key_plan_3 on rad_3 { h = circle(d: 3) }
+  key_3 = cut(key_plan_3, depth: 20)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

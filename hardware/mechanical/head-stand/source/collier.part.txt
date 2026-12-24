@@ -1,0 +1,15 @@
+partdown 2
+part "Collier lumineux" {
+  material "PETG"
+  color "#c9302f"
+  made by print(walls: 2, infill: 15)
+  // Anneau ouvert derrière, il se clipse sans démonter la tête. Translucide devant un ruban de LED : il montre l'humeur et l'écoute
+  sketch section on xz { ring = rect(5, 10, center: [47.2, 194], corner: 2) }
+  collar = revolve(section, axis: y)
+  // Épouse la pente du corps
+  sketch cone on xz { body = path([0, 33], line([44.3, 33]), spline([[65.3, 52.9], [74.7, 96.2], [67.7, 143], [54.3, 183.3], [40.8, 205]]), line([0, 205])) }
+  seat = cut(cone, axis: y)
+  sketch gap_plan on xy(205) { gap = rect(30, 34, center: [0, 52]) }
+  gap = cut(gap_plan, depth: 20)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

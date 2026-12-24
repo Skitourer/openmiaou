@@ -1,0 +1,12 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: private-data
+        name: private data
+        entry: python scripts/check_private_data.py
+        language: system
+        pass_filenames: false

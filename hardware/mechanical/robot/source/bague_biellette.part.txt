@@ -1,0 +1,12 @@
+partdown 2
+part "Entretoise lisse 6 x 3,2 x 5" {
+  material "Aluminium" (density: 0.0027 g/mm3)
+  color "#c9ccd2"
+  bought
+  sketch tube_plan on yz(28.05) { tube = circle(d: 6, center: [24.947, 80.165]) - circle(d: 3.2, center: [24.947, 80.165]) }
+  tube = extrude(tube_plan, 5)
+  // Rondelle large M3
+  sketch washer_plan on yz(33.05) { washer = circle(d: 9, center: [24.947, 80.165]) - circle(d: 3.2, center: [24.947, 80.165]) }
+  washer = extrude(washer_plan, 0.8)
+  frame a = place(origin: [0, 24.947, 80.165], z: [1, 0, 0], x: [0, 1, 0])
+}

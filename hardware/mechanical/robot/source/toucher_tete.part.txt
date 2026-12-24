@@ -1,0 +1,10 @@
+partdown 2
+part "Capteur tactile du crâne" {
+  material "Copper"
+  color "#d98a4a"
+  bought
+  // rough: pastille de cuivre collée sous la coque
+  sketch pad_plan on xy(255) { pad = circle(d: 20) }
+  pad = extrude(pad_plan, 0.4)
+  frame home = place(origin: [0, 0, -7.4], z: [0, 0, 1])
+}

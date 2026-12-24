@@ -1,0 +1,16 @@
+* modèle commun
+.model AO4407 PMOS(LEVEL=1 VTO=-2.3 KP=30 RD=5m RS=3m CGSO=0 CGDO=0 CBD=300p)
+.model BSS138 NMOS(LEVEL=1 VTO=1.25 KP=0.6 RD=0.5 RS=0.5)
+.model BSSpire NMOS(LEVEL=1 VTO=1.5 KP=0.25 RD=1 RS=1)
+.model DZ12 D(IS=1e-14 BV=12 IBV=5m RS=5)
+.model DB D(IS=1e-9 N=1.1 RS=15m)
+.model BAT54 D(IS=2e-7 N=1.05 RS=2)
+.model TVS15 D(IS=1e-12 BV=17.6 IBV=1m RS=0.25)
+.model TVS13 D(IS=1e-12 BV=15.1 IBV=1m RS=0.2)
+* P-MOS réel : capacités Ciss 2060p, Crss 270p + diode
+.subckt PFET d g s
+M1 d g s s AO4407 W=1 L=1
+Cgs g s 1.8n
+Cgd g d 0.3n
+DBD d s DB
+.ends

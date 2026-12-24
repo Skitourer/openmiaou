@@ -1,0 +1,21 @@
+robot poussé : fcem redressée dans V_RM
+.include modele.cir
+Vemf e 0 DC 0
+Rm e e1 3.5
+Db e1 V_RM DB
+XQ7 V_RM G7 V_MOT PFET
+R21 V_MOT G7 100k
+D1 0 V_MOT TVS15
+Rs V_MOT 0 220
+XQ3 V_MOT G3 V_SW PFET
+R3 V_SW G3 100k
+R9 V_SW ADC 100k
+R10 ADC 0 27k
+R6 V_SW G5 100k
+R7 G5 0 47k
+Rpol V_SW 0 20k
+.control
+dc Vemf 0 26 2
+print v(v_mot) v(v_sw) v(adc) @d1[id] i(vemf)
+.endc
+.end

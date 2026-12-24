@@ -1,0 +1,14 @@
+partdown 2
+part "Vis M2,5, tête bombée six pans creux" {
+  material "Steel"
+  color "#5d636d"
+  bought
+  designation "Vis M2,5 x {len} tête bombée six pans creux"
+  param len: length = 8 in 4..30 "Longueur"
+  // Filetage dessiné lisse, au diamètre du fond de filet. L'origine est sous la tête
+  sketch half on xz { s = polygon([[0, -len], [1.0, -len], [1.0, 0], [2.35, 0], [2.35, 0.90], [1.41, 1.5], [0, 1.5]]) }
+  screw = revolve(half, axis: y)
+  sketch key_plan on xy(1.5) { key = polygon([[0.866, 0.000], [0.433, 0.750], [-0.433, 0.750], [-0.866, 0.000], [-0.433, -0.750], [0.433, -0.750]]) }
+  key = cut(key_plan, depth: 0.90)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

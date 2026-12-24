@@ -1,0 +1,27 @@
+partdown 2
+part "Support du haut-parleur" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Support du haut-parleur : son cadre descend dans deux glissières, une barrette et deux vis M2,5 x 10 le ferment par le dessus
+  sketch rail_plan on xy(105.6) { rails = rect(7, 8, center: [21.5, -40.4]) + rect(7, 8, center: [-21.5, -40.4]) + rect(48, 8, center: [0, -40.4]) }
+  rails = extrude(rail_plan, 30.70)
+  sketch window_plan on xz(47) { window = rect(36.6, 26, center: [0, 122]) + rect(36.6, 30, center: [0, 136]) }
+  window = cut(window_plan, depth: 20)
+  sketch slot_plan on xy(146.30) { slot = rect(40.6, 3.1, center: [0, -40.7]) }
+  slot = cut(slot_plan, depth: 38.65)
+  sketch stop_plan on xy(146.30) { stops = circle(d: 2.1, center: [22.2, -40.7]) + circle(d: 2.1, center: [-22.2, -40.7]) }
+  stops = cut(stop_plan, depth: 18)
+  // Pattes vissées dans les colonnes des brides de servos
+  sketch foot_plan on xy(105.6) { feet = circle(d: 8, center: [36, -40.4]) + rect(13, 8, center: [29.5, -40.4]) + circle(d: 8, center: [-36, -40.4]) + rect(13, 8, center: [-29.5, -40.4]) - rect(37, 12, center: [0, -42]) }
+  feet = extrude(foot_plan, 3)
+  sketch screw_plan on xy(120) { holes = circle(d: 3.4, center: [36, -40.4]) + circle(d: 3.4, center: [-36, -40.4]) }
+  holes = cut(screw_plan)
+  sketch well_plan on xy(150) { wells = circle(d: 6.4, center: [36, -40.4]) + circle(d: 6.4, center: [-36, -40.4]) }
+  wells = cut(well_plan, depth: 41.4)
+  // Reste à 0,4 mm de l'intérieur du poitrail
+  sketch room_half on xz(-10.5) { room = path([0, 26.3], line([42.2, 26.3]), spline([[62.3, 43.9], [71.7, 86.2], [64.8, 132], [51.4, 172.1], [38.4, 192]]), line([0, 192])) }
+  room = cut(room_half, axis: y, outside: true)
+  frame home = place(origin: [0, 10.5, -10], z: [0, 0, 1])
+}

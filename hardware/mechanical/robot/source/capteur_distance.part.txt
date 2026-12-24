@@ -1,0 +1,14 @@
+partdown 2
+part "Capteur de distance VL53L5CX" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 1 g
+  color "#3fb7a8"
+  bought
+  // rough: carte Pololu 3417, 17,8 x 12,7 mm, deux trous M2 à 12,7 mm ; hauteur des trous et de la puce à relever sur la pièce reçue
+  sketch board_plan on xz(55.2) { board = rect(17.8, 12.7, center: [0, 93]) - circle(d: 2.2, center: [6.35, 96.6]) - circle(d: 2.2, center: [-6.35, 96.6]) }
+  board = extrude(board_plan, 1.6)
+  sketch chip_plan on xz(56.8) { chip = rect(6.4, 3, center: [0, 93]) }
+  chip = extrude(chip_plan, 1.5)
+  color chip "#15181f"
+  frame home = place(origin: [0, 10.5, -10], z: [0, 0, 1])
+}

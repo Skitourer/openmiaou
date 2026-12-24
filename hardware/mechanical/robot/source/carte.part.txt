@@ -1,0 +1,65 @@
+partdown 2
+part "Carte maison (alimentation, équilibre, prises)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 46 g
+  color "#2f7d4f"
+  bought
+  // Face avant : prises et protections. Vis M2,5 à deux hauteurs. Prises espacées pour des doigts d'adulte, toutes accessibles poitrail ouvert
+  sketch front_plan on xz(31) { front = rect(82, 31, center: [0, 58.5]) - circle(d: 2.8, center: [29.4, 69]) - circle(d: 2.8, center: [-29.4, 63.5]) }
+  front = extrude(front_plan, 1.6)
+  // Partie arrière : couchée au-dessus de la batterie, soudée d'équerre par une réglette 2 x 18
+  sketch rear_plan on xy(64) { rear = rect(52.6, 33, center: [0, -14.3]) }
+  rear = extrude(rear_plan, 1.6)
+  sketch header_plan on xy(58.9) { s = rect(45.8, 2.8, center: [0, -29.8]) }
+  header = extrude(header_plan, 5.1)
+  color header "#2a2d35"
+  sketch pins_plan on xy(59.9) { s = rect(45, 5.8, center: [0, -25.5]) }
+  pins = extrude(pins_plan, 4.1)
+  color pins "#c9a23a"
+  sketch xt_plan on xz(32.6) { s = rect(11.2, 5.8, center: [-35, 70.4]) }
+  xt = extrude(xt_plan, 14.4)
+  color xt "#e2b93b"
+  sketch servo_plugs_plan on xz(32.6) { s = rect(8.6, 5.4, center: [-21.5, 70.5]) + rect(8.6, 5.4, center: [-9, 70.5]) + rect(8.6, 5.4, center: [3.5, 70.5]) }
+  servo_plugs = extrude(servo_plugs_plan, 11)
+  color servo_plugs "#e9e4d6"
+  sketch ph_plugs_plan on xz(32.6) { s = rect(10.4, 5, center: [-9, 50]) + rect(8.6, 5, center: [13.5, 50]) + rect(12.9, 5, center: [-24, 50]) + rect(6.9, 5, center: [3, 50]) + rect(14.9, 5, center: [18.5, 70.5]) }
+  ph_plugs = extrude(ph_plugs_plan, 9)
+  color ph_plugs "#e9e4d6"
+  sketch zh_plugs_plan on xz(32.6) { s = rect(7.3, 3.5, center: [-36.5, 50]) + rect(7.3, 3.5, center: [36.5, 50]) + rect(4.4, 3.5, center: [23.5, 50]) }
+  zh_plugs = extrude(zh_plugs_plan, 8)
+  color zh_plugs "#e9e4d6"
+  sketch fuses_plan on xz(32.6) { s = rect(5.6, 3.2, center: [-37, 54]) + rect(5.6, 3.2, center: [37, 56.5]) + rect(5.6, 3.2, center: [-21.5, 65.85]) + rect(5.6, 3.2, center: [-9, 65.85]) + rect(5.6, 3.2, center: [3.5, 65.85]) + rect(5.6, 3.2, center: [17, 65.9]) }
+  fuses = extrude(fuses_plan, 1.5)
+  color fuses "#3f6fb0"
+  sketch buck_plan on xy(65.6) { s = rect(17.8, 20.3, center: [14.6, -12.15]) }
+  buck = extrude(buck_plan, 9.2)
+  color buck "#23407a"
+  sketch ph_top_plan on xy(65.6) { s = rect(5.3, 22.8, center: [-3.55, -11]) + rect(17.2, 7.8, center: [-17, -1.9]) }
+  ph_top = extrude(ph_top_plan, 8)
+  color ph_top "#e9e4d6"
+  // Diode idéale vers le Pi, fusible de charge, diode du microcontrôleur
+  sketch fets_plan on xy(65.6) { s = rect(5.8, 5.4, center: [2.2, -14.5]) + rect(4.5, 3.2, center: [-11.5, -15.2]) + rect(5, 2.7, center: [-12, -10.6]) }
+  fets = extrude(fets_plan, 1.9)
+  color fets "#2a2d35"
+  // Chaîne de puissance sur la face avant : batterie, interrupteur, moteurs, roues
+  sketch fets_front_plan on xz(32.6) { s = rect(5.8, 5.4, center: [-26.6, 55.9]) + rect(5.8, 5.4, center: [-19.7, 55.9]) + rect(5.8, 5.4, center: [-12.8, 55.9]) + rect(5.8, 5.4, center: [-5.9, 55.9]) + rect(5.8, 5.4, center: [1, 55.9]) }
+  fets_front = extrude(fets_front_plan, 1.1)
+  color fets_front "#2a2d35"
+  sketch tvs_plan on xz(32.6) { s = rect(5.4, 3.7, center: [26.5, 63.2]) + rect(5.4, 3.7, center: [11, 56]) }
+  tvs = extrude(tvs_plan, 2.4)
+  color tvs "#2a2d35"
+  sketch cap_plan on xz(32.6) { cap = circle(d: 6.3, center: [36.6, 69.2]) }
+  cap = extrude(cap_plan, 7.7)
+  color cap "#8a8f98"
+  // Petits composants au dos de la face avant
+  sketch dos_plan on xz(29.8) { s = rect(47.5, 4.6, center: [-1.2, 45.8]) + rect(7, 4.6, center: [-36.6, 45.8]) + rect(7, 4.6, center: [36.6, 45.8]) + rect(3, 3, center: [-2.2, 51]) + rect(3, 3, center: [20.5, 55]) }
+  dos = extrude(dos_plan, 1.2)
+  color dos "#2a2d35"
+  sketch cpu_plan on xy(59.6) { s = rect(19.5, 23.7, center: [-15.5, -9.95]) }
+  cpu = extrude(cpu_plan, 4.4)
+  color cpu "#23407a"
+  sketch imu_plan on xy(60.6) { s = rect(22.8, 12.6, center: [13.7, -4.2]) }
+  imu = extrude(imu_plan, 3.4)
+  color imu "#7a68b8"
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

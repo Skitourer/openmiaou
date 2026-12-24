@@ -1,0 +1,24 @@
+partdown 2
+part "Manivelle du servo de queue" {
+  material "PETG"
+  color "#c8cdd6"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  sketch disc_plan on yz(20.05) { disc = circle(d: 19, center: [16, 66.9]) }
+  disc = extrude(disc_plan, 5.95)
+  sketch arm_plan on yz(23) { arm = circle(d: 19, center: [16, 66.9]) + polygon([[11.440, 69.975], [20.387, 83.240], [29.507, 77.090], [20.560, 63.825]]) + circle(d: 11, center: [24.947, 80.165]) }
+  arm = extrude(arm_plan, 5)
+  // L'insert mesure 5,7 mm : le bras est épaissi derrière lui
+  sketch boss_plan on yz(22.2) { boss = circle(d: 9, center: [24.947, 80.165]) }
+  boss = extrude(boss_plan, 1)
+  // 4 vis M3 x 6 dans le palonnier
+  sketch horn_plan on yz(40) { holes = circle(d: 3.4, center: [20.95, 71.85]) + circle(d: 3.4, center: [20.95, 61.95]) + circle(d: 3.4, center: [11.05, 71.85]) + circle(d: 3.4, center: [11.05, 61.95]) + circle(d: 6.6, center: [16, 66.9]) }
+  horn_holes = cut(horn_plan, depth: 30)
+  sketch head_plan on yz(40) { heads = circle(d: 6.2, center: [20.95, 71.85]) + circle(d: 6.2, center: [20.95, 61.95]) + circle(d: 6.2, center: [11.05, 71.85]) + circle(d: 6.2, center: [11.05, 61.95]) }
+  heads = cut(head_plan, depth: 16.5)
+  // Insert M3 pour la vis de la biellette
+  sketch insert_plan on yz(40) { hole = circle(d: 4, center: [24.947, 80.165]) }
+  insert = cut(insert_plan, depth: 30)
+  frame axis = place(origin: [0, 16, 66.9], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [0, 24.947, 80.165], z: [1, 0, 0], x: [0, 1, 0])
+}

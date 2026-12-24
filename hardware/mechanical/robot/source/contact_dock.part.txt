@@ -1,0 +1,11 @@
+partdown 2
+part "Contact de recharge en retrait" {
+  material "Brass"
+  color "#d8a93a"
+  bought
+  // rough: lame de contact derrière sa fente
+  param pole_x: length = 17 in 0..20 "Position"
+  sketch pad_plan on xz(48.7) { pad = rect(12.6, 5.4, center: [pole_x, 50]) }
+  pad = extrude(pad_plan, 1.2, down: true)
+  frame home = place(origin: [0, 9.5, -10], z: [0, 0, 1])
+}

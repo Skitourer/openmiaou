@@ -1,0 +1,29 @@
+partdown 2
+part "Haut-parleur ovale 40 x 28 mm" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 20 g
+  color "#3b4150"
+  bought
+  // rough: encombrement 40 x 28 x 12 mm du HP4028 ; forme d'un modèle voisin, aimant et cosses à relever sur la pièce reçue
+  let oval = formula(w, h, is: rect(w, h, center: [0, 124], corner: h / 2 - 0.1))
+  sketch frame_plan on xz(50.5) { plate = rect(40, 28.3, center: [0, 124], corner: 3) - oval(33.5, 22.5) }
+  plate = extrude(frame_plan, 2.5)
+  sketch basket_plan on xz(46.5) { basket = oval(36, 25) }
+  basket = extrude(basket_plan, 4)
+  color basket "#7d8390"
+  sketch magnet_plan on xz(41.5) { magnet = circle(d: 20, center: [0, 124]) }
+  magnet = extrude(magnet_plan, 5)
+  color magnet "#aeb4bf"
+  // Membrane, suspension et dôme
+  sketch cone_plan on xz(50.5) { ring = oval(33.4, 22.4) - oval(29, 18) }
+  surround = extrude(cone_plan, 1.7)
+  color surround "#15181f"
+  sketch dome_plan on xz(50.5) { dome = circle(d: 11, center: [0, 124]) }
+  dome = extrude(dome_plan, 1.2)
+  color dome "#15181f"
+  // Deux cosses à souder
+  sketch lug_plan on xz(46) { lugs = rect(3, 6, center: [14.5, 113]) + rect(3, 6, center: [9.5, 113]) }
+  lugs = extrude(lug_plan, 0.6)
+  color lugs "#d8a93a"
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

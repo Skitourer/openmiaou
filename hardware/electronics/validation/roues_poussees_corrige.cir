@@ -1,0 +1,17 @@
+pousse corrigee
+.include modele.cir
+Vemf e 0 DC 0
+Rm e e1 3.5
+Db e1 V_RM DB
+XQ7 V_MOT G7 VCR PFET
+XQ10 V_RM G7 VCR PFET
+R21 VCR G7 100k
+Drm 0 V_RM TVS15
+D1 0 V_MOT TVS13
+Rs V_MOT 0 220
+Rrm V_RM 0 10k
+.control
+dc Vemf 0 24 4
+print v(v_mot) v(v_rm)
+.endc
+.end

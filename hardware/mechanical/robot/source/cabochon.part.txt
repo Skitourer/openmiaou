@@ -1,0 +1,12 @@
+partdown 2
+part "Cabochon" {
+  material "PETG"
+  color "#c9302f"
+  made by print(walls: 2, infill: 15)
+  // Dôme qui empêche le chat de rester à plat sur le flanc ; tenu par 3 vis venant de l'intérieur de la roue
+  sketch half on xz { dome = path([0, 28], line([49, 28]), line([49, 30]), spline([[35, 42.5], [16.5, 52.5], [0, 54.5]], smooth: start)) }
+  cap = revolve(half, axis: y)
+  sketch pilot_plan on xy(36.5) { holes = circle(d: 2.6, center: [0, -22]) + circle(d: 2.6, center: [19.053, 11]) + circle(d: 2.6, center: [-19.053, 11]) }
+  pilots = cut(pilot_plan, depth: 12)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

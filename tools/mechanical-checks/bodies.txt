@@ -1,0 +1,336 @@
+"bas": about x -69..69, y -74.7..0, z 33..205 mm, 83502 mm3, 106 g
+"haut": about x -69..69, y 0.3..72.85, z 33..205 mm, 89357 mm3, 113.5 g
+"joue_d": about x 52.6..69, y -53.04..7, z 37.2..115.7 mm, 9063 mm3, 11.5 g
+"joue_g": about x -69..-52.6, y -53.04..7, z 37.2..115.7 mm, 9063 mm3, 11.5 g
+"servo_patte_d": about x 16.9..56.5, y -47.2..-1.8, z 87.6..112.4 mm, 36266 mm3, 55 g
+"servo_patte_g": about x -56.5..-16.9, y -47.2..-1.8, z 87.6..112.4 mm, 36266 mm3, 55 g
+"patte_d": about x 42.98..67.7, y -116.53..-19.98, z 16..117.01 mm, 36800 mm3, 46.7 g
+"patte_g": about x -67.7..-42.97, y -116.53..-19.99, z 16..117.01 mm, 36799 mm3, 46.7 g
+"squelette": about x -64.7..64.7, y -54.5..68.76, z 53.15..125 mm, 56800 mm3, 72.1 g
+"batterie": about x -35.05..35.05, y -27.75..27.75, z 46..65.2 mm, 74682 mm3, 146 g
+"pi5": about x -45.5..42.5, y -22.5..34.7, z 117.6..135.2 mm, 37879 mm3, 50 g
+"carte": about x -41..41, y -47..2.2, z 53..84.8 mm, 23436 mm3, 46 g
+"haut_parleur": about x -20..20, y -52.5..-41, z 117.85..146.15 mm, 6290 mm3, 20 g
+"moteur_d": about x 72.35..93.5, y -37.25..37.25, z 32.75..107.25 mm, 80530 mm3, 200 g
+"moteur_g": about x -93.5..-72.35, y -37.25..37.25, z 32.75..107.25 mm, 80530 mm3, 200 g
+"moteur_fixe_d": about x 69..80.5, y -12.5..12.5, z 57.5..82.5 mm, 3844 mm3, 60 g
+"moteur_fixe_g": about x -80.5..-69, y -12.5..12.5, z 57.5..82.5 mm, 3844 mm3, 60 g
+"roue_d": about x 72..100, y -62.94..63, z 7.01..132.99 mm, 252421 mm3, 320.6 g
+"roue_g": about x -100..-72, y -63..62.94, z 7.01..132.99 mm, 252421 mm3, 320.6 g
+"pneu_d": about x 72..100, y -69.96..69.96, z 0.04..139.96 mm, 73143 mm3, 88.5 g
+"pneu_g": about x -100..-72, y -69.96..69.96, z 0.04..139.96 mm, 73143 mm3, 88.5 g
+"cabochon_d": about x 100..127.09, y -49..49, z 21..119 mm, 116589 mm3, 148.1 g
+"cabochon_g": about x -127.09..-100, y -49..49, z 21..119 mm, 116589 mm3, 148.1 g
+"servo_queue": about x -18.1..21.5, y 3.6..28.4, z 66.7..112.1 mm, 36266 mm3, 55 g
+"hanche": about x -39..39, y 35.73..83, z 55..105 mm, 35971 mm3, 45.7 g
+"servo_bascule": about x -35.2..10.2, y 39.9..79.5, z 67.6..92.4 mm, 36266 mm3, 55 g
+"queue": about x -14.35..14.34, y 86..183.11, z 12..120 mm, 94714 mm3, 120.3 g
+"moyeu_queue": about x -13.5..13.5, y 78.05..98, z 66.51..93.49 mm, 5624 mm3, 7.1 g
+"axe_hanche_d": about x 36.2..48.4, y 39..67.8, z 70.2..89.8 mm, 1704 mm3, 2.2 g
+"axe_hanche_g": about x -48.4..-36.2, y 39..67.8, z 70.2..89.8 mm, 1704 mm3, 2.2 g
+"manivelle": about x 20.05..28, y 6.51..30.45, z 67.4..95.65 mm, 1941 mm3, 2.5 g
+"biellette": about x 28.1..36.55, y 19.66..72.45, z 84.87..98.76 mm, 1838 mm3, 2.3 g
+"bague_biellette": about x 28.05..33.85, y 20.45..29.45, z 85.67..94.66 mm, 146 mm3, 0.39 g
+"rondelle_biellette": about x 36.6..37.4, y 62.45..71.45, z 88.76..97.76 mm, 44 mm3, 0.35 g
+"bout": about x -10.75..10.75, y 154.45..200.53, z 102..308.52 mm, 58651 mm3, 74.5 g
+"patin": about x -12.99..13, y 120..146, z 0..15 mm, 4802 mm3, 6.8 g
+"servo_cou": about x -12.4..12.4, y -10.2..35.2, z 158.4..198 mm, 36266 mm3, 55 g
+"cou": about x -48.12..48.13, y -48.9..48.38, z 196.5..270.16 mm, 49336 mm3, 62.7 g
+"servo_tete": about x -18.1..21.5, y -12.4..12.4, z 223.3..268.7 mm, 36919 mm3, 55 g
+"masque": about x -88.59..88.59, y -79.14..16.36, z 219.49..297.52 mm, 47490 mm3, 60.3 g
+"crane": about x -88.6..88.59, y -52.38..60.69, z 223.78..311.03 mm, 75911 mm3, 96.4 g
+"etrier": about x -51.84..51.84, y -47.6..29.5, z 248.04..297.5 mm, 19306 mm3, 24.5 g
+"oeil_d": about x 19.75..57.25, y -55..-51, z 250.25..287.75 mm, 4418 mm3, 9 g
+"oeil_g": about x -57.25..-19.75, y -55..-51, z 250.25..287.75 mm, 4418 mm3, 9 g
+"iris_d": about x 22.5..53.5, y -55.35..-55.05, z 253.5..284.5 mm, 153 mm3, 0.1 g
+"iris_g": about x -53.5..-22.5, y -55.35..-55.05, z 253.5..284.5 mm, 153 mm3, 0.1 g
+"reflet_d": about x 38.75..45.25, y -55.7..-55.4, z 272.75..279.25 mm, 10 mm3, 0.1 g
+"reflet_g": about x -35.25..-28.75, y -55.7..-55.4, z 272.75..279.25 mm, 10 mm3, 0.1 g
+"truffe": about x -8.4..8.4, y -82..-71.6, z 238.4..255.2 mm, 1054 mm3, 1.3 g
+"chassis_face": about x -59..59, y -61.9..-47.6, z 232.01..289.5 mm, 7726 mm3, 9.8 g
+"camera": about x -12.5..12.5, y -70.6..-59.1, z 232.45..256.35 mm, 1509 mm3, 4 g
+"servo_oreille_d": about x 31.33..53.15, y -3.7..28.7, z 268.33..298.35 mm, 6945 mm3, 12 g
+"servo_oreille_g": about x -53.15..-31.33, y -3.7..28.7, z 268.33..298.35 mm, 6945 mm3, 12 g
+"oreille_d": about x 30.78..77.17, y 2.2..12.7, z 294.65..348.02 mm, 13661 mm3, 16.5 g
+"oreille_g": about x -77.18..-30.78, y 2.2..12.7, z 294.66..348.03 mm, 13661 mm3, 16.5 g
+"insert_d": about x 44.57..70.62, y 2.6..3.8, z 308.1..337.25 mm, 585 mm3, 0.71 g
+"insert_g": about x -70.62..-44.57, y 2.6..3.8, z 308.1..337.25 mm, 585 mm3, 0.71 g
+"collier": about x -49.7..49.7, y -49.7..47.38, z 192.57..199 mm, 3126 mm3, 4 g
+"usb_c": about x -10.15..10.15, y -67.4..-52.2, z 69.33..73.65 mm, 507 mm3, 4 g
+"contact_dock": about x 10.7..23.3, y -58.2..-57, z 57.3..62.7 mm, 82 mm3, 0.69 g
+"contact_dock_g": about x -23.3..-10.7, y -58.2..-57, z 57.3..62.7 mm, 82 mm3, 0.69 g
+"extension": about x 19..28.6, y 10..24, z 165..193 mm, 1406 mm3, 6 g
+"cable_extension": about x 24.05..39.64, y -13.06..17.99, z 135.48..175.14 mm, 170 mm3, 0.2 g
+"toucher_dos": about x -9.99..10, y 48.6..56.57, z 156.55..175.2 mm, 126 mm3, 1.1 g
+"toucher_tete": about x -9.99..10, y -10..10, z 304.9..305.3 mm, 126 mm3, 1.1 g
+"carte_tete": about x -15.9..15.9, y -19..18, z 283.5..304.6 mm, 5002 mm3, 12 g
+"nappe_camera": about x -35.25..8.12, y -58.49..25.25, z 121.8..287.77 mm, 1032 mm3, 1.4 g
+"cable_roue_d": about x 34.63..69.36, y -45.3..1.65, z 58.62..80.98 mm, 389 mm3, 0.47 g
+"cable_roue_g": about x -69.36..-34.63, y -45.3..1.64, z 58.65..80.97 mm, 389 mm3, 0.47 g
+"contact_dock_c": about x -6.3..6.3, y -58.2..-57, z 57.3..62.7 mm, 82 mm3, 0.69 g
+"etagere": about x -30.5..29.5, y -34.01..41, z 153.5..204.8 mm, 21326 mm3, 27.1 g
+"cadre": about x -43.2..43.2, y -38..38, z 36.3..83.5 mm, 16636 mm3, 21.1 g
+"trappe": about x -38..38, y -39.7..39.7, z 33..45.9 mm, 20132 mm3, 25.6 g
+"bride_servo_d": about x 21..46, y -54.59..5.19, z 85..88.4 mm, 2662 mm3, 3.4 g
+"bride_servo_g": about x -46..-21, y -54.59..5.19, z 85..88.4 mm, 2662 mm3, 3.4 g
+"entretoise_1": about x 18.26..23.75, y 34.25..39.75, z 115.6..160.6 mm, 848 mm3, 7.2 g
+"entretoise_2": about x -23.74..-18.25, y 34.25..39.75, z 115.6..160.6 mm, 848 mm3, 7.2 g
+"entretoise_3": about x 22.26..27.75, y -31.25..-25.75, z 115.6..160.6 mm, 848 mm3, 7.2 g
+"entretoise_4": about x -27.74..-22.25, y -31.25..-25.75, z 115.6..160.6 mm, 848 mm3, 7.2 g
+"connecteur_cou": about x -28..-20, y -8..8, z 163.8..170.8 mm, 890 mm3, 0.93 g
+"bride_cou": about x -26..26, y 25..33, z 163.8..196.4 mm, 2229 mm3, 2.8 g
+"platine_boutons": about x -20..21, y 53.1..69.19, z 112.8..137.8 mm, 2604 mm3, 3.3 g
+"interrupteur": about x -11.7..9.3, y 44.5..67.9, z 120.7..135.7 mm, 3316 mm3, 5 g
+"poussoir": about x 9.64..18.76, y 47.8..67.5, z 124.25..132.15 mm, 508 mm3, 2 g
+"fils_boutons": about x -47.43..3.19, y -45.78..62.8, z 58.87..114.19 mm, 713 mm3, 0.86 g
+"porte_prises": about x -23.5..23.5, y -66.8..-38.3, z 43.6..73.33 mm, 5021 mm3, 6.4 g
+"aimant": about x -6..6, y -57.3..-51.3, z 50.4..56.4 mm, 339 mm3, 2.5 g
+"berceau_hp": about x -39.97..40, y -54.9..-46.9, z 115.6..146.3 mm, 4347 mm3, 5.5 g
+"barre_hp": about x -24..24, y -54.1..-47.1, z 146.3..148.3 mm, 637 mm3, 0.81 g
+"reglette": about x -19.5..41, y -23.4..8.8, z 121.7..139.8 mm, 4483 mm3, 12 g
+"platine_d": about x 60..69, y -19.25..19.25, z 50.75..120.5 mm, 11431 mm3, 14.5 g
+"platine_g": about x -69..-60, y -19.25..19.25, z 50.75..120.5 mm, 11431 mm3, 14.5 g
+"fils_cou": about x -25.55..13.83, y -20.12..14.07, z 175.75..283.88 mm, 1267 mm3, 1.5 g
+"cable_pi": about x -14.11..2.3, y -32.16..-8.96, z 82.47..146.1 mm, 1105 mm3, 1.3 g
+"cable_cou": about x -34.21..-7.83, y -48.75..-9.16, z 79.32..174.96 mm, 474 mm3, 0.57 g
+"cable_queue": about x -25.03..-7.6, y -48.03..12.07, z 79.22..92.32 mm, 376 mm3, 0.45 g
+"cable_pattes": about x -9.02..9.02, y -46.74..-21.97, z 79.55..95.81 mm, 134 mm3, 0.16 g
+"fils_hp": about x 10.89..41.34, y -45.37..-7.92, z 118.16..127.6 mm, 538 mm3, 0.65 g
+"ampli": about x 22.4..40.9, y -11.6..6.4, z 125..132.9 mm, 978 mm3, 3 g
+"cable_tete": about x -23.62..13.64, y -21.44..-8.95, z 139.45..180.06 mm, 216 mm3, 0.26 g
+"ventilateur": about x 29.5..39.5, y -21.5..8.5, z 154..184 mm, 4362 mm3, 9 g
+"conduit": about x 39.5..60.5, y -21.5..8.5, z 154..184 mm, 2455 mm3, 3.1 g
+"fil_ventilo": about x 29.49..34.87, y 3.11..11.99, z 139.64..161.8 mm, 43 mm3, 0.052 g
+"cable_sonde": about x 22.62..44.6, y -44.49..-18.25, z 59.19..73.88 mm, 89 mm3, 0.11 g
+"fils_collier": about x 5.04..34.06, y -47.98..43.98, z 59.03..191.97 mm, 533 mm3, 0.64 g
+"fil_dos": about x -4.76..13.14, y -45.99..50.75, z 59.32..165.75 mm, 232 mm3, 0.28 g
+"cable_batterie": about x -36.95..-13.15, y -52.99..-5.1, z 38.64..82.22 mm, 858 mm3, 1 g
+"cable_charge": about x -10.05..1.1, y -54.87..-41.04, z 58.83..72.7 mm, 115 mm3, 0.14 g
+"bus_bascule": about x -30.08..-14.02, y 19.93..39.38, z 73.04..92.32 mm, 158 mm3, 0.19 g
+"fils_oeil_d": about x 10.54..39.38, y -52.38..-12.65, z 244.64..303.35 mm, 479 mm3, 0.57 g
+"fils_oeil_g": about x -39.38..-10.54, y -52.37..-12.67, z 244.65..303.34 mm, 480 mm3, 0.58 g
+"fils_oreille_d": about x 10.91..46.39, y 14.22..31, z 273.58..283.57 mm, 138 mm3, 0.17 g
+"fils_oreille_g": about x -46.4..-10.91, y 14.25..31, z 273.58..283.6 mm, 138 mm3, 0.17 g
+"fil_toucher": about x -5.58..12.64, y -22.58..0.61, z 300.4..305.1 mm, 31 mm3, 0.038 g
+"bus_servo_tete": about x -25.3..-2.34, y -17.67..-4.06, z 234.3..247.2 mm, 148 mm3, 0.18 g
+"moyeu_d": about x 43.92..61.12, y 3.3..10.7, z 293.25..312.95 mm, 792 mm3, 1 g
+"moyeu_g": about x -61.12..-43.92, y 3.3..10.7, z 293.25..312.95 mm, 792 mm3, 1 g
+"capteur_distance": about x -8.9..8.9, y -68.8..-65.7, z 96.65..109.35 mm, 378 mm3, 1 g
+"support_capteur": about x -40..40, y -65.7..-46.7, z 97.6..122.6 mm, 2222 mm3, 2.8 g
+"support_charge": about x -55.55..-46.4, y -15..26.2, z 113.2..153.6 mm, 3062 mm3, 3.9 g
+"module_charge": about x -60.8..-51.9, y -14..14, z 122.1..153.1 mm, 2576 mm3, 12 g
+"prise_batterie": about x -15..15, y -12.2..13.5, z 37.2..44.2 mm, 3720 mm3, 8 g
+"fils_batterie": about x -39.57..25.86, y -16.41..10.33, z 38.61..59.82 mm, 905 mm3, 1.1 g
+"cable_module": about x -60.4..-11.43, y -39.56..-1.06, z 82.46..144.5 mm, 1089 mm3, 1.3 g
+"fils_capteur": about x -5.81..19.52, y -65.47..-41.08, z 79.51..99.23 mm, 113 mm3, 0.14 g
+"insert_chassis_hanche_1_86_6": about x 40.3..46, y 56.02..59.98, z 84.62..88.58 mm, 40 mm3, 0.34 g
+"insert_chassis_hanche_1_73_4": about x 40.3..46, y 56.02..59.98, z 71.42..75.38 mm, 40 mm3, 0.34 g
+"insert_chassis_platine_1": about x 54.3..60, y 11.42..15.38, z 107.02..110.98 mm, 40 mm3, 0.34 g
+"insert_chassis_boutons_1": about x 11.72..15.68, y 47.3..53, z 114.22..118.18 mm, 40 mm3, 0.34 g
+"insert_chassis_hanche_m1_86_6": about x -46..-40.3, y 56.02..59.98, z 84.62..88.58 mm, 40 mm3, 0.34 g
+"insert_chassis_hanche_m1_73_4": about x -46..-40.3, y 56.02..59.98, z 71.42..75.38 mm, 40 mm3, 0.34 g
+"insert_chassis_platine_m1": about x -60..-54.3, y 11.42..15.38, z 107.02..110.98 mm, 40 mm3, 0.34 g
+"insert_chassis_boutons_m1": about x -15.68..-11.72, y 47.3..53, z 114.22..118.18 mm, 40 mm3, 0.34 g
+"insert_chassis_support_charge": about x -52.98..-49.02, y 19.52..23.48, z 109.9..115.6 mm, 40 mm3, 0.34 g
+"vis_entretoise_25_m28_5": about x 22..28, y -31.5..-25.5, z 113.15..120.9 mm, 52 mm3, 0.41 g
+"vis_entretoise_21_37": about x 18..24, y 34..40, z 113.15..120.9 mm, 52 mm3, 0.41 g
+"vis_entretoise_m21_37": about x -24..-18, y 34..40, z 113.15..120.9 mm, 52 mm3, 0.41 g
+"vis_entretoise_m25_m28_5": about x -28..-22, y -31.5..-25.5, z 113.15..120.9 mm, 52 mm3, 0.41 g
+"vis_bride_patte_1_1_7": about x 38..44, y -1.3..4.7, z 85.25..95 mm, 62 mm3, 0.48 g
+"vis_bride_patte_1_m50_9": about x 33..39, y -53.9..-47.9, z 85.25..95 mm, 62 mm3, 0.48 g
+"vis_bride_patte_m1_1_7": about x -44..-38, y -1.3..4.7, z 85.25..95 mm, 62 mm3, 0.48 g
+"vis_bride_patte_m1_m50_9": about x -39..-33, y -53.9..-47.9, z 85.25..95 mm, 62 mm3, 0.48 g
+"vis_manivelle_20_95_81_85": about x 17.5..26.5, y 18.2..23.7, z 79.1..84.6 mm, 91 mm3, 0.71 g
+"vis_manivelle_20_95_71_95": about x 17.5..26.5, y 18.2..23.7, z 69.2..74.7 mm, 91 mm3, 0.71 g
+"vis_manivelle_11_05_81_85": about x 17.5..26.5, y 8.3..13.8, z 79.1..84.6 mm, 91 mm3, 0.71 g
+"vis_manivelle_11_05_71_95": about x 17.5..26.5, y 8.3..13.8, z 69.2..74.7 mm, 91 mm3, 0.71 g
+"insert_manivelle_biellette": about x 22.3..28, y 22.97..26.93, z 88.19..92.14 mm, 40 mm3, 0.34 g
+"insert_biellette": about x 28.1..33.8, y 64.97..68.93, z 91.29..95.24 mm, 40 mm3, 0.34 g
+"vis_biellette_hanche": about x 29.4..39.05, y 64.1..69.8, z 90.42..96.11 mm, 72 mm3, 0.57 g
+"vis_servo_bascule_m29_90_25": about x -30.9..-27.1, y 72.2..80.2, z 88.35..92.15 mm, 32 mm3, 0.25 g
+"vis_servo_bascule_m29_69_75": about x -30.9..-27.1, y 72.2..80.2, z 67.85..71.65 mm, 32 mm3, 0.25 g
+"vis_servo_bascule_m8_3_90_25": about x -10.2..-6.4, y 72.2..80.2, z 88.35..92.15 mm, 32 mm3, 0.25 g
+"vis_moyeu_queue_4_95_84_95": about x 2.2..7.7, y 76.1..85.1, z 82.2..87.7 mm, 91 mm3, 0.71 g
+"vis_moyeu_queue_4_95_75_05": about x 2.2..7.7, y 76.1..85.1, z 72.3..77.8 mm, 91 mm3, 0.71 g
+"vis_moyeu_queue_m4_95_84_95": about x -7.7..-2.2, y 76.1..85.1, z 82.2..87.7 mm, 91 mm3, 0.71 g
+"vis_moyeu_queue_m4_95_75_05": about x -7.7..-2.2, y 76.1..85.1, z 72.3..77.8 mm, 91 mm3, 0.71 g
+"insert_queue_bout_1": about x -0.2..5.5, y 167.02..170.98, z 112.02..115.98 mm, 40 mm3, 0.34 g
+"insert_queue_bout_m1": about x -5.5..0.2, y 167.02..170.98, z 105.02..108.98 mm, 40 mm3, 0.34 g
+"insert_queue_1": about x 2.9..8.6, y 90.02..93.98, z 78.02..81.98 mm, 40 mm3, 0.34 g
+"insert_queue_m1": about x -8.6..-2.9, y 90.02..93.98, z 78.02..81.98 mm, 40 mm3, 0.34 g
+"insert_queue_patin": about x -1.98..1.98, y 131.02..134.98, z 15.3..21 mm, 40 mm3, 0.34 g
+"vis_bout_d": about x -0.2..10.8, y 166.25..171.75, z 111.25..116.75 mm, 101 mm3, 0.79 g
+"vis_bout_g": about x -10.8..0.2, y 166.25..171.75, z 104.25..109.75 mm, 101 mm3, 0.79 g
+"vis_patin": about x -2.74..2.74, y 130.25..135.75, z 5..20 mm, 120 mm3, 0.95 g
+"insert_ventilo_m18_5_157": about x 23.8..29.5, y -20.48..-16.52, z 155.02..158.98 mm, 40 mm3, 0.34 g
+"insert_ventilo_m18_5_181": about x 23.8..29.5, y -20.48..-16.52, z 179.02..182.98 mm, 40 mm3, 0.34 g
+"insert_ventilo_5_5_181": about x 23.8..29.5, y 3.52..7.48, z 179.02..182.98 mm, 40 mm3, 0.34 g
+"insert_bride_cou_1": about x 20.02..23.98, y 27.02..30.98, z 158.1..163.8 mm, 40 mm3, 0.34 g
+"insert_bride_cou_m1": about x -23.98..-20.02, y 27.02..30.98, z 158.1..163.8 mm, 40 mm3, 0.34 g
+"vis_ventilo_m18_5_157": about x 25.5..44.5, y -21.24..-15.75, z 154.25..159.75 mm, 140 mm3, 1.1 g
+"vis_ventilo_m18_5_181": about x 25.5..44.5, y -21.24..-15.75, z 178.25..183.75 mm, 140 mm3, 1.1 g
+"vis_ventilo_5_5_181": about x 25.5..44.5, y 2.76..8.25, z 178.25..183.75 mm, 140 mm3, 1.1 g
+"vis_module_11_5_124_6": about x -57.8..-47.3, y 9.25..13.75, z 122.35..126.85 mm, 60 mm3, 0.47 g
+"vis_module_11_5_150_6": about x -57.8..-47.3, y 9.25..13.75, z 148.35..152.85 mm, 60 mm3, 0.47 g
+"vis_module_m11_5_124_6": about x -57.8..-47.3, y -13.75..-9.25, z 122.35..126.85 mm, 60 mm3, 0.47 g
+"vis_module_m11_5_150_6": about x -57.8..-47.3, y -13.75..-9.25, z 148.35..152.85 mm, 60 mm3, 0.47 g
+"vis_usb_7_8": about x 5.7..9.5, y -65.6..-61.8, z 65.35..72.35 mm, 30 mm3, 0.24 g
+"vis_usb_m7_8": about x -9.5..-5.7, y -65.6..-61.8, z 65.35..72.35 mm, 30 mm3, 0.24 g
+"insert_joue_d": about x 59.6..65.3, y -9.98..-6.02, z 107.72..111.68 mm, 40 mm3, 0.34 g
+"vis_moteur_d_0": about x 62..74, y -2.4..2.4, z 58.6..63.4 mm, 65 mm3, 0.51 g
+"vis_moteur_d_7_8": about x 62..74, y 5.4..10.2, z 72.1..76.9 mm, 65 mm3, 0.51 g
+"vis_moteur_d_m7_8": about x 62..74, y -10.2..-5.4, z 72.1..76.9 mm, 65 mm3, 0.51 g
+"insert_joue_g": about x -65.3..-59.6, y -9.98..-6.02, z 107.72..111.68 mm, 40 mm3, 0.34 g
+"vis_moteur_g_0": about x -74..-62, y -2.4..2.4, z 58.6..63.4 mm, 65 mm3, 0.51 g
+"vis_moteur_g_7_8": about x -74..-62, y 5.4..10.2, z 72.1..76.9 mm, 65 mm3, 0.51 g
+"vis_moteur_g_m7_8": about x -74..-62, y -10.2..-5.4, z 72.1..76.9 mm, 65 mm3, 0.51 g
+"insert_cadre_bas_16_1": about x 14.02..17.98, y 31.52..35.48, z 36.3..42 mm, 40 mm3, 0.34 g
+"insert_cadre_bas_16_m1": about x 14.02..17.98, y -35.48..-31.52, z 36.3..42 mm, 40 mm3, 0.34 g
+"insert_cadre_bas_0_1": about x -1.98..1.98, y 31.52..35.48, z 36.3..42 mm, 40 mm3, 0.34 g
+"insert_cadre_bas_0_m1": about x -1.98..1.98, y -35.48..-31.52, z 36.3..42 mm, 40 mm3, 0.34 g
+"insert_cadre_bas_m16_1": about x -17.98..-14.02, y 31.52..35.48, z 36.3..42 mm, 40 mm3, 0.34 g
+"insert_cadre_bas_m16_m1": about x -17.98..-14.02, y -35.48..-31.52, z 36.3..42 mm, 40 mm3, 0.34 g
+"insert_roue_d_0_97094": about x 79.52..83.48, y 54.19..60.67, z 81.55..86.76 mm, 40 mm3, 0.34 g
+"insert_roue_d_m0_56806": about x 79.52..83.48, y -36.85..-30.35, z 115.21..122.15 mm, 40 mm3, 0.34 g
+"insert_roue_d_m0_12054": about x 79.52..83.48, y -9.44..-4.82, z 8.21..14.35 mm, 40 mm3, 0.34 g
+"vis_cabochon_d_0": about x 94..107, y -2.75..2.75, z 45.25..50.75 mm, 111 mm3, 0.87 g
+"vis_cabochon_d_19_05": about x 94..107, y 16.3..21.8, z 78.25..83.75 mm, 111 mm3, 0.87 g
+"vis_cabochon_d_m19_05": about x 94..107, y -21.8..-16.3, z 78.25..83.75 mm, 111 mm3, 0.87 g
+"insert_roue_g_0_97094": about x -83.48..-79.52, y -60.67..-54.19, z 81.55..86.76 mm, 40 mm3, 0.34 g
+"insert_roue_g_m0_56806": about x -83.48..-79.52, y 30.35..36.85, z 115.21..122.15 mm, 40 mm3, 0.34 g
+"insert_roue_g_m0_12054": about x -83.48..-79.52, y 4.82..9.44, z 8.21..14.35 mm, 40 mm3, 0.34 g
+"vis_cabochon_g_0": about x -107..-94, y -2.75..2.75, z 45.25..50.75 mm, 111 mm3, 0.87 g
+"vis_cabochon_g_19_05": about x -107..-94, y -21.8..-16.3, z 78.25..83.75 mm, 111 mm3, 0.87 g
+"vis_cabochon_g_m19_05": about x -107..-94, y 16.3..21.8, z 78.25..83.75 mm, 111 mm3, 0.87 g
+"vis_barre_22_2": about x 19.95..24.45, y -53.45..-48.95, z 138.3..150.8 mm, 66 mm3, 0.52 g
+"vis_barre_m22_2": about x -24.45..-19.95, y -53.45..-48.95, z 138.3..150.8 mm, 66 mm3, 0.52 g
+"vis_capteur_6_4": about x 4.5..8.3, y -69.3..-59.3, z 104.7..108.5 mm, 36 mm3, 0.28 g
+"vis_capteur_m6_4": about x -8.3..-4.5, y -69.3..-59.3, z 104.7..108.5 mm, 36 mm3, 0.28 g
+"vis_servo_queue_26_25": about x -19.7..-11.7, y 24.35..28.15, z 107.8..111.6 mm, 32 mm3, 0.25 g
+"vis_servo_queue_5_75": about x -19.7..-11.7, y 3.85..7.65, z 107.8..111.6 mm, 32 mm3, 0.25 g
+"vis_cadre_1_24_6": about x 33.8..44.8, y 21.25..26.75, z 69.75..75.25 mm, 101 mm3, 0.79 g
+"vis_cadre_m1_24_6": about x -44.8..-33.8, y 21.25..26.75, z 69.75..75.25 mm, 101 mm3, 0.79 g
+"vis_cadre_1_19": about x 33.8..44.8, y 15.05..20.55, z 69.75..75.25 mm, 101 mm3, 0.79 g
+"vis_cadre_m1_19": about x -44.8..-33.8, y 15.05..20.55, z 69.75..75.25 mm, 101 mm3, 0.79 g
+"vis_carte_d": about x 27.15..31.65, y -35.1..-24.6, z 76.75..81.25 mm, 60 mm3, 0.47 g
+"vis_carte_g": about x -31.65..-27.15, y -35.1..-24.6, z 71.25..75.75 mm, 60 mm3, 0.47 g
+"vis_axe_hanche_1_86_6": about x 40.4..50.05, y 55.15..60.85, z 83.75..89.45 mm, 72 mm3, 0.57 g
+"vis_axe_hanche_1_73_4": about x 40.4..50.05, y 55.15..60.85, z 70.55..76.25 mm, 72 mm3, 0.57 g
+"vis_axe_hanche_m1_86_6": about x -50.05..-40.4, y 55.15..60.85, z 83.75..89.45 mm, 72 mm3, 0.57 g
+"vis_axe_hanche_m1_73_4": about x -50.05..-40.4, y 55.15..60.85, z 70.55..76.25 mm, 72 mm3, 0.57 g
+"vis_biellette_manivelle": about x 23.85..35.5, y 22.1..27.8, z 87.32..93.01 mm, 82 mm3, 0.64 g
+"vis_platine_d_haut": about x 51.8..64.8, y 10.65..16.15, z 106.25..111.75 mm, 111 mm3, 0.87 g
+"vis_platine_d_ecrou": about x 55.8..64.8, y -9.75..-4.25, z 113.55..119.05 mm, 91 mm3, 0.71 g
+"vis_platine_g_haut": about x -64.8..-51.8, y 10.65..16.15, z 106.25..111.75 mm, 111 mm3, 0.87 g
+"vis_platine_g_ecrou": about x -64.8..-55.8, y -9.75..-4.25, z 113.55..119.05 mm, 91 mm3, 0.71 g
+"vis_pi_39_30": about x 36.75..41.25, y 27.75..32.25, z 113.2..121.7 mm, 53 mm3, 0.42 g
+"vis_pi_39_m19": about x 36.75..41.25, y -21.25..-16.75, z 113.2..121.7 mm, 53 mm3, 0.42 g
+"vis_pi_m19_30": about x -21.25..-16.75, y 27.75..32.25, z 113.2..121.7 mm, 53 mm3, 0.42 g
+"vis_pi_m19_m19": about x -21.25..-16.75, y -21.25..-16.75, z 113.2..121.7 mm, 53 mm3, 0.42 g
+"vis_support_charge": about x -53.75..-48.25, y 18.75..24.25, z 110.6..121.6 mm, 101 mm3, 0.79 g
+"vis_etagere_21_37": about x 18.25..23.75, y 34.25..39.75, z 155.8..166.8 mm, 101 mm3, 0.79 g
+"vis_etagere_m21_37": about x -23.75..-18.25, y 34.25..39.75, z 155.8..166.8 mm, 101 mm3, 0.79 g
+"vis_etagere_25_m28_5": about x 22.25..27.75, y -31.25..-25.75, z 155.8..166.8 mm, 101 mm3, 0.79 g
+"vis_etagere_m25_m28_5": about x -27.75..-22.25, y -31.25..-25.75, z 155.8..166.8 mm, 101 mm3, 0.79 g
+"vis_platine_boutons_1": about x 10.96..16.45, y 46.5..65.5, z 113.45..118.95 mm, 140 mm3, 1.1 g
+"vis_platine_boutons_m1": about x -16.44..-10.95, y 46.5..65.5, z 113.45..118.95 mm, 140 mm3, 1.1 g
+"vis_berceau_1": about x 33.26..38.74, y -53.65..-48.15, z 108.6..123.6 mm, 120 mm3, 0.95 g
+"vis_berceau_m1": about x -38.74..-33.26, y -53.65..-48.15, z 108.6..123.6 mm, 120 mm3, 0.95 g
+"vis_bride_cou_1": about x 19.25..24.75, y 26.25..31.75, z 158.8..169.8 mm, 101 mm3, 0.79 g
+"vis_bride_cou_m1": about x -24.75..-19.25, y 26.25..31.75, z 158.8..169.8 mm, 101 mm3, 0.79 g
+"vis_cou_palonnier_4_95_4_95": about x 2.2..7.7, y 2.2..7.7, z 194.5..203.5 mm, 91 mm3, 0.71 g
+"vis_cou_palonnier_4_95_m4_95": about x 2.2..7.7, y -7.7..-2.2, z 194.5..203.5 mm, 91 mm3, 0.71 g
+"vis_cou_palonnier_m4_95_4_95": about x -7.7..-2.2, y 2.2..7.7, z 194.5..203.5 mm, 91 mm3, 0.71 g
+"vis_cou_palonnier_m4_95_m4_95": about x -7.7..-2.2, y -7.7..-2.2, z 194.5..203.5 mm, 91 mm3, 0.71 g
+"vis_servo_tete_d_10_25": about x 14.3..22.3, y 8.35..12.15, z 227.6..231.4 mm, 32 mm3, 0.25 g
+"vis_servo_tete_g_10_25": about x -19.6..-11.6, y 8.35..12.15, z 223.8..227.6 mm, 32 mm3, 0.25 g
+"vis_servo_tete_d_m10_25": about x 14.3..22.3, y -12.15..-8.35, z 227.6..231.4 mm, 32 mm3, 0.25 g
+"vis_servo_tete_g_m10_25": about x -19.6..-11.6, y -12.15..-8.35, z 223.8..227.6 mm, 32 mm3, 0.25 g
+"vis_servo_oreille_d_19_4": about x 40.63..46.98, y 24.5..28.3, z 280.18..289.8 mm, 31 mm3, 0.24 g
+"vis_servo_oreille_d_m8_4": about x 40.63..46.98, y -3.3..0.5, z 280.18..289.8 mm, 31 mm3, 0.24 g
+"vis_servo_oreille_g_19_4": about x -46.98..-40.63, y 24.5..28.3, z 280.18..289.8 mm, 31 mm3, 0.24 g
+"vis_servo_oreille_g_m8_4": about x -46.98..-40.63, y -3.3..0.5, z 280.18..289.8 mm, 31 mm3, 0.24 g
+"vis_carte_tete_13_5": about x 11.6..15.4, y 5.5..9.3, z 293.1..301.1 mm, 32 mm3, 0.25 g
+"vis_carte_tete_m13_5": about x -15.4..-11.6, y 0.1..3.9, z 293.1..301.1 mm, 32 mm3, 0.25 g
+"vis_face_1": about x 23.75..28.45, y -50.7..-41.2, z 278.15..282.85 mm, 46 mm3, 0.36 g
+"vis_face_m1": about x -28.45..-23.75, y -50.7..-41.2, z 278.15..282.85 mm, 46 mm3, 0.36 g
+"vis_camera_10_5_204_3": about x 8.6..12.4, y -65..-57, z 244.9..248.7 mm, 32 mm3, 0.25 g
+"vis_camera_10_5_191_8": about x 8.6..12.4, y -65..-57, z 232.4..236.2 mm, 32 mm3, 0.25 g
+"vis_camera_m10_5_204_3": about x -12.4..-8.6, y -65..-57, z 244.9..248.7 mm, 32 mm3, 0.25 g
+"vis_camera_m10_5_191_8": about x -12.4..-8.6, y -65..-57, z 232.4..236.2 mm, 32 mm3, 0.25 g
+"vis_etrier_d_m4_95_220_95": about x 17.5..26.5, y -7.7..-2.2, z 260.7..266.2 mm, 91 mm3, 0.71 g
+"vis_etrier_g_m4_95_220_95": about x -23.9..-14.9, y -7.7..-2.2, z 260.7..266.2 mm, 91 mm3, 0.71 g
+"vis_etrier_d_m4_95_211_05": about x 17.5..26.5, y -7.7..-2.2, z 250.8..256.3 mm, 91 mm3, 0.71 g
+"vis_etrier_g_m4_95_211_05": about x -23.9..-14.9, y -7.7..-2.2, z 250.8..256.3 mm, 91 mm3, 0.71 g
+"vis_etrier_d_4_95_211_05": about x 17.5..26.5, y 2.2..7.7, z 250.8..256.3 mm, 91 mm3, 0.71 g
+"vis_etrier_g_4_95_211_05": about x -23.9..-14.9, y 2.2..7.7, z 250.8..256.3 mm, 91 mm3, 0.71 g
+"insert_masque_1": about x 70.32..74.28, y -2.31..4.55, z 232.56..239.34 mm, 40 mm3, 0.34 g
+"insert_masque_m1": about x -74.28..-70.32, y -2.31..4.55, z 232.56..239.34 mm, 40 mm3, 0.34 g
+"vis_crane_1": about x 69.55..75.05, y -1.31..10.73, z 233.57..245.15 mm, 111 mm3, 0.87 g
+"vis_crane_m1": about x -75.05..-69.55, y -1.31..10.73, z 233.57..245.15 mm, 111 mm3, 0.87 g
+"vis_moyeu_oreille_d": about x 47.48..52.55, y 5.1..8.9, z 294.75..301.66 mm, 25 mm3, 0.2 g
+"vis_oreille_d_4_6": about x 55.69..59.49, y 6.7..14.7, z 302.37..306.17 mm, 32 mm3, 0.25 g
+"vis_oreille_d_m6_6": about x 45.56..49.35, y 6.7..14.7, z 307.13..310.93 mm, 32 mm3, 0.25 g
+"vis_moyeu_oreille_g": about x -52.55..-47.48, y 5.1..8.9, z 294.75..301.66 mm, 25 mm3, 0.2 g
+"vis_oreille_g_4_6": about x -59.48..-55.69, y 6.7..14.7, z 302.37..306.17 mm, 32 mm3, 0.25 g
+"vis_oreille_g_m6_6": about x -49.35..-45.55, y 6.7..14.7, z 307.13..310.93 mm, 32 mm3, 0.25 g
+"vis_extension_169": about x 14.6..23.1, y 14.75..19.25, z 166.75..171.25 mm, 53 mm3, 0.42 g
+"vis_extension_188": about x 14.6..23.1, y 14.75..19.25, z 185.75..190.25 mm, 53 mm3, 0.42 g
+"vis_coque_dos_1": about x 13.25..18.75, y 30.75..36.25, z 30..43 mm, 111 mm3, 0.87 g
+"vis_coque_dos_m1": about x -18.75..-13.25, y 30.75..36.25, z 30..43 mm, 111 mm3, 0.87 g
+"vis_joue_d": about x 61.2..70.2, y -10.75..-5.25, z 106.95..112.45 mm, 91 mm3, 0.71 g
+"vis_joue_g": about x -70.2..-61.2, y -10.75..-5.25, z 106.95..112.45 mm, 91 mm3, 0.71 g
+"vis_queue_1": about x 3.5..14.5, y 89.25..94.75, z 77.25..82.75 mm, 101 mm3, 0.79 g
+"vis_queue_m1": about x -14.5..-3.5, y 89.25..94.75, z 77.25..82.75 mm, 101 mm3, 0.79 g
+"vis_portemprises_1": about x 5.75..10.25, y -44.3..-31.8, z 45.15..49.65 mm, 66 mm3, 0.52 g
+"vis_portemprises_m1": about x -10.25..-5.75, y -44.3..-31.8, z 45.15..49.65 mm, 66 mm3, 0.52 g
+"vis_poitrail_1": about x 13.25..18.75, y -36.25..-30.75, z 30..43 mm, 111 mm3, 0.87 g
+"vis_poitrail_m1": about x -18.75..-13.25, y -36.25..-30.75, z 30..43 mm, 111 mm3, 0.87 g
+"vis_patte_d_m32_05_104_95": about x 53..62, y -34.8..-29.3, z 102.2..107.7 mm, 91 mm3, 0.71 g
+"vis_patte_d_m41_95_104_95": about x 53..62, y -44.7..-39.2, z 102.2..107.7 mm, 91 mm3, 0.71 g
+"vis_patte_d_m41_95_95_05": about x 53..62, y -44.7..-39.2, z 92.3..97.8 mm, 91 mm3, 0.71 g
+"vis_roue_d_0_97094": about x 80.25..82.75, y 35.87..60.74, z 77.7..86.11 mm, 120 mm3, 0.94 g
+"vis_roue_d_m0_56806": about x 80.25..82.75, y -36.39..-20.13, z 99.95..121.94 mm, 120 mm3, 0.94 g
+"vis_roue_d_m0_12054": about x 80.25..82.75, y -8.74..-3.25, z 8.05..33.17 mm, 120 mm3, 0.94 g
+"vis_patte_g_m32_05_104_95": about x -62..-53, y -34.8..-29.3, z 102.2..107.7 mm, 91 mm3, 0.71 g
+"vis_patte_g_m41_95_104_95": about x -62..-53, y -44.7..-39.2, z 102.2..107.7 mm, 91 mm3, 0.71 g
+"vis_patte_g_m41_95_95_05": about x -62..-53, y -44.7..-39.2, z 92.3..97.8 mm, 91 mm3, 0.71 g
+"vis_roue_g_0_97094": about x -82.75..-80.25, y -60.74..-35.87, z 77.7..86.11 mm, 120 mm3, 0.94 g
+"vis_roue_g_m0_56806": about x -82.75..-80.25, y 20.13..36.39, z 99.95..121.94 mm, 120 mm3, 0.94 g
+"vis_roue_g_m0_12054": about x -82.75..-80.25, y 3.25..8.74, z 8.05..33.17 mm, 120 mm3, 0.94 g
+"vis_trappe_1": about x -2.75..2.75, y 30.75..36.25, z 30..43 mm, 111 mm3, 0.87 g
+"vis_trappe_m1": about x -2.75..2.75, y -36.25..-30.75, z 30..43 mm, 111 mm3, 0.87 g
+"ecrou_platine_d": about x 57.1..59.5, y -9.75..-4.25, z 113.13..119.47 mm, 50 mm3, 0.39 g
+"ecrou_platine_g": about x -59.5..-57.1, y -9.75..-4.25, z 113.13..119.47 mm, 50 mm3, 0.39 g
+"nappe_a0": about x -35.248..-2.209, y -29.567..25.250, z 121.800..348.550 mm, 1 mm3
+"nappe_a1": about x -35.248..-0.658, y -28.604..25.250, z 121.800..348.527 mm, 1 mm3
+"nappe_a2": about x -35.248..0.863, y -28.604..25.250, z 121.800..348.458 mm, 1 mm3
+"nappe_a3": about x -35.248..2.354, y -28.604..25.250, z 121.800..348.343 mm, 1 mm3
+"nappe_a4": about x -35.248..3.813, y -28.604..25.250, z 121.800..348.182 mm, 1 mm3
+"nappe_a5": about x -35.248..5.241, y -28.604..25.250, z 121.800..347.976 mm, 1 mm3
+"nappe_a6": about x -35.248..6.636, y -28.604..25.250, z 121.800..347.726 mm, 1 mm3
+"nappe_a7": about x -35.248..8.000, y -28.604..25.250, z 121.800..347.430 mm, 1 mm3
+"nappe_c0": about x -35.248..8.000, y -28.604..25.250, z 121.800..347.430 mm, 1 mm3
+"nappe_c1": about x -35.248..8.000, y -28.604..25.250, z 121.800..347.340 mm, 1 mm3
+"nappe_c2": about x -35.248..8.000, y -28.604..25.250, z 121.800..347.068 mm, 1 mm3
+"nappe_c3": about x -35.248..8.000, y -28.604..25.250, z 121.800..346.619 mm, 1 mm3
+"nappe_c4": about x -35.248..8.000, y -28.604..25.250, z 121.800..345.995 mm, 1 mm3
+"nappe_c5": about x -35.248..8.000, y -28.604..25.250, z 121.800..345.203 mm, 1 mm3
+"nappe_c6": about x -35.248..8.000, y -30.376..25.250, z 121.800..344.249 mm, 1 mm3
+"nappe_c7": about x -35.248..8.000, y -32.235..25.250, z 121.800..343.141 mm, 1 mm3
+"nappe_f0": about x -35.248..8.000, y -32.235..25.250, z 121.800..343.141 mm, 1 mm3
+"nappe_f1": about x -35.248..8.000, y -40.260..25.250, z 121.800..343.035 mm, 1 mm3
+"nappe_f2": about x -35.248..8.000, y -48.014..25.250, z 121.800..341.467 mm, 1 mm3
+"nappe_f3": about x -35.248..8.000, y -55.267..25.250, z 121.800..338.500 mm, 1 mm3
+"nappe_f4": about x -35.248..8.000, y -61.805..25.250, z 121.800..334.239 mm, 1 mm3
+"nappe_f5": about x -35.248..8.000, y -67.437..25.250, z 121.800..328.823 mm, 1 mm3
+"nappe_f6": about x -35.248..8.000, y -72.002..25.250, z 121.800..322.426 mm, 1 mm3
+"nappe_f7": about x -35.248..8.000, y -75.377..25.250, z 121.800..315.246 mm, 1 mm3
+"nappe_f8": about x -35.248..8.000, y -77.505..25.250, z 121.800..308.900 mm, 1 mm3
+"nappe_f9": about x -35.248..8.000, y -78.342..25.250, z 121.800..304.140 mm, 1 mm3
+"nappe_f10": about x -35.248..8.000, y -77.853..25.250, z 121.800..299.870 mm, 1 mm3
+"nappe_f11": about x -35.248..8.000, y -76.074..25.250, z 121.800..296.073 mm, 1 mm3
+"nappe_f12": about x -35.248..8.000, y -73.084..25.250, z 121.800..293.314 mm, 1 mm3
+"nappe_f13": about x -35.248..8.000, y -68.996..25.250, z 121.800..291.218 mm, 1 mm3
+"nappe_f14": about x -35.248..8.000, y -63.957..25.250, z 121.800..289.413 mm, 1 mm3
+"nappe_f15": about x -35.248..8.000, y -58.481..25.250, z 121.800..287.766 mm, 1 mm3

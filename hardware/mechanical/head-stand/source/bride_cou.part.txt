@@ -1,0 +1,13 @@
+partdown 2
+part "Bride du servo de cou" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Retient le servo de cou ; elle ne ferme que si le palonnier est devant
+  sketch strap_plan on xz(-33) { strap = polygon([[-26, 128.8], [-26, 131.8], [-18.2, 131.8], [-18.2, 161.4], [18.2, 161.4], [18.2, 131.8], [26, 131.8], [26, 128.8], [15.4, 128.8], [15.4, 159.1], [7.4, 159.1], [7.4, 160.1], [-7.4, 160.1], [-7.4, 159.1], [-15.4, 159.1], [-15.4, 128.8]]) }
+  strap = extrude(strap_plan, 8)
+  sketch hole_plan on xy(140) { holes = circle(d: 3.4, center: [22, 29]) + circle(d: 3.4, center: [-22, 29]) }
+  holes = cut(hole_plan)
+  frame home = place(origin: [0, 0, -35], z: [0, 0, 1])
+}

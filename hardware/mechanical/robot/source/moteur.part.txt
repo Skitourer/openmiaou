@@ -1,0 +1,22 @@
+partdown 2
+part "Moteur-roue DDSM210, partie tournante" {
+  material "ABS"
+  mass 200 g
+  color "#3a3d44"
+  bought
+  // Cotes du plan et du modèle 3D du fabricant (version 2025) ; repère : face de fixation en z = 0
+  sketch body_plan on xy(4.5) { body = circle(d: 74.5) }
+  body = extrude(body_plan, 20)
+  // Sculptures : 13 creux sur chaque moitié de la bande, décalés d'un demi-pas
+  sketch groove_out on xy(24.5) { g = spin(rect(4, 4.2, center: [36.25, 0]), count: 13) }
+  grooves_out = cut(groove_out, depth: 10)
+  sketch groove_in on xy(14.5) { g = spin(polygon([[33.733, 6.255], [37.666, 7.224], [36.708, 11.108], [32.776, 10.138]]), count: 13) }
+  grooves_in = cut(groove_in, depth: 10)
+  sketch step_plan on xy(3.35) { s = circle(d: 35.6) }
+  step = extrude(step_plan, 2)
+  sketch bore_plan on xy(12) { bore = circle(d: 25.6) }
+  bore = cut(bore_plan, depth: 12)
+  sketch face_plan on xy(24.5) { f = circle(d: 14.6) }
+  face = cut(face_plan, depth: 1)
+  frame rim = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+}

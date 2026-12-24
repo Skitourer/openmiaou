@@ -1,0 +1,19 @@
+partdown 2
+part "Carte d'extension (V2, plus tard)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 6 g
+  color "#3fb7a8"
+  bought
+  // Carte de 14 x 28 mm au plus, vissée sur l'étagère. Un gabarit nu tient la place en V1
+  sketch board_plan on yz(19) { board = rect(14, 28, center: [17, 144], corner: 1) - circle(d: 2.8, center: [17, 134]) - circle(d: 2.8, center: [17, 153]) }
+  board = extrude(board_plan, 1.6)
+  // Hauteur réservée aux composants
+  sketch parts_plan on yz(20.6) { parts = rect(13, 7, center: [17, 145.3]) }
+  parts = extrude(parts_plan, 8)
+  color parts "#2a2d35"
+  // Prise JST SH, en bas, entre les deux vis
+  sketch plug_plan on yz(20.6) { plug = rect(6, 3, center: [17, 139]) }
+  plug = extrude(plug_plan, 4)
+  color plug "#e9e4d6"
+  frame home = place(origin: [0, 0, -35], z: [0, 0, 1])
+}

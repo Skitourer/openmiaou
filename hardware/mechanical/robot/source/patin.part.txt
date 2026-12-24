@@ -1,0 +1,16 @@
+partdown 2
+part "Patin" {
+  material "POM" (density: 0.00141 g/mm3)
+  color "#8a909c"
+  made by machine
+  or made by print, material "PETG"
+  // Dôme lisse qui glisse au sol sous la queue ; le téton du dessus le centre
+  sketch half on xz { dome = path([0, 0], line([3.6, 0]), arc([13, 7], radius: 13.5, way: ccw), line([13, 12]), line([5, 12]), line([5, 15]), line([0, 15])) }
+  glide = revolve(half, axis: y)
+  // Vis M3 x 12 par le dessous, tête enfoncée de 6 mm : elle ne touche pas le sol
+  sketch screw_plan on xy(20) { hole = circle(d: 3.4) }
+  screw = cut(screw_plan, depth: 30)
+  sketch head_plan on xy(8) { head = circle(d: 6.6) }
+  head = cut(head_plan, depth: 20)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

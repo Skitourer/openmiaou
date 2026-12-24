@@ -1,0 +1,25 @@
+partdown 2
+part "Platine des boutons" {
+  material "PETG"
+  color "#c8cdd6"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Vissée au châssis, derrière une ouverture du dos : la coque se retire sans rien débrancher
+  sketch plate_plan on xz(-48.8) { plate = rect(41, 25, center: [0.5, 115.3], corner: 2.5) }
+  plate = extrude(plate_plan, 2.2, down: true)
+  // Pieds jusqu'aux plots du châssis
+  sketch foot_plan on xz(-41.6) { feet = rect(7.4, 7, center: [13.7, 106.3]) + rect(7.4, 7, center: [-13.7, 106.3]) }
+  feet = extrude(foot_plan, 8, down: true)
+  // Cadre en saillie : il ferme l'espace entre la platine et la coque
+  sketch rim_plan on xz(-50) { rim = rect(34.2, 18.2, center: [3, 118.2], corner: 3.6) - rect(32, 16, center: [3, 118.2], corner: 2.5) }
+  rim = extrude(rim_plan, 9, down: true)
+  sketch shell_in on xz(11.5) { inside = path([0, 26.3], line([41.6, 26.3]), spline([[61.7, 43.9], [71.1, 86.2], [64.2, 132], [50.8, 172.1], [37.8, 192]]), line([0, 192])) }
+  trim = cut(shell_in, axis: y, outside: true)
+  // Découpe de l'interrupteur, 19 x 13 mm, et trou du poussoir, 5 mm
+  sketch hole_plan on xz(-40) { holes = rect(19.2, 13.1, center: [-1.2, 118.2]) + circle(d: 5.2, center: [14.2, 118.2]) }
+  holes = cut(hole_plan, depth: 14)
+  // Vis M3 x 12 par l'arrière
+  sketch screw_plan on xz(-40) { holes = circle(d: 3.4, center: [13.7, 106.2]) + circle(d: 3.4, center: [-13.7, 106.2]) }
+  screws = cut(screw_plan, depth: 25)
+  frame home = place(origin: [0, -11.5, -10], z: [0, 0, 1])
+}

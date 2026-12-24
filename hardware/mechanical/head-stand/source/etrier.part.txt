@@ -1,0 +1,48 @@
+partdown 2
+part "Châssis de tête : étrier" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Étrier tenu par le servo d'inclinaison, porte toute la tête
+  sketch u_plan on xz { u = polygon([[-23.5, 206], [-20.5, 206], [-20.5, 249], [20.1, 249], [20.1, 206], [23.5, 206], [23.5, 254], [-23.5, 254]]) }
+  u = extrude(u_plan, 20, both: true)
+  // Deux bras vers la face
+  sketch arm_plan on yz(16.5) { arm = polygon([[-2, 249], [-2, 254], [-20, 253], [-37, 249.7], [-47.6, 243], [-47.6, 235.2], [-44, 235.2], [-44, 241.6], [-35, 244.8], [-20, 248.6]]) }
+  arm_r = extrude(arm_plan, 12.5)
+  sketch arm_plan_l on yz(-29) { arm = polygon([[-2, 249], [-2, 254], [-20, 253], [-37, 249.7], [-47.6, 243], [-47.6, 235.2], [-44, 235.2], [-44, 241.6], [-35, 244.8], [-20, 248.6]]) }
+  arm_l = extrude(arm_plan_l, 12.5)
+  // Platines inclinées des servos d'oreilles
+  frame ear_plate_r = place(origin: [42.59, 7, 240.65], z: [0.425, 0, 0.905], x: [0.905, 0, -0.425])
+  sketch plate_r on ear_plate_r { plate = rect(30.5, 34, center: [-6.25, 5.5], corner: 1) - rect(12.8, 23.6, center: [0, 5.5]) - circle(d: 1.7, center: [0, 19.4]) - circle(d: 1.7, center: [0, -8.4]) }
+  ear_r = extrude(plate_r, 2.6)
+  frame ear_plate_l = place(origin: [-42.59, 7, 240.65], z: [-0.425, 0, 0.905], x: [0.905, 0, 0.425])
+  sketch plate_l on ear_plate_l { plate = rect(30.5, 34, center: [6.25, 5.5], corner: 1) - rect(12.8, 23.6, center: [0, 5.5]) - circle(d: 1.7, center: [0, 19.4]) - circle(d: 1.7, center: [0, -8.4]) }
+  ear_l = extrude(plate_l, 2.6)
+  // Détrompeur : le bossage gauche rejoint le second palonnier, l'étrier ne descend que dans un sens
+  sketch key_plan on yz(-20.6) { key = circle(d: 21, center: [0, 216]) }
+  key = extrude(key_plan, 4.1)
+  // Bas des bras arrondi autour de l'axe
+  sketch round_plan on yz(30) { corners = polygon([[-15, 200], [15, 200], [15, 216], [-15, 216]]) - circle(d: 21, center: [0, 216]) }
+  rounding = cut(round_plan, depth: 60)
+  // Plots de la carte de tête
+  sketch pad_plan on xy(253.5) { pads = circle(d: 5, center: [13.5, 7.4]) + circle(d: 5, center: [-13.5, 2]) }
+  pads = extrude(pad_plan, 1.5)
+  // Vis de la face, vissées par devant avant les écrans ; rainures où glissent les pions du crâne, carte de tête, palonnier
+  sketch join_plan on xz(68) { holes = circle(d: 2.1, center: [26.1, 238]) + circle(d: 2.1, center: [-26.1, 238]) }
+  join_holes = cut(join_plan, depth: 24.5)
+  sketch peg_plan on xy(266) { holes = rect(3.5, 9.4, center: [20, -11.1], corner: 1.7) + rect(3.5, 9.4, center: [-20, -11.1], corner: 1.7) }
+  peg_holes = cut(peg_plan, depth: 25)
+  sketch board_plan on xy(266) { holes = circle(d: 1.7, center: [13.5, 7.4]) + circle(d: 1.7, center: [-13.5, 2]) }
+  board_holes = cut(board_plan, depth: 20)
+  // Trois vis M3 x 6 par palonnier ; un creux laisse passer la tête de sa vis centrale
+  sketch horn_plan on yz { holes = circle(d: 3.4, center: [-4.95, 220.95]) + circle(d: 3.4, center: [-4.95, 211.05]) + circle(d: 3.4, center: [4.95, 211.05]) }
+  horn = cut(horn_plan)
+  sketch head_slot_plan on yz(22) { slot = circle(d: 6.4, center: [0, 216]) + rect(6.4, 20, center: [0, 206]) }
+  head_slot_r = cut(head_slot_plan, depth: 4)
+  sketch head_slot_plan_l on yz(-14.7) { slot = circle(d: 6.8, center: [0, 216]) + rect(6.8, 20, center: [0, 206]) }
+  head_slot_l = cut(head_slot_plan_l, depth: 3)
+  sketch left_well_plan on yz(-20.9) { wells = circle(d: 6.4, center: [-4.95, 220.95]) + circle(d: 6.4, center: [-4.95, 211.05]) + circle(d: 6.4, center: [4.95, 211.05]) }
+  left_wells = cut(left_well_plan, depth: 5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

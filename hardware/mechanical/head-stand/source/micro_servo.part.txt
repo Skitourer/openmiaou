@@ -1,0 +1,21 @@
+partdown 2
+part "Micro-servo d'oreille" {
+  material "ABS"
+  mass 12 g
+  color "#7d8390"
+  bought
+  // rough: gabarit courant des micro-servos 9 g (FS90MG) ; pattes et entraxe de 27,8 mm à relever sur la pièce reçue
+  sketch case_plan on xy(-34) { case = rect(12.2, 23, center: [0, 5.5], corner: 1) }
+  case = extrude(case_plan, 22)
+  // Les deux pattes percées, posées sur la platine de l'étrier
+  sketch flange_plan on xy(-17.9) { flange = rect(12, 32.4, center: [0, 5.5], corner: 0.8) - circle(d: 2.2, center: [0, 19.4]) - circle(d: 2.2, center: [0, -8.4]) }
+  flange = extrude(flange_plan, 2.5)
+  // Bossage des pignons et axe cannelé
+  sketch gear_plan on xy(-12) { gear = circle(d: 11.6) + circle(d: 5.6, center: [0, 6]) }
+  gear = extrude(gear_plan, 4)
+  sketch shaft_plan on xy(-8) { shaft = circle(d: 4.7) }
+  shaft = extrude(shaft_plan, 3.2)
+  sketch tap_plan on xy(0) { tap = circle(d: 1.7) }
+  tap = cut(tap_plan, depth: 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

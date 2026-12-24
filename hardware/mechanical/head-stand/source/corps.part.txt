@@ -1,0 +1,165 @@
+partdown 2
+part "Corps" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param half: count = 0 in 0..3 "0 : poitrail, 1 : dos, 2 : trappe de batterie, 3 : joue de flanc"
+  param flat_x: length = 69 in 67..71 "Demi-largeur entre les roues"
+  param axle_z: length = 70 in 65..75 "Hauteur de l'axe des roues"
+
+  // Silhouette en poire, imprimable sans support dans les deux sens
+  sketch outer_half on xz {
+    half_egg = path([0, 33], line([44.3, 33]), spline([[65.3, 52.9], [74.7, 96.2], [67.7, 143], [54.3, 183.3], [40.8, 205]]), line([0, 205]))
+  }
+  egg = revolve(outer_half, axis: y)
+
+  // Intérieur creux, paroi d'environ 2,6 mm
+  sketch inner_half on xz {
+    half_void = path([0, 36], line([42.6, 36]), spline([[62.7, 53.9], [72.1, 96.2], [65.2, 142], [51.8, 182.1], [38.8, 202]]), line([0, 202]))
+  }
+  hollow = cut(inner_half, axis: y)
+
+  // Joues plates qui portent les moteurs
+  sketch cheek_plan_r on yz(flat_x - 4) { plate = rect(106, 118, center: [0, 100]) }
+  cheek_r = extrude(cheek_plan_r, 12)
+  sketch cheek_plan_l on yz(-flat_x - 8) { plate = rect(106, 118, center: [0, 100]) }
+  cheek_l = extrude(cheek_plan_l, 12)
+  // Renfoncements des épaules : la patte s'y loge, une cloison garde l'intérieur fermé
+  let shoulder_zone = formula(grow, is: offset(circle(d: 37, center: [-37, 100]) + polygon([[-37, 100], [-21, 108.5], [-66, 193.2], [-147.8, 164], [-165, 100], [-147.8, 36], [-59.5, 4.9], [-20.5, 92.6]]), grow))
+  sketch shoulder_wall_plan_r on yz(52.9) { wall = shoulder_zone(2.6) }
+  shoulder_wall_r = extrude(shoulder_wall_plan_r, 30)
+  sketch shoulder_wall_plan_l on yz(-82.9) { wall = shoulder_zone(2.6) }
+  shoulder_wall_l = extrude(shoulder_wall_plan_l, 30)
+  trimmed = cut(outer_half, axis: y, outside: true)
+  sketch between_wheels on xy { band = rect(2 * flat_x, 200) }
+  flats = cut(between_wheels, outside: true)
+
+  sketch shoulder_cut_r on yz(90) { zone = shoulder_zone(0.01) }
+  shoulder_r = cut(shoulder_cut_r, depth: 34.5)
+  sketch shoulder_cut_l on yz(-55.5) { zone = shoulder_zone(0.01) }
+  shoulder_l = cut(shoulder_cut_l, depth: 34.5)
+  sketch shoulder_bore on yz { bore = circle(d: 22, center: [-37, 100]) }
+  shoulder_bores = cut(shoulder_bore)
+
+  // Passage de l'axe et des vis du moteur
+  sketch axle_plan on yz { axle = circle(d: 14, center: [0, axle_z]) + repeat(circle(d: 3.4), at: ring(center: [0, axle_z], d: 28, count: 4, start: 45 deg)) }
+  axle_holes = cut(axle_plan)
+
+  // Logement cylindrique du berceau de queue, jeu constant de 2 mm
+  sketch hip_plan on yz { hip = circle(d: 55.6, center: [58, 80]) }
+  hip = cut(hip_plan, depth: 84, both: true)
+
+  // Passage juste à la taille des paliers de hanche : la coque du dos glisse autour
+  sketch hip_side_plan on yz(51) { gap = circle(d: 21.4, center: [58, 80]) + rect(30, 21.4, center: [43, 80]) }
+  hip_side_r = cut(hip_side_plan, depth: 12)
+  sketch hip_side_plan_l on yz(-39) { gap = circle(d: 21.4, center: [58, 80]) + rect(30, 21.4, center: [43, 80]) }
+  hip_side_l = cut(hip_side_plan_l, depth: 12)
+  // Fente où passe la racine de la queue, le berceau reste derrière
+  sketch slot_plan on yz { sector = polygon([[58, 80], [71, 32], [98, 40], [108, 80], [98, 122], [74, 122]]) }
+  tail_slot = cut(slot_plan, depth: 84, both: true)
+
+  // Grille du haut-parleur sur le poitrail
+  sketch grille_plan on xz(90) { dots = repeat(circle(d: 3.4), at: spread(circle(d: 29, center: [0, 132]), step: 5.2, margin: 1.7, stagger: true)) }
+  grille = cut(grille_plan, depth: 40)
+
+  // Aération : l'air frais entre en bas du poitrail et par le flanc gauche, il sort par le flanc droit. Fentes de 2,4 mm
+  sketch air_out_plan on yz(90) { slots = rect(2.4, 26, center: [-19.8, 169], corner: 1.1) + rect(2.4, 26, center: [-15.4, 169], corner: 1.1) + rect(2.4, 26, center: [-11, 169], corner: 1.1) + rect(2.4, 26, center: [-6.6, 169], corner: 1.1) + rect(2.4, 26, center: [-2.9, 169], corner: 1.1) + rect(2.4, 26, center: [2.9, 169], corner: 1.1) }
+  air_out = cut(air_out_plan, depth: 45)
+  sketch air_in_plan on yz(-45) { slots = rect(2.4, 26, center: [-19.8, 169], corner: 1.1) + rect(2.4, 26, center: [-15.4, 169], corner: 1.1) + rect(2.4, 26, center: [-11, 169], corner: 1.1) + rect(2.4, 26, center: [-6.6, 169], corner: 1.1) + rect(2.4, 26, center: [-2.9, 169], corner: 1.1) + rect(2.4, 26, center: [2.9, 169], corner: 1.1) }
+  air_in = cut(air_in_plan, depth: 45)
+  sketch air_low_plan on xz(90) { slots = rect(2.4, 16, center: [34.4, 61], corner: 1.1) + rect(2.4, 16, center: [38.8, 61], corner: 1.1) + rect(2.4, 16, center: [43.2, 61], corner: 1.1) + rect(2.4, 16, center: [47.6, 61], corner: 1.1) + rect(2.4, 16, center: [-34.4, 61], corner: 1.1) + rect(2.4, 16, center: [-38.8, 61], corner: 1.1) + rect(2.4, 16, center: [-43.2, 61], corner: 1.1) + rect(2.4, 16, center: [-47.6, 61], corner: 1.1) }
+  air_low = cut(air_low_plan, depth: 67)
+
+  // Prise USB-C : ouverture à la taille du corps de la fiche, pour qu’elle s’enfonce à fond, et léger renfoncement pour un cache souple
+  sketch usb_plan on xz(90) { usb = rect(13, 7, center: [0, 72], corner: 2.5) }
+  usb = cut(usb_plan, depth: 40)
+  sketch flap_plan on xz(90) { flap = rect(18, 8, center: [0, 72], corner: 3) }
+  flap = cut(flap_plan, depth: 20)
+  // Trois fentes étroites : les contacts de recharge restent en retrait, hors de portée d'un objet plat
+  sketch dock_plan on xz(90) { dock = rect(13, 6.6, center: [17, 59.8], corner: 1) + rect(13, 6.6, center: [0, 59.8], corner: 1) + rect(13, 6.6, center: [-17, 59.8], corner: 1) }
+  dock = cut(dock_plan, depth: 40)
+  // Fenêtre du capteur de distance, évasée vers l’extérieur pour ne pas masquer son champ
+  sketch window_plan on xz(90) { window = circle(d: 9.2, center: [0, 103]) }
+  window = cut(window_plan, depth: 40)
+  sketch window_out_plan on xz(90) { flare = circle(d: 11.6, center: [0, 103]) }
+  window_out = cut(window_out_plan, depth: 17.2)
+
+  // Ouverture des boutons dans le dos : ils restent en retrait de la coque
+  sketch button_plan on xz(-20) { opening = rect(32, 16, center: [3, 128.2], corner: 2.5) }
+  button_opening = cut(button_plan, depth: 60)
+  // Large passage de cou : le faisceau tourne avec la tête sans se coincer
+  sketch neck_plan on xy(215) { opening = circle(d: 46) }
+  neck_opening = cut(neck_plan, depth: 20)
+
+  // Passages à la taille des pièces : disque de la platine, plaque de la platine, servo de patte et son palonnier
+  sketch motor_gap_plan on yz(72) { gap = circle(d: 39.7, center: [0, axle_z]) }
+  motor_gap_r = cut(motor_gap_plan, depth: 8)
+  sketch motor_gap_plan_l on yz(-64) { gap = circle(d: 39.7, center: [0, axle_z]) }
+  motor_gap_l = cut(motor_gap_plan_l, depth: 8)
+  sketch plate_gap_plan on yz(65.4) { gap = rect(29.2, 67.5, center: [0.8, 87.4]) + rect(12, 13, center: [13.6, 109]) }
+  plate_gap_r = cut(plate_gap_plan, depth: 9)
+  sketch plate_gap_plan_l on yz(-56.4) { gap = rect(29.2, 67.5, center: [0.8, 87.4]) + rect(12, 13, center: [13.6, 109]) }
+  plate_gap_l = cut(plate_gap_plan_l, depth: 9)
+  sketch servo_gap_plan on yz(55.4) { gap = rect(43.7, 21.4, center: [-25.9, 100]) }
+  servo_gap_r = cut(servo_gap_plan, depth: 3)
+  sketch servo_gap_plan_l on yz(-52.4) { gap = rect(43.7, 21.4, center: [-25.9, 100]) }
+  servo_gap_l = cut(servo_gap_plan_l, depth: 3)
+  sketch horn_gap_plan on yz(56.9) { gap = rect(30, 7.4, center: [-26, 100]) }
+  horn_gap_r = cut(horn_gap_plan, depth: 2)
+  sketch horn_gap_plan_l on yz(-54.9) { gap = rect(30, 7.4, center: [-26, 100]) }
+  horn_gap_l = cut(horn_gap_plan_l, depth: 2)
+  // Vis M3 par le dessous : deux par coque, deux pour la trappe
+  sketch floor_plan on xy(37) { holes = circle(d: 3.4, center: [16, -33.5]) + circle(d: 3.4, center: [-16, -33.5]) + circle(d: 3.4, center: [16, 33.5]) + circle(d: 3.4, center: [-16, 33.5]) + circle(d: 3.4, center: [0, -33.5]) + circle(d: 3.4, center: [0, 33.5]) }
+  floor_holes = cut(floor_plan, depth: 8)
+  // Rainures du toit : chaque coque recule sans toucher à la tête
+  sketch roof_plan on xy(206) { slots = circle(d: 4.6, center: [22, -17]) + circle(d: 4.6, center: [-22, -17]) + circle(d: 4.6, center: [-20, 20]) + rect(4.6, 17, center: [22, -8.5]) + rect(4.6, 17, center: [-22, -8.5]) + rect(4.6, 20, center: [-20, 10]) }
+  roof_slots = cut(roof_plan, depth: 8)
+
+  // Passage du fil du collier lumineux, sous la fente du collier
+  sketch led_plan on xz(-30) { led = circle(d: 5, center: [6, 191]) }
+  led = cut(led_plan, depth: 40)
+
+  // Vis M3 x 6 de chaque joue dans la platine, tête noyée
+  sketch cheek_screw_plan on yz(90) { hole = circle(d: 3.4, center: [-8, 109.7]) }
+  cheek_screw = cut(cheek_screw_plan, depth: 30)
+  sketch cheek_head_plan on yz(90) { head = circle(d: 6.4, center: [-8, 109.7]) }
+  cheek_head = cut(cheek_head_plan, depth: 22.8)
+
+  // Découpe : poitrail, dos, trappe, et deux joues de flanc entre patte et roue, 0,3 mm de jeu
+  // Le poitrail garde le devant sans les flancs : il sort sans démonter les roues ni les joues
+  sketch back_off_plan on xz([0, -400, -400, 0][half]) { all = rect(300, 300, center: [0, 100]) }
+  back_off = cut(back_off_plan, depth: [300, 1, 1, 300][half])
+  sketch side_off_plan on xz(200) { sides = rect(60, 116, center: [[82.3, 382.3, 382.3, 382.3][half], 58]) + rect(60, 116, center: [[-82.3, -382.3, -382.3, -382.3][half], 58]) }
+  side_off = cut(side_off_plan, depth: 210)
+  // Dos : tout ce qui est derrière
+  sketch front_off_plan on xz(200) { chest = rect(300, 300, center: [[600, 0, 600, 600][half], 100]) }
+  front_off = cut(front_off_plan, depth: 200.3)
+  // Joue : le flanc droit seulement (la gauche est son miroir)
+  sketch flank_off_plan on xz(200) { rest = rect(300, 400, center: [[600, 600, 600, -97.4][half], 100]) + rect(200, 100, center: [[600, 600, 600, 100][half], 165.7]) }
+  flank_off = cut(flank_off_plan, depth: 400)
+  // Trappe : fond du ventre avec la batterie
+  sketch hatch_off_plan on xy([49, 49, -300, -300][half]) { hatch = rect(76.6, 59.6, corner: 3) + rect(15.6, 80, corner: 3) }
+  hatch_off = cut(hatch_off_plan, depth: [60, 60, 1, 1][half])
+  sketch hatch_keep_plan on xy([600, 600, 300, 600][half]) { rest = rect(400, 400) - (rect(76, 59, corner: 3) + rect(15, 79.4, corner: 3)) }
+  hatch_keep = cut(hatch_keep_plan, depth: [1, 1, 400, 1][half])
+  sketch hatch_top_plan on xy([600, 600, 300, 600][half]) { rest = rect(400, 400) }
+  hatch_top = cut(hatch_top_plan, depth: [1, 1, 251, 1][half])
+  // Cales de batterie sur la trappe
+  sketch pad_plan on xy([34, 34, 35, 97][half]) { pads = rect([1, 1, 60, 1][half], [1, 1, 6, 1][half], center: [[11, 11, 0, 67][half], [-33.5, 33.5, 20, -6][half]]) + rect([1, 1, 38, 1][half], [1, 1, 6, 1][half], center: [[11, 11, 11, 67][half], [-33.7, 33.7, -20, -6.2][half]]) }
+  pads = extrude(pad_plan, [1, 1, 10.9, 1][half])
+  // Languette de la joue : elle passe sous le bord du dos et l'empêche de bâiller
+  sketch tongue_root_plan on xz([33, -34, 0, 2][half]) { root = polygon([[[10, 10, 10, 53][half], [34, 34, 34, 40.2][half]], [[10.5, 10.5, 10.5, 56][half], [34, 34, 34, 43.1][half]], [[11, 11, 11, 59][half], [34, 34, 34, 46.4][half]], [[11, 11, 11, 59][half], [35, 35, 35, 52.8][half]], [[10.5, 10.5, 10.5, 56][half], [35, 35, 35, 49.3][half]], [[10, 10, 10, 53][half], [35, 35, 35, 45.9][half]]]) }
+  tongue_root = extrude(tongue_root_plan, [1, 1, 1, 11][half])
+  sketch tongue_plan on xz([33, -34, 0, -7][half]) { tongue = polygon([[[10, 10, 10, 53][half], [34, 34, 34, 43.0][half]], [[10.5, 10.5, 10.5, 56][half], [34, 34, 34, 46.3][half]], [[11, 11, 11, 59][half], [34, 34, 34, 50.0][half]], [[11, 11, 11, 59][half], [35, 35, 35, 52.8][half]], [[10.5, 10.5, 10.5, 56][half], [35, 35, 35, 49.3][half]], [[10, 10, 10, 53][half], [35, 35, 35, 45.9][half]]]) }
+  tongue = extrude(tongue_plan, [1, 1, 1, 20][half])
+  frame print_bed = place(origin: [0, 0, [0, 0, 33, 0][half]], z: [0, [1, -1, 0, 1][half], [0, 0, -1, 0][half]])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame wheel_r = place(origin: [flat_x, 0, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame wheel_l = place(origin: [-flat_x, 0, axle_z], z: [-1, 0, 0], x: [0, -1, 0])
+  frame shoulder_axis = place(origin: [0, -37, 100], z: [1, 0, 0], x: [0, 1, 0])
+  frame shoulder_axis_l = place(origin: [0, -37, 100], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hip_axis = place(origin: [0, 58, 80], z: [1, 0, 0], x: [0, 1, 0])
+  frame pan_axis = place(origin: [0, 0, 205], z: [0, 0, 1], x: [1, 0, 0])
+}

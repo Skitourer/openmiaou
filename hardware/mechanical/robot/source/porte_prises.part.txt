@@ -1,0 +1,40 @@
+partdown 2
+part "Porte-prises (USB-C et recharge)" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Vissé par devant sous le cadre, 2 vis M2,5 x 10 : il encaisse les poussées sur la prise et tient les trois contacts
+  sketch plate_plan on xz(45) { plate = rect(47, 14, center: [0, 50], corner: 1) + rect(23, 12.33, center: [0, 53.165]) }
+  plate = extrude(plate_plan, 3.5)
+  // Deux bras vissés sous la carte : le porte-prises s'ôte d'un bloc et dégage toute la rangée basse
+  sketch arm_plan on xz(28.8) { arms = rect(8, 7.6, center: [8, 37.4], corner: 1) + rect(8, 7.6, center: [-8, 37.4], corner: 1) }
+  arms = extrude(arm_plan, 19.7)
+  sketch apron_plan on xz(45) { apron = rect(24, 14, center: [0, 40.6], corner: 1) }
+  apron = extrude(apron_plan, 3.5)
+  // Tablette de la platine USB-C
+  sketch shelf_plan on xy(56.33) { shelf = rect(23, 17, center: [0, -48.8], corner: 1) }
+  shelf = extrude(shelf_plan, 3)
+  // Deux butées derrière la platine : elles reçoivent la poussée quand on branche, les fils passent entre elles
+  sketch stop_plan on xy(56.33) { stops = rect(3.3, 2.1, center: [9.85, -41.35]) + rect(3.3, 2.1, center: [-9.85, -41.35]) }
+  stops = extrude(stop_plan, 7)
+  // Logements des contacts, reste 2,5 mm derrière
+  sketch pocket_plan on xz(60) { pockets = rect(13, 5.8, center: [17, 50]) + rect(13, 5.8, center: [0, 50]) + rect(13, 5.8, center: [-17, 50]) }
+  pockets = cut(pocket_plan, depth: 12.5)
+  // Passage des fils et vis M2 des contacts, passage des fils USB
+  sketch wire_plan on xz(60) { wires = circle(d: 2.6, center: [17, 50]) + circle(d: 2.6, center: [0, 50]) + circle(d: 2.6, center: [-17, 50]) + circle(d: 2.8, center: [8, 37.4]) + circle(d: 2.8, center: [-8, 37.4]) }
+  wires = cut(wire_plan)
+  sketch usb_hole_plan on xy(70) { holes = circle(d: 1.7, center: [7.6, -54.2]) + circle(d: 1.7, center: [-7.6, -54.2]) }
+  usb_holes = cut(usb_hole_plan)
+  sketch well_plan on xz(60) { wells = circle(d: 5.4, center: [8, 37.4]) + circle(d: 5.4, center: [-8, 37.4]) }
+  wells = cut(well_plan, depth: 27.7)
+  // Logement d'un aimant Ø6 x 12 enfermé derrière le poitrail : il ferme les contacts étanches de la gamelle
+  sketch magnet_seat_plan on yz(-8) { seat = rect(8.4, 7.4, center: [-44.7, 43.6]) }
+  magnet_seat = extrude(magnet_seat_plan, 18)
+  sketch magnet_plan on xz(47.85) { bore = rect(12.2, 6.1, center: [0, 43.4]) }
+  magnet_bore = cut(magnet_plan, depth: 20)
+  // Reste à 0,4 mm de l'intérieur du poitrail
+  sketch room_half on xz(-9.5) { room = path([0, 26.3], line([42.2, 26.3]), spline([[62.3, 43.9], [71.7, 86.2], [64.8, 132], [51.4, 172.1], [38.4, 192]]), line([0, 192])) }
+  room = cut(room_half, axis: y, outside: true)
+  frame home = place(origin: [0, 9.5, -10], z: [0, 0, 1])
+}

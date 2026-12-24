@@ -1,0 +1,36 @@
+partdown 2
+part "Coque du socle" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "0 : avant, 1 : arrière"
+  sketch outer_half on xz { o = path([0, 75], line([80, 75]), spline([[82, 85], [77.5, 118], [65, 157], [53, 179], [40.8, 195]]), line([0, 195])) }
+  body = revolve(outer_half, axis: y)
+  sketch inner_half on xz { v = path([0, 78], line([77.4, 78]), spline([[79.4, 86], [74.9, 117], [62.5, 155.5], [50.5, 177.2], [38.8, 192]]), line([0, 192])) }
+  hollow = cut(inner_half, axis: y)
+  // Ouverture dessous et passage du cou
+  sketch open_plan on xy(205) { neck = circle(d: 46) }
+  neck = cut(open_plan, depth: 30)
+  sketch under_plan on xy(78.2) { under = circle(d: 118) }
+  under = cut(under_plan, depth: 10)
+  // Une moitié seulement
+  sketch side_plan on xy(300) { other = rect(300, 200, center: [0, [100, -100][half]]) }
+  other = cut(side_plan)
+  // Fentes des tétons : chaque coque s'enlève en glissant, sans toucher la tête
+  sketch slot_plan on xy(205) { slots = rect(4.8, 60, center: [22, 10.600000000000001]) + rect(4.8, 60, center: [-22, 10.600000000000001]) + rect(4.8, 60, center: [-20, -7.600000000000001]) }
+  slots = cut(slot_plan, depth: 14)
+  sketch screw_plan on xy(82) { holes = circle(d: 3.4, center: [35, -60]) + circle(d: 3.4, center: [-35, -60]) + circle(d: 3.4, center: [35, 60]) + circle(d: 3.4, center: [-35, 60]) }
+  screws = cut(screw_plan, depth: 10)
+  // Haut-parleur devant, câbles derrière
+  sketch grille_plan on xz(100) { dots = repeat(circle(d: 3.4), at: spread(circle(d: 29, center: [0, 124]), step: 5.2, margin: 1.7, stagger: true)) }
+  grille = cut(grille_plan, depth: 60)
+  // Aération : entrée à gauche, sortie à droite. Fentes de 2,4 mm
+  sketch air_out_plan on yz(90) { slots_out = rect(2.4, 26, center: [-19.8, 159], corner: 1.1) + rect(2.4, 26, center: [-15.4, 159], corner: 1.1) + rect(2.4, 26, center: [-11, 159], corner: 1.1) + rect(2.4, 26, center: [-6.6, 159], corner: 1.1) + rect(2.4, 26, center: [-2.9, 159], corner: 1.1) + rect(2.4, 26, center: [2.9, 159], corner: 1.1) }
+  air_out = cut(air_out_plan, depth: 50)
+  sketch air_in_plan on yz(-40) { slots_in = rect(2.4, 26, center: [-19.8, 159], corner: 1.1) + rect(2.4, 26, center: [-15.4, 159], corner: 1.1) + rect(2.4, 26, center: [-11, 159], corner: 1.1) + rect(2.4, 26, center: [-6.6, 159], corner: 1.1) + rect(2.4, 26, center: [-2.9, 159], corner: 1.1) + rect(2.4, 26, center: [2.9, 159], corner: 1.1) }
+  air_in = cut(air_in_plan, depth: 50)
+  sketch door_plan on xz(-30) { door = rect(50, 18, center: [0, 91], corner: 4) }
+  door = cut(door_plan, depth: 70)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

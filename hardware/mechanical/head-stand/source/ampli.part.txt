@@ -1,0 +1,27 @@
+partdown 2
+part "Ampli du haut-parleur (DFR0954)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 3 g
+  color "#23407a"
+  bought
+  // Collé sous l'aile de la réglette, retenu par un petit collier de serrage dans deux encoches
+  sketch pad_plan on xy(119.2) { pad = rect(16, 14, center: [31.65, -2.6]) }
+  pad = extrude(pad_plan, 1)
+  color pad "#e9e4d6"
+  sketch board_plan on xy(117.6) { board = rect(18, 18, center: [31.65, -2.6]) }
+  board = extrude(board_plan, 1.6)
+  sketch chip_plan on xy(116.1) { chips = rect(9, 9, center: [31.65, -2.6]) }
+  chips = extrude(chip_plan, 1.5)
+  color chips "#2a2d35"
+  // Collier de serrage de 2,5 mm
+  sketch tie_top_plan on xy(121.9) { s = rect(18.5, 2.5, center: [31.65, -2.4]) }
+  tie_top = extrude(tie_top_plan, 1)
+  color tie_top "#e9e4d6"
+  sketch tie_bottom_plan on xy(115) { s = rect(18.5, 2.5, center: [31.65, -2.4]) }
+  tie_bottom = extrude(tie_bottom_plan, 1)
+  color tie_bottom "#e9e4d6"
+  sketch tie_sides_plan on xy(115) { s = rect(0.9, 2.5, center: [22.85, -2.4]) + rect(0.9, 2.5, center: [40.45, -2.4]) }
+  tie_sides = extrude(tie_sides_plan, 7.9)
+  color tie_sides "#e9e4d6"
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

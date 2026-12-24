@@ -1,0 +1,8 @@
+{
+  "name": "openmiaou-assembly-video",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

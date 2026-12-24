@@ -1,0 +1,15 @@
+partdown 2
+part "Axe de hanche" {
+  material "PETG"
+  color "#c8cdd6"
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "POM"
+  // La hanche tourne sur la tige ; la collerette est vissée au châssis par 2 vis M3 x 8
+  sketch flange_plan on yz(46) { flange = circle(d: 19.6, center: [50, 70]) + rect(19, 19.6, center: [40.5, 70], corner: 1) }
+  flange = extrude(flange_plan, 2.4)
+  sketch shaft_plan on yz(36.2) { shaft = circle(d: 8, center: [50, 70]) }
+  shaft = extrude(shaft_plan, 9.9)
+  sketch screw_plan on yz(60) { holes = circle(d: 3.4, center: [50, 76.6]) + circle(d: 3.4, center: [50, 63.4]) }
+  screws = cut(screw_plan, depth: 20)
+  frame home = place(origin: [0, -8, -10], z: [0, 0, 1])
+}

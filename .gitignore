@@ -1,0 +1,12 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Generated
+build/
+__pycache__/
+node_modules/
+*-backups/
+*.kicad_prl
+fp-info-cache

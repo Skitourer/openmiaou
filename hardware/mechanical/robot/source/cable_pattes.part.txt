@@ -1,0 +1,9 @@
+partdown 2
+part "Bus des pattes (3 fils)" {
+  material "TPU 95A"
+  color "#c93a3a"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[3.5, -44.1, 80.5], [4, -45.8, 84], [3.9, -44, 87], [3, -41, 89.6], [0, -33, 94]], d: 1.8), limb([[0, -33, 94], [0.5, -31, 93.9], [3, -28, 93.2], [8, -23, 94.8]], d: 1.8), limb([[0, -33, 94], [-2, -32.5, 94], [-3.9, -31, 94], [-8, -23, 94.8]], d: 1.8)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"C1","100u 16V","CP_Elec_6.3x7.7",44.800000,-64.000000,90.000000,bottom
+"J3","barrette 3 (oreille)","PinHeader_1x03_P2.54mm_Vertical",40.540000,-34.600000,90.000000,bottom
+"J4","barrette 3 (oreille)","PinHeader_1x03_P2.54mm_Vertical",64.540000,-34.600000,90.000000,bottom
+"J5","JST PH 4 (liaison Pi)","JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",51.000000,-64.000000,0.000000,bottom
+"C2","100n","C_0603_1608Metric",45.300000,-57.900000,0.000000,top
+"C3","10u","C_0805_2012Metric",50.000000,-33.600000,0.000000,top
+"D1","SS14","D_SMA",56.300000,-59.600000,0.000000,top
+"J1","8 fils soudés (écran)","Fils_ecran_8",37.300000,-63.500000,0.000000,top
+"J2","8 fils soudés (écran)","Fils_ecran_8",62.700000,-63.500000,0.000000,top
+"J6","JST PH 2 couchée (caresse)","JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",45.000000,-64.000000,0.000000,top
+"R1","10k","R_0603_1608Metric",42.200000,-57.900000,0.000000,top
+"R2","1k","R_0603_1608Metric",48.400000,-57.900000,0.000000,top
+"T1","M2","Vis_M2",63.500000,-42.600000,0.000000,top
+"T2","M2","Vis_M2",36.500000,-48.000000,0.000000,top
+"U1","Seeed XIAO ESP32-S3 Plus","XIAO_ESP32S3_Plus",50.000000,-45.800000,0.000000,top

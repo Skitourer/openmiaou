@@ -1,0 +1,69 @@
+mise sous tension puis MOVE puis ROUES
+.include modele.cir
+Vb bat0 0 12.6
+Rb bat0 VBAT 0.08
+XQ1 VBAT G1 VCOM PFET
+XQ2 V_SW G1 VCOM PFET
+R1 VCOM G1 100k
+C2 VCOM G1 100n
+D2 G1 VCOM DZ12
+R2 G1 SW 22k
+Ssw SW 0 csw 0 SWM
+.model SWM SW(VT=0.5 RON=0.1 ROFF=100Meg)
+Vsw csw 0 PULSE(0 1 5m 1u 1u 200m 1)
+Cin V_SW 0 22u
+Iload V_SW 0 DC 0.0
+XQ3 V_MOT G3 V_SW PFET
+R3 V_SW G3 100k
+C3 V_SW G3 220n
+Cm3 G3 V_MOT 22n
+D3 G3 V_SW DZ12
+R4 G3 G3D 47k
+M4 G3D MOVE 0 0 BSS138 W=1 L=1
+Vm MOVE 0 PULSE(0 3.3 50m 1u 1u 200m 1)
+Cm V_MOT 0 100u
+Cserv V_MOT 0 {CS}
+.param CS=400u
+D1 0 V_MOT TVS15
+Rload V_MOT 0 1k
+XQ7 V_RM G7 V_MOT PFET
+R21 V_MOT G7 100k
+C7 V_MOT G7 220n
+Cm7 G7 V_RM 22n
+R22 G7 G7D 47k
+M8 G7D RG 0 0 BSS138 W=1 L=1
+R23 ROUES RG 1k
+R24 RG 0 4.7k
+Vr ROUES 0 PULSE(0 3.3 100m 1u 1u 200m 1)
+Cr V_RM 0 440u
+Rr V_RM 0 1k
+* chargeur branché à 130 ms
+Vc VBUS 0 PULSE(0 5 130m 10u 10u 200m 1)
+R25 VBUS VBG 10k
+R26 VBG 0 100k
+M9 RG VBG 0 0 BSS138 W=1 L=1
+.tran 10u 160m 0 10u
+.control
+run
+meas tran i_q3 MAX i(vb) from=1m to=160m
+meas tran i_sw MIN i(vb) from=5m to=45m
+meas tran i_move MIN i(vb) from=50m to=95m
+meas tran i_roues MIN i(vb) from=100m to=125m
+let pq3=(v(v_sw)-v(v_mot))*(-i(vb))
+let pq7=(v(v_mot)-v(v_rm))*(-i(vb))
+meas tran pq3m MAX pq3 from=50m to=95m
+meas tran eq3 INTEG pq3 from=50m to=95m
+meas tran pq7m MAX pq7 from=100m to=125m
+meas tran eq7 INTEG pq7 from=100m to=125m
+meas tran vsw_off MAX v(v_sw) from=1m to=4m
+meas tran vmot_blip MAX v(v_mot) from=5m to=49m
+meas tran vrm_off MAX v(v_rm) from=70m to=99m
+meas tran vrm_on MAX v(v_rm) from=100m to=129m
+meas tran rg_on FIND v(rg) at=125m
+meas tran rg_chg FIND v(rg) at=140m
+meas tran vsw_min MIN v(v_sw) from=50m to=125m
+let g7s=v(g7)-v(v_mot)
+meas tran g7s_on FIND g7s at=125m
+meas tran t_off WHEN g7s=-1.7 RISE=LAST
+.endc
+.end

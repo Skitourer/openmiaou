@@ -1,0 +1,12 @@
+partdown 2
+part "Image de l'œil" {
+  material "PETG"
+  mass 0.1 g
+  color "#3cc9c0"
+  bought
+  param side: count = 1 in -1..1 "Côté"
+  // rough: image affichée à l'écran, pas une pièce. Pupille fendue de chat
+  sketch iris_plan on xz(55.05) { iris = circle(d: 31, center: [38 * side, 226.5]) - ellipse(13, 24, center: [37 * side, 226.5]) }
+  iris = extrude(iris_plan, 0.3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,49 @@
+# OpenMiaou
+
+[English](README.md)
+
+Un robot compagnon en forme de chat, à fabriquer soi-même, de 35 cm de haut : il est prévu
+pour rouler sur deux roues, regarder, montrer des émotions et parler. Il s’imprime à la
+maison et utilise des cartes électroniques sur mesure.
+
+![Modèle 3D d’OpenMiaou](hardware/mechanical/robot/preview.png)
+
+> **Prototype non testé. Ne pas le construire tel quel.** Rien n’a été fabriqué, mis sous
+> tension ni mesuré : tous les résultats viennent de calculs et de simulations. La batterie
+> au lithium, la charge et les cartes de puissance n’ont **pas encore été relues par une
+> personne qualifiée**. Ne pas commander ni alimenter ces cartes avant cette relecture. Ce
+> n’est pas un jouet certifié, et il ne doit pas être confié à des enfants dans son état
+> actuel.
+
+## État
+
+| Domaine | État |
+| --- | --- |
+| Modèle 3D | Complet à 35 cm, contrôlé par simulation, rien d’imprimé |
+| Cartes électroniques | Six cartes dessinées, relecture qualifiée à faire, rien de fabriqué |
+| Logiciel | Pas encore écrit |
+
+## Contenu
+
+| Dossier | Quoi |
+| --- | --- |
+| [hardware/mechanical](hardware/mechanical) | Modèle 3D du robot et de sa tête sur socle de bureau |
+| [hardware/electronics](hardware/electronics) | Fichiers KiCad, schémas, liste des composants et contrôles |
+| [docs](docs) | Exigences, sécurité, câblage, montage, tests et liste d’achat |
+| [tools](tools) | Scripts des contrôles mécaniques, des calculs de température et des films de montage |
+
+Commencer par les [exigences](docs/requirements.fr.md) et le
+[bilan de conception](docs/design-status.fr.md).
+
+## Licences
+
+- Code (`scripts`, `tools`, et les scripts de `hardware/electronics/generators` et
+  `hardware/electronics/validation`) : [MIT](LICENSE)
+- Cartes et pièces 3D (reste de `hardware`) : [CERN-OHL-P-2.0](hardware/LICENSE)
+- Documentation (`docs` et les fichiers Markdown) : [CC BY 4.0](docs/LICENSE)
+
+Copyright 2026 Skitourer. Tout est fourni sans garantie.
+
+## Crédits
+
+Développé avec l’aide de Claude. Les éléments de tiers sont listés dans [NOTICE.md](NOTICE.md).

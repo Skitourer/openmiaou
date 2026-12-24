@@ -1,0 +1,9 @@
+partdown 2
+part "Rondelle M3 large" {
+  material "Steel"
+  color "#c9ccd2"
+  bought
+  sketch washer_plan on yz(36.6) { washer = circle(d: 9, center: [58.947, 83.265]) - circle(d: 3.2, center: [58.947, 83.265]) }
+  washer = extrude(washer_plan, 0.8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

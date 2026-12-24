@@ -1,0 +1,14 @@
+partdown 2
+part "Vis M3, tête cylindrique six pans creux" {
+  material "Steel"
+  color "#5d636d"
+  bought
+  designation "Vis M3 x {len} tête cylindrique six pans creux"
+  param len: length = 6 in 4..30 "Longueur"
+  // Filetage dessiné lisse, au diamètre du fond de filet. L'origine est sous la tête
+  sketch half on xz { s = polygon([[0, -len], [1.25, -len], [1.25, 0], [2.75, 0], [2.75, 2.70], [2.45, 3], [0, 3]]) }
+  screw = revolve(half, axis: y)
+  sketch key_plan on xy(3) { key = polygon([[1.443, 0.000], [0.722, 1.250], [-0.722, 1.250], [-1.443, 0.000], [-0.722, -1.250], [0.722, -1.250]]) }
+  key = cut(key_plan, depth: 1.65)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

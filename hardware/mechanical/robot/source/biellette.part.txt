@@ -1,0 +1,21 @@
+partdown 2
+part "Biellette de queue" {
+  material "PETG"
+  color "#3a3d44"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  sketch rod_plan on yz(28.1) { rod = circle(d: 10.6, center: [24.947, 80.165]) + polygon([[24.629, 83.651], [66.629, 86.751], [67.265, 79.779], [25.265, 76.679]]) + circle(d: 11, center: [66.947, 83.265]) }
+  rod = extrude(rod_plan, 4.8)
+  // Tourillon côté hanche
+  sketch pin_plan on yz(32.8) { pin = circle(d: 6.5, center: [66.947, 83.265]) }
+  pin = extrude(pin_plan, 3.75)
+  // Côté servo : une bague lisse de 6 mm passe dans l'œil
+  sketch eye_plan on yz(50) { eye = circle(d: 6.2, center: [24.947, 80.165]) }
+  eye = cut(eye_plan, depth: 30)
+  // Côté hanche : insert M3 posé par la gauche, vis par la droite
+  sketch insert_plan on yz(33.9) { hole = circle(d: 4, center: [66.947, 83.265]) }
+  insert = cut(insert_plan, depth: 10)
+  sketch screw_plan on yz(50) { hole = circle(d: 3.4, center: [66.947, 83.265]) }
+  screw = cut(screw_plan, depth: 30)
+  frame a = place(origin: [0, 24.947, 80.165], z: [1, 0, 0], x: [0, 1, 0])
+}

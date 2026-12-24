@@ -1,0 +1,17 @@
+partdown 2
+part "Ventilateur 30 x 30 x 10 mm, 5 V" {
+  material "ABS"
+  mass 9 g
+  color "#2a2d35"
+  bought
+  // Il aspire l'air du corps et le souffle dehors par le flanc droit
+  sketch case_plan on yz(29.5) { case_ = rect(30, 30, center: [-6.5, 139], corner: 3) - circle(d: 28, center: [-6.5, 139]) - (circle(d: 3.2, center: [-18.5, 127]) + circle(d: 3.2, center: [-18.5, 151]) + circle(d: 3.2, center: [5.5, 151])) }
+  body = extrude(case_plan, 10)
+  sketch hub_plan on yz(30.5) { hub = circle(d: 14, center: [-6.5, 139]) + rect(1.6, 29, center: [-6.5, 139]) + rect(29, 1.6, center: [-6.5, 139]) }
+  hub = extrude(hub_plan, 2)
+  sketch blade_plan on yz(33) { blades = circle(d: 14, center: [-6.5, 139]) + rect(4, 26.4, center: [-6.5, 139]) + rect(26.4, 4, center: [-6.5, 139]) }
+  blades = extrude(blade_plan, 5.5)
+  sketch core_plan on yz(30.5) { core = circle(d: 10, center: [-6.5, 139]) }
+  core = extrude(core_plan, 8)
+  frame home = place(origin: [0, 0, -30], z: [0, 0, 1])
+}

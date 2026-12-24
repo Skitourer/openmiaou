@@ -1,0 +1,21 @@
+partdown 2
+part "Bride de servo de patte" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Serre le servo contre le pont
+  sketch strap_plan on xy(75) { strap = polygon([[22, -49], [30, -49], [36, -30], [36, 10], [27, 10], [27, 3], [11, 3], [11, -30], [22, -34]], corner: 2) }
+  strap = extrude(strap_plan, 2.4)
+  // Bossages : ils touchent les colonnes du châssis et donnent la place des têtes fraisées
+  sketch pad_plan on xy(77.4) { pads = circle(d: 7.4, center: [31, 6.5]) + circle(d: 7.4, center: [26, -45.9]) }
+  pads = extrude(pad_plan, 1)
+  sketch hole_plan on xy(90) { holes = circle(d: 3.4, center: [31, 6.5]) + circle(d: 3.4, center: [26, -45.9]) }
+  holes = cut(hole_plan)
+  // Fraisures : rien ne dépasse dessous, la carte avant passe au ras
+  sketch sink_plan_1 on xz(-6.5) { cone = polygon([[31, 74.6], [34.4, 74.6], [34.4, 75], [32.7, 76.7], [31, 76.7]]) }
+  sink_1 = cut(sink_plan_1, axis: y, at: 31)
+  sketch sink_plan_2 on xz(45.9) { cone = polygon([[26, 74.6], [29.4, 74.6], [29.4, 75], [27.7, 76.7], [26, 76.7]]) }
+  sink_2 = cut(sink_plan_2, axis: y, at: 26)
+  frame home = place(origin: [-10, 5, -10], z: [0, 0, 1])
+}

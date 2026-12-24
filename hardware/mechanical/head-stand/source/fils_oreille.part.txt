@@ -1,0 +1,9 @@
+partdown 2
+part "Câble de servo d’oreille" {
+  material "TPU 95A"
+  color "#d8b23a"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[45.3, 29.8, 232.2], [38, 29.6, 232.9], [32, 27.5, 236.4], [25, 21.4, 236.5], [15, 16.9, 236.6], [13.1, 15.5, 237.6], [12, 15.4, 240]], d: 2)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

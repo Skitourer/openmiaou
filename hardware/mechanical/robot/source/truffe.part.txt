@@ -1,0 +1,11 @@
+partdown 2
+part "Truffe" {
+  material "PETG"
+  color "#c9302f"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Bague évasée : la caméra regarde au travers, sans voir les bords
+  sketch nose_half on yz { ring = path([-60.6, 210.9], line([-60.6, 214.4]), line([-67.5, 214.4]), spline([[-70, 214.1], [-71, 213.2]], smooth: start), line([-60.6, 210.9])) }
+  nose = revolve(nose_half, axis: x, at: 206)
+  frame home = place(origin: [0, 11, 1.7], z: [0, 0, 1])
+}

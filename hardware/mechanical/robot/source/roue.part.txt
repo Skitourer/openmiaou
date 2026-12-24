@@ -1,0 +1,46 @@
+partdown 2
+part "Roue" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+  // Jante pleine, sans rayon ni creux où glisser un doigt. Le moteur entre dedans avec 0,25 mm de jeu
+  sketch half on xz {
+    section = polygon([[0, 21.7], [37.5, 21.7], [37.5, 0], [63, 0], [63, 26.5], [61, 28], [0, 28]])
+  }
+  wheel = revolve(half, axis: y)
+  // 13 nervures dans les creux de la bande du moteur : ce sont elles qui entraînent la roue
+  sketch rib_plan on xy(13.6) { ribs = spin(rect(3.4, 3.4, center: [36.4, 0]), count: 13) }
+  ribs = extrude(rib_plan, 8.5)
+  // 3 vis sans tête M3 x 25, par la bande de roulement : leur bout entre dans un creux intérieur du moteur et empêche la roue de sortir
+  frame rad_1 = place(origin: [67.9658, 16.7524, 9.5], z: [0.97094, 0.23932, 0], x: [0, 0, 1])
+  frame rad_2 = place(origin: [-39.7642, 57.6086, 9.5], z: [-0.56806, 0.82298, 0], x: [0, 0, 1])
+  frame rad_3 = place(origin: [-8.4378, -69.4897, 9.5], z: [-0.12054, -0.99271, 0], x: [0, 0, 1])
+  sketch pass_plan_1 on rad_1 { h = circle(d: 3.4) }
+  pass_1 = cut(pass_plan_1, depth: 40)
+  sketch pass_plan_2 on rad_2 { h = circle(d: 3.4) }
+  pass_2 = cut(pass_plan_2, depth: 40)
+  sketch pass_plan_3 on rad_3 { h = circle(d: 3.4) }
+  pass_3 = cut(pass_plan_3, depth: 40)
+  // Inserts laiton M3 sur un méplat de 6,4 mm, tout près du bord : ils entrent droit
+  sketch seat_plan_1 on rad_1 { h = circle(d: 4) }
+  seat_1 = cut(seat_plan_1, depth: 14.8)
+  sketch well_plan_1 on rad_1 { h = circle(d: 6.4) }
+  well_1 = cut(well_plan_1, depth: 8)
+  sketch seat_plan_2 on rad_2 { h = circle(d: 4) }
+  seat_2 = cut(seat_plan_2, depth: 14.8)
+  sketch well_plan_2 on rad_2 { h = circle(d: 6.4) }
+  well_2 = cut(well_plan_2, depth: 8)
+  sketch seat_plan_3 on rad_3 { h = circle(d: 4) }
+  seat_3 = cut(seat_plan_3, depth: 14.8)
+  sketch well_plan_3 on rad_3 { h = circle(d: 6.4) }
+  well_3 = cut(well_plan_3, depth: 8)
+  // 3 vis M3 x 10 pour le cabochon, posées par l'intérieur de la jante
+  sketch cap_plan on xy(40) { holes = circle(d: 3.4, center: [0, -22]) + circle(d: 3.4, center: [19.053, 11]) + circle(d: 3.4, center: [-19.053, 11]) }
+  caps = cut(cap_plan, depth: 40)
+  sketch cap_head_plan on xy(25) { heads = circle(d: 6.6, center: [0, -22]) + circle(d: 6.6, center: [19.053, 11]) + circle(d: 6.6, center: [-19.053, 11]) }
+  cap_heads = cut(cap_head_plan, depth: 8)
+  frame axle = place(origin: [0, 0, -3], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 28], z: [0, 0, 1])
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

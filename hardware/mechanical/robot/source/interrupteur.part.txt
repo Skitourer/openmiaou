@@ -1,0 +1,21 @@
+partdown 2
+part "Interrupteur général (R1933A)" {
+  material "ABS"
+  mass 5 g
+  color "#22252b"
+  bought
+  // Cotes du plan du vendeur : collerette 21 x 15, corps 19 x 13, 18 mm avec les cosses
+  sketch bezel_plan on xz(-51) { bezel = rect(21, 15, center: [-1.2, 118.2], corner: 1) }
+  bezel = extrude(bezel_plan, 2, down: true)
+  sketch body_plan on xz(-51) { body = rect(18.8, 12.8, center: [-1.2, 118.2]) }
+  body = extrude(body_plan, 10)
+  sketch lever2_plan on xz(-52.9) { lever = rect(13, 9, center: [-1.2, 118.2]) }
+  lever = extrude(lever2_plan, 1.6, down: true)
+  sketch tilt_plan on xy(113.7) { up = polygon([[-7.7, 54], [-1.2, 54], [-7.7, 56.4]]) }
+  up = extrude(tilt_plan, 9)
+  color lever "#c93a3a"
+  color up "#c93a3a"
+  sketch pin_plan on xz(-41.5) { pins = rect(0.8, 4.8, center: [-4.7, 118.2]) + rect(0.8, 4.8, center: [2.3, 118.2]) }
+  pins = extrude(pin_plan, 8.5)
+  frame home = place(origin: [0, -11.5, -10], z: [0, 0, 1])
+}

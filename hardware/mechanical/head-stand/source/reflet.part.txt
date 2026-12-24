@@ -1,0 +1,12 @@
+partdown 2
+part "Reflet de l'œil" {
+  material "PETG"
+  mass 0.1 g
+  color "#ffffff"
+  bought
+  param side: count = 1 in -1..1 "Côté"
+  // rough: image affichée à l'écran, pas une pièce
+  sketch glint_plan on xz(55.4) { glint = circle(d: 6.5, center: [37 * side + 5, 233.5]) }
+  glint = extrude(glint_plan, 0.3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
