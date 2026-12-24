@@ -13,7 +13,7 @@ openmiaou-simulator = "openmiaou.simulator.server:main"
 dev = ["pyright>=1.1.414", "pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17.8"]
 
 [build-system]
-requires = ["uv_build>=0.11,<0.12"]
+requires = ["uv_build>=0.11,<0.15"]
 build-backend = "uv_build"
 
 [tool.ruff]
