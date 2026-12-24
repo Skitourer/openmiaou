@@ -3,6 +3,7 @@
 import { drawHead } from "./drawing.js";
 import { EYE_SIZE, toImage } from "./eye-picture.js";
 import { pointerDirection } from "./geometry.js";
+import { Webcam } from "./webcam.js";
 
 /** @typedef {import("./drawing.js").HeadState} HeadState */
 
@@ -99,10 +100,26 @@ const petButton = element("pet", HTMLButtonElement);
 const sleepButton = element("sleep", HTMLButtonElement);
 const guestButton = element("guest", HTMLButtonElement);
 const soundButton = element("sound", HTMLButtonElement);
+const webcamButton = element("webcam", HTMLButtonElement);
+const webcamView = element("webcam-view", HTMLCanvasElement);
+const webcamMessage = element("webcam-message", HTMLParagraphElement);
+const webcam = new Webcam(webcamView, showWebcam);
+
+/** @param {boolean} on */
+function showWebcam(on) {
+  webcamView.hidden = !on;
+  setText(webcamMessage, on ? text("page.webcam_private") : "");
+  setText(webcamButton, text(on ? "page.webcam_off" : "page.webcam_on"));
+}
 
 /** @param {HeadState} state */
 function showState(state) {
   latest = state;
+  // Requirements D5 and D8: the webcam is really released, and only a click starts it again.
+  if (!state.recording_indicator) {
+    webcam.stop();
+  }
+  webcamButton.disabled = !state.recording_indicator;
   const recording = state.recording_indicator ? "page.recording" : "page.not_recording";
   setText(status, `${text(`emotion.${state.emotion}`)} · ${text(recording)}`);
   setText(sleepButton, text(state.mode.asleep ? "page.wake" : "page.sleep"));
@@ -159,6 +176,7 @@ function setPetted(petted) {
 document.documentElement.lang = language;
 document.title = text("page.title");
 scene.setAttribute("aria-label", text("page.scene"));
+webcamView.setAttribute("aria-label", text("page.webcam_view"));
 for (const node of document.querySelectorAll("[data-text]")) {
   node.textContent = text(node.getAttribute("data-text") ?? "");
 }
@@ -192,6 +210,17 @@ sleepButton.addEventListener("click", () =>
 guestButton.addEventListener("click", () =>
   send({ command: latest?.mode.guest ? "guest_off" : "guest_on" }),
 );
+webcamButton.addEventListener("click", async () => {
+  if (webcam.on) {
+    webcam.stop();
+    return;
+  }
+  try {
+    await webcam.start();
+  } catch {
+    setText(webcamMessage, text("page.webcam_refused"));
+  }
+});
 soundButton.addEventListener("click", () => {
   soundOn = true;
   soundButton.hidden = true;

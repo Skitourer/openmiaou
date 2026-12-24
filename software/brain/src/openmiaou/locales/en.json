@@ -26,6 +26,11 @@
   "page.guest_on": "Guest mode",
   "page.guest_off": "End guest mode",
   "page.sound": "Turn the sound on",
+  "page.webcam_on": "See me with the webcam",
+  "page.webcam_off": "Stop the webcam",
+  "page.webcam_private": "The pictures stay on this computer and are not kept.",
+  "page.webcam_refused": "Webcam missing or refused.",
+  "page.webcam_view": "Webcam picture, with the faces found",
   "page.recording": "Camera and microphone on",
   "page.not_recording": "Camera and microphone off",
   "page.disconnected": "The simulator has stopped."

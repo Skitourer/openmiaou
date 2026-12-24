@@ -27,6 +27,15 @@ p {
   font-weight: 600;
 }
 
+#webcam-view {
+  width: 16rem;
+  margin-top: 1rem;
+}
+
+#webcam-view[hidden] {
+  display: none;
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;

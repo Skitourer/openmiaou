@@ -4,6 +4,7 @@ import json
 import os
 import threading
 import time
+from dataclasses import asdict
 from functools import cache
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +15,7 @@ from typing import Final
 from openmiaou.head import Head
 from openmiaou.simulator.head_board import SimulatedHeadBoard
 from openmiaou.simulator.session import InvalidStimulusError, Session, parse_stimulus
+from openmiaou.simulator.webcam import PICTURE_SIZE, Webcam
 from openmiaou.sounds import synthesize, to_wav
 from openmiaou.speech import load_recordings
 from openmiaou.translations import load_texts
@@ -28,6 +30,7 @@ PAGE_FILES: Final = {
     "/drawing.js": ("drawing.js", "text/javascript; charset=utf-8"),
     "/eye-picture.js": ("eye-picture.js", "text/javascript; charset=utf-8"),
     "/geometry.js": ("geometry.js", "text/javascript; charset=utf-8"),
+    "/webcam.js": ("webcam.js", "text/javascript; charset=utf-8"),
 }
 SECURITY_HEADERS: Final = {
     "Content-Security-Policy": (
@@ -35,6 +38,7 @@ SECURITY_HEADERS: Final = {
         "media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     ),
     "X-Content-Type-Options": "nosniff",
+    "Permissions-Policy": "camera=(self), microphone=(), geolocation=()",
     "Referrer-Policy": "no-referrer",
     "Cache-Control": "no-store",
 }
@@ -59,6 +63,7 @@ class SimulatorServer(ThreadingHTTPServer):
     ) -> None:
         super().__init__((ADDRESS, port), SimulatorHandler)
         self.session = session
+        self.webcam = Webcam()
         self.eye_picture: bytes | None = None
         texts = load_texts(language)
         page = files("openmiaou.simulator").joinpath("web")
@@ -106,31 +111,61 @@ class SimulatorHandler(BaseHTTPRequestHandler):
             self._send(HTTPStatus.NOT_FOUND)
 
     def do_POST(self) -> None:
-        """Receive a stimulus."""
-        self._send(self._receive_stimulus())
+        """Receive a stimulus or a picture of the webcam."""
+        if not self._comes_from_this_computer():
+            self._send(HTTPStatus.FORBIDDEN)
+        elif self.path == "/stimulus":
+            self._receive_stimulus()
+        elif self.path == "/picture":
+            self._receive_picture()
+        else:
+            self._send(HTTPStatus.NOT_FOUND)
 
     def log_message(self, format: str, *args: object) -> None:
         """Stay silent: the page sends many requests."""
 
-    def _receive_stimulus(self) -> HTTPStatus:
-        if not self._comes_from_this_computer():
-            return HTTPStatus.FORBIDDEN
-        if self.path != "/stimulus":
-            return HTTPStatus.NOT_FOUND
-        # Another website cannot send this type without a permission the server never gives.
-        if self.headers.get("Content-Type") != "application/json":
-            return HTTPStatus.UNSUPPORTED_MEDIA_TYPE
-        length = self.headers.get("Content-Length", "")
-        if not (length.isascii() and length.isdigit()):
-            return HTTPStatus.LENGTH_REQUIRED
-        if len(length) > 9 or int(length) > MAX_BODY:
-            return HTTPStatus.REQUEST_ENTITY_TOO_LARGE
+    def _receive_stimulus(self) -> None:
+        body = self._read_body("application/json", MAX_BODY)
+        if body is None:
+            return
         try:
-            stimulus = parse_stimulus(json.loads(self.rfile.read(int(length))))
+            stimulus = parse_stimulus(json.loads(body))
         except (InvalidStimulusError, ValueError, RecursionError):
-            return HTTPStatus.BAD_REQUEST
+            self._send(HTTPStatus.BAD_REQUEST)
+            return
         self.server.session.receive(stimulus, time.monotonic())
-        return HTTPStatus.NO_CONTENT
+        self._send(HTTPStatus.NO_CONTENT)
+
+    def _receive_picture(self) -> None:
+        body = self._read_body("application/octet-stream", PICTURE_SIZE)
+        if body is None:
+            return
+        # Requirements D5 and D8: a late picture is dropped without being looked at.
+        if not self.server.session.camera_allowed:
+            self._send(HTTPStatus.CONFLICT)
+            return
+        if len(body) != PICTURE_SIZE:
+            self._send(HTTPStatus.BAD_REQUEST)
+            return
+        now = time.monotonic()
+        faces, person = self.server.webcam.look(body, now)
+        self.server.session.see(person, now)
+        content = json.dumps([asdict(face) for face in faces]).encode()
+        self._send(HTTPStatus.OK, content, "application/json")
+
+    def _read_body(self, content_type: str, max_size: int) -> bytes | None:
+        """Return the body of the request, or send the reason of the refusal."""
+        length = self.headers.get("Content-Length", "")
+        # Another website cannot send these types without a permission the server never gives.
+        if self.headers.get("Content-Type") != content_type:
+            self._send(HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
+        elif not (length.isascii() and length.isdigit()):
+            self._send(HTTPStatus.LENGTH_REQUIRED)
+        elif len(length) > 9 or int(length) > max_size:
+            self._send(HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+        else:
+            return self.rfile.read(int(length))
+        return None
 
     def _comes_from_this_computer(self) -> bool:
         # Refuses a website whose name was made to point to this computer (DNS rebinding).

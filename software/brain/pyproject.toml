@@ -4,7 +4,10 @@ version = "0.0.0"
 description = "Brain of the OpenMiaou cat robot: gaze, emotions, voice and privacy modes"
 license = "MIT"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2",
+    "opencv-python-headless>=5.1",
+]
 
 [project.scripts]
 openmiaou-simulator = "openmiaou.simulator.server:main"

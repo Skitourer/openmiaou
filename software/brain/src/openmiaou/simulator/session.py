@@ -12,6 +12,8 @@ from openmiaou.perception import Command, Direction, Perception
 STEPS_PER_SECOND: Final = 30
 # If the page closes while someone is petting or visible, they are forgotten after this time.
 PAGE_TIMEOUT: Final = 3.0  # seconds
+# Without a new picture for this time, the webcam is considered stopped.
+WEBCAM_TIMEOUT: Final = 1.0  # seconds
 VIEW_YAW: Final = 90.0
 VIEW_PITCH: Final = 45.0
 FIELDS: Final = {"person", "petted", "loud_noise", "spoken_to", "command"}
@@ -97,6 +99,8 @@ class Session:
         self._lasting = Perception()
         self._pending: list[Perception] = []
         self._last_message = 0.0
+        self._seen: Direction | None = None
+        self._last_picture: float | None = None
         self._snapshot = Snapshot(head.step(Perception(), 0.0), 0, None, None)
 
     def receive(self, stimulus: Perception, now: float) -> None:
@@ -110,12 +114,26 @@ class Session:
                 while len(self._pending) > STEPS_PER_SECOND and self._drop_oldest_event():
                     pass
 
+    @property
+    def camera_allowed(self) -> bool:
+        """Tell whether pictures may be used now."""
+        with self._changed:
+            return self._head.mode.camera_and_microphone_on
+
+    def see(self, person: Direction | None, now: float) -> None:
+        """Take the person found by the webcam into account, instead of the pointer."""
+        with self._changed:
+            self._seen = person
+            self._last_picture = now
+
     def step(self, now: float, seconds: float) -> Snapshot:
         """Advance the head once."""
         with self._changed:
             if now - self._last_message > PAGE_TIMEOUT:
                 self._lasting = Perception()
             perception = self._lasting
+            if self._last_picture is not None and now - self._last_picture <= WEBCAM_TIMEOUT:
+                perception = replace(perception, person=self._seen)
             if self._pending:
                 event = self._pending.pop(0)
                 perception = replace(

@@ -26,6 +26,11 @@
   "page.guest_on": "Mode invités",
   "page.guest_off": "Fin du mode invités",
   "page.sound": "Activer le son",
+  "page.webcam_on": "Me voir avec la webcam",
+  "page.webcam_off": "Arrêter la webcam",
+  "page.webcam_private": "Les images restent sur cet ordinateur et ne sont pas gardées.",
+  "page.webcam_refused": "Webcam indisponible ou refusée.",
+  "page.webcam_view": "Image de la webcam, avec les visages repérés",
   "page.recording": "Caméra et micro actifs",
   "page.not_recording": "Caméra et micro coupés",
   "page.disconnected": "Le simulateur est arrêté."
