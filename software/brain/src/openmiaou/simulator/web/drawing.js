@@ -27,8 +27,9 @@ const HEAD_CENTER = { x: 480, y: 290 };
 /**
  * @param {CanvasRenderingContext2D} context
  * @param {HeadState} state
+ * @param {CanvasImageSource | null} eyePicture eye drawn by the head board, or null to draw it here
  */
-export function drawHead(context, state) {
+export function drawHead(context, state, eyePicture) {
   const { neck, eyes } = state.gaze;
   context.fillStyle = "#dfe8ea";
   context.fillRect(0, 0, context.canvas.width, context.canvas.height);
@@ -37,7 +38,7 @@ export function drawHead(context, state) {
   drawEar(context, neck, 1, state.expression.ear_left);
   ellipse(context, HEAD_CENTER.x, HEAD_CENTER.y, 215, 155, SHELL, SHADE);
   for (const side of [-1, 1]) {
-    drawEye(context, neck, eyes, side, state);
+    drawEye(context, neck, eyes, side, state, eyePicture);
   }
   drawMuzzle(context, neck);
 }
@@ -91,9 +92,9 @@ function drawEar(context, neck, side, angle) {
  * @param {Direction} eyes
  * @param {number} side
  * @param {HeadState} state
+ * @param {CanvasImageSource | null} eyePicture
  */
-function drawEye(context, neck, eyes, side, state) {
-  const { upper_lid: upper, lower_lid: lower, pupil } = state.expression;
+function drawEye(context, neck, eyes, side, state, eyePicture) {
   const center = place(neck, side * 92, 18, 140);
   if (center.z < 0) {
     return;
@@ -106,6 +107,23 @@ function drawEye(context, neck, eyes, side, state) {
   context.beginPath();
   context.arc(0, 0, EYE_RADIUS, 0, Math.PI * 2);
   context.clip();
+  if (eyePicture) {
+    context.drawImage(eyePicture, -EYE_RADIUS, -EYE_RADIUS, EYE_RADIUS * 2, EYE_RADIUS * 2);
+  } else {
+    drawEyeContent(context, eyes, state);
+  }
+  context.restore();
+}
+
+/**
+ * Same picture as software/head-board/components/head_core/src/eye.cpp: change both together.
+ *
+ * @param {CanvasRenderingContext2D} context
+ * @param {Direction} eyes
+ * @param {HeadState} state
+ */
+function drawEyeContent(context, eyes, state) {
+  const { upper_lid: upper, lower_lid: lower, pupil } = state.expression;
   context.fillStyle = "#14171c";
   context.fillRect(-EYE_RADIUS, -EYE_RADIUS, EYE_RADIUS * 2, EYE_RADIUS * 2);
   const x = eyes.yaw * 0.9;
@@ -135,7 +153,6 @@ function drawEye(context, neck, eyes, side, state) {
   if (state.recording_indicator) {
     ellipse(context, 0, -47, 7, 7, "#ff9f1c", "#14171c");
   }
-  context.restore();
 }
 
 /**

@@ -24,7 +24,7 @@ at you, show emotions and talk. Printable at home, with custom circuit boards.
 | --- | --- |
 | 3D model | Complete at 35 cm, checked by simulation, nothing printed |
 | Circuit boards | Six boards drawn, qualified review pending, nothing manufactured |
-| Software | [Head software](docs/head-software.md) running in simulation: gaze, emotions, cat sounds, privacy modes. Nothing runs on real hardware yet |
+| Software | [Head software](docs/head-software.md) and [head board program](docs/head-board.md) running in simulation: gaze, emotions, voice, privacy modes. Nothing runs on real hardware yet |
 
 ## Contents
 
@@ -33,7 +33,8 @@ at you, show emotions and talk. Printable at home, with custom circuit boards.
 | [hardware/mechanical](hardware/mechanical) | 3D model of the robot and of its head on a desk stand |
 | [hardware/electronics](hardware/electronics) | KiCad files, schematics, component list and checks |
 | [docs](docs) | Requirements, safety, wiring, assembly, tests and parts list |
-| [software](software/brain) | Brain of the robot and its simulator |
+| [software/brain](software/brain) | Brain of the robot and its simulator |
+| [software/head-board](software/head-board) | Program of the head board: eyes, ears and touch |
 | [tools](tools) | Scripts behind the mechanical checks, thermal estimates and assembly videos |
 
 Start with the [requirements](docs/requirements.md) and the

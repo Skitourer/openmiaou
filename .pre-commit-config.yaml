@@ -22,6 +22,11 @@ repos:
         language: system
         files: ^software/brain/
         pass_filenames: false
+      - id: head-board-format
+        name: head board format
+        entry: uvx clang-format@18.1.8 --dry-run --Werror
+        language: system
+        files: ^software/head-board/.*\.(cpp|hpp)$
       - id: simulator-page
         name: simulator page
         entry: npm --prefix software/brain run check

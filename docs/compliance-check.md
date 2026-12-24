@@ -29,7 +29,7 @@ This check covers the design files: 3D model, board schematics, wiring plan and 
 | E3 | 3S battery planned, but no model chosen | Choose a model with proof of EN 62133-2 |
 | E4 | Protection circuit planned in the battery. The probe stops charging below 0 °C and above 45 °C (by calculation), but does not monitor discharge | Check that the protection also covers overheating during discharge |
 | E5 | Proposal: 7.5 A mini blade fuse, at most 50 mm from the battery + | Have the rating validated by a qualified person and add it to the shopping list |
-| E8 | Motors off by default, resistors R5 and R8 changed to 4.7 kΩ. The watchdog is missing | Enable it in software |
+| E8 | Motors off by default, resistors R5 and R8 changed to 4.7 kΩ. The watchdog is written for the [head board](head-board.md), never tried on it, and missing for the body | Test it on the head, write it for the body |
 | E9 | Connectors impossible to plug in backwards, but the two motor connectors are identical, as are the three servo connectors | Mark the cables by colour and check at start-up that each wheel is on the right side |
 | F2 | Battery frame and hatch planned in V-0 flame-retardant filament | Choose the filament, for example [Prusament PETG V0](https://help.prusa3d.com/article/petg-v0_1050343). The page consulted does not mention the MK3S: to be checked before buying |
 | C3 | Boards planned lead-free | Specify it when ordering, finish included |
@@ -48,7 +48,7 @@ This check covers the design files: 3D model, board schematics, wiring plan and 
 
 ## To write
 
-S2 and D2 to D8 are the specification of the software. The [head software](head-software.md) covers part of them, in simulation only. For D4, the software will have to block any sending of images or sounds outside the home, except in an alarm mode turned on deliberately. The light collar can serve as the indicator for D5. The N1 instructions, with their children's version, will be written once the battery and the dock are settled.
+S2 and D2 to D8 are the specification of the software. The [head software](head-software.md) and the [head board program](head-board.md) cover part of them, in simulation only. For D4, the software will have to block any sending of images or sounds outside the home, except in an alarm mode turned on deliberately. The light collar can serve as the indicator for D5. The N1 instructions, with their children's version, will be written once the battery and the dock are settled.
 
 ## Compliant in the design files
 
