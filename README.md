@@ -7,11 +7,16 @@ at you, show emotions and talk. Printable at home, with custom circuit boards.
 
 ![OpenMiaou 3D model](hardware/mechanical/robot/preview.png)
 
-> **Untested prototype. Do not build it as is.** Nothing here has been manufactured,
-> powered or measured: every result comes from calculations and simulations. The lithium
-> battery, the charger and the power boards have **not yet been reviewed by a qualified
-> person**. Do not order or power these boards before such a review. This is not a certified
-> toy and must not be given to children in its current state.
+> **Not built in real life yet. Feel free to try, carefully!** Nobody has built this robot so
+> far: every result comes from calculations and simulations, so expect to measure, adjust and
+> fix things. You are encouraged to try building it and to share what you learn in the issues.
+> The [head on its desk stand](hardware/mechanical/head-stand) is the best place to start: it
+> has no battery.
+>
+> **Take special care with the battery.** The lithium battery, the charger and the power
+> boards have **not yet been reviewed by a qualified person**. Do not order or power these
+> boards before such a review. This is not a certified toy and must not be given to children
+> in its current state.
 
 ## Status
 
