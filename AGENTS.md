@@ -261,6 +261,7 @@ approved. An approval covers the proposed action only.
   layout, network, absences, alarm settings. Household configuration stays in `.env`.
 - **Check**: `python scripts/check_private_data.py`; tests: `uvx pytest scripts`.
 - **Software**: `software/brain` (Python and simulator page), commands in
-  `docs/head-software.md`. Simulator port: 8765.
+  `docs/head-software.md`. Simulator port: 8765. `software/head-board` (C++, ESP-IDF 6.0.3),
+  commands in `docs/head-board.md`. A protocol change updates both and `docs/head-protocol.md`.
 - **Glossary**: carte maison = body board (front and rear halves); réglette = Pi header board;
   gamelle = charging dock; nappe = camera ribbon; socle = head stand; poitrail = chest shell.

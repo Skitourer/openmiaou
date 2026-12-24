@@ -17,6 +17,8 @@ Then open <http://127.0.0.1:8765>. The page is only reachable from this computer
 
 The page plays the cat sounds and the phrases. French phrases are recorded with the robot's voice. In English, they are read by a voice installed on the computer, or only written if there is none.
 
+To see the eyes really drawn by the head board, build its [preview](head-board.md) and set `OPENMIAOU_HEAD_PREVIEW`.
+
 ## How it works
 
 ```mermaid
@@ -40,6 +42,7 @@ Every step takes the perceptions and the elapsed time, and returns the full stat
 | `gaze` | The eyes jump first, then the neck follows |
 | `voice`, `sounds` | What to say, and the computed meow, trill and purr |
 | `speech` | Phrases recorded in advance |
+| `head_link` | [Messages](head-protocol.md) exchanged with the head board |
 | `simulator` | Web page and its local server |
 
 ## Requirements covered in simulation
@@ -58,8 +61,8 @@ Left alone, the robot gets drowsy but never sad, so that nobody feels guilty for
 
 ## Not done yet
 
-- Program of the head board, and serial protocol with the Pi.
-- Real drivers: servos, touch, camera, microphone, loudspeaker.
+- Serial connection with the [head board](head-board.md): only its messages exist.
+- Real drivers: neck servos, camera, microphone, loudspeaker.
 - Face detection, speech recognition and free speech: only the recorded phrases can be said.
 - Recorded English phrases.
 - Direction of the ears: the 3D model allows 30° one way and 80° the other. The program stays within ±30° until this is checked on real parts.

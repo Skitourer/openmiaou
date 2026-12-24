@@ -17,6 +17,8 @@ Ouvrir ensuite <http://127.0.0.1:8765>. La page n'est accessible que depuis cet 
 
 La page joue les sons de chat et les phrases. Les phrases françaises sont enregistrées avec la voix du robot. En anglais, elles sont lues par une voix installée sur l'ordinateur, ou seulement écrites s'il n'y en a pas.
 
+Pour voir les yeux vraiment dessinés par la carte de tête, compiler son [aperçu](head-board.fr.md) et définir `OPENMIAOU_HEAD_PREVIEW`.
+
 ## Fonctionnement
 
 ```mermaid
@@ -40,6 +42,7 @@ Chaque pas prend les perceptions et le temps écoulé, et renvoie l'état comple
 | `gaze` | Les yeux partent d'abord, puis le cou suit |
 | `voice`, `sounds` | Que dire, et le miaulement, le trille et le ronron calculés |
 | `speech` | Phrases enregistrées à l'avance |
+| `head_link` | [Messages](head-protocol.fr.md) échangés avec la carte de tête |
 | `simulator` | Page web et son serveur local |
 
 ## Exigences couvertes en simulation
@@ -58,8 +61,8 @@ Laissé seul, le robot devient somnolent mais jamais triste, pour que personne n
 
 ## Pas encore fait
 
-- Programme de la carte de tête, et protocole série avec le Pi.
-- Vrais pilotes : servos, toucher, caméra, micro, haut-parleur.
+- Liaison série avec la [carte de tête](head-board.fr.md) : seuls ses messages existent.
+- Vrais pilotes : servos du cou, caméra, micro, haut-parleur.
 - Détection des visages, reconnaissance vocale et parole libre : seules les phrases enregistrées peuvent être dites.
 - Phrases enregistrées en anglais.
 - Sens des oreilles : le modèle 3D permet 30° d'un côté et 80° de l'autre. Le programme reste entre ±30° tant que ce n'est pas vérifié sur les vraies pièces.

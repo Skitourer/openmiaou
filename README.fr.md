@@ -25,7 +25,7 @@ maison et utilise des cartes électroniques sur mesure.
 | --- | --- |
 | Modèle 3D | Complet à 35 cm, contrôlé par simulation, rien d’imprimé |
 | Cartes électroniques | Six cartes dessinées, relecture qualifiée à faire, rien de fabriqué |
-| Logiciel | [Logiciel de la tête](docs/head-software.fr.md) en simulation : regard, émotions, sons de chat, modes de confidentialité. Rien ne tourne encore sur du vrai matériel |
+| Logiciel | [Logiciel de la tête](docs/head-software.fr.md) et [programme de la carte de tête](docs/head-board.fr.md) en simulation : regard, émotions, voix, modes de confidentialité. Rien ne tourne encore sur du vrai matériel |
 
 ## Contenu
 
@@ -34,7 +34,8 @@ maison et utilise des cartes électroniques sur mesure.
 | [hardware/mechanical](hardware/mechanical) | Modèle 3D du robot et de sa tête sur socle de bureau |
 | [hardware/electronics](hardware/electronics) | Fichiers KiCad, schémas, liste des composants et contrôles |
 | [docs](docs) | Exigences, sécurité, câblage, montage, tests et liste d’achat |
-| [software](software/brain) | Cerveau du robot et son simulateur |
+| [software/brain](software/brain) | Cerveau du robot et son simulateur |
+| [software/head-board](software/head-board) | Programme de la carte de tête : yeux, oreilles et toucher |
 | [tools](tools) | Scripts des contrôles mécaniques, des calculs de température et des films de montage |
 
 Commencer par les [exigences](docs/requirements.fr.md) et le

@@ -29,7 +29,7 @@ Ce contrôle porte sur les plans : modèle 3D, schémas des cartes, plan de câb
 | E3 | Batterie 3S prévue, mais aucun modèle choisi | Choisir un modèle avec preuve EN 62133-2 |
 | E4 | Circuit de protection prévu dans la batterie. La sonde arrête la charge sous 0 °C et au-dessus de 45 °C (par calcul), mais ne surveille pas la décharge | Vérifier que la protection couvre aussi la surchauffe en décharge |
 | E5 | Proposition : fusible à lame mini de 7,5 A, à 50 mm au plus du + de la batterie | Faire valider le calibre par une personne qualifiée et l’ajouter à la liste d’achat |
-| E8 | Moteurs coupés par défaut, résistances R5 et R8 passées à 4,7 kΩ. Il manque le chien de garde | L’activer dans le logiciel |
+| E8 | Moteurs coupés par défaut, résistances R5 et R8 passées à 4,7 kΩ. Le chien de garde est écrit pour la [carte de tête](head-board.fr.md), jamais essayé dessus, et manque pour le corps | L’essayer sur la tête, l’écrire pour le corps |
 | E9 | Prises impossibles à brancher à l’envers, mais les deux prises de moteur sont identiques, comme les trois prises de servos | Repérer les câbles par couleur et vérifier au démarrage que chaque roue est du bon côté |
 | F2 | Cadre et trappe de batterie prévus en filament ignifugé V-0 | Choisir le filament, par exemple [Prusament PETG V0](https://help.prusa3d.com/article/petg-v0_1050343). La page consultée ne cite pas la MK3S : à vérifier avant l’achat |
 | C3 | Cartes prévues sans plomb | Le préciser à la commande, finition comprise |
@@ -48,7 +48,7 @@ Ce contrôle porte sur les plans : modèle 3D, schémas des cartes, plan de câb
 
 ## À écrire
 
-S2 et D2 à D8 forment le cahier des charges du logiciel. Le [logiciel de la tête](head-software.fr.md) en couvre une partie, en simulation seulement. Pour D4, le logiciel devra bloquer tout envoi d’images ou de sons hors de la maison, sauf dans un mode alarme activé volontairement. Le collier lumineux peut servir de voyant pour D5. La notice N1, avec sa version pour les enfants, s’écrira quand la batterie et le dock seront fixés.
+S2 et D2 à D8 forment le cahier des charges du logiciel. Le [logiciel de la tête](head-software.fr.md) et le [programme de la carte de tête](head-board.fr.md) en couvrent une partie, en simulation seulement. Pour D4, le logiciel devra bloquer tout envoi d’images ou de sons hors de la maison, sauf dans un mode alarme activé volontairement. Le collier lumineux peut servir de voyant pour D5. La notice N1, avec sa version pour les enfants, s’écrira quand la batterie et le dock seront fixés.
 
 ## Conforme sur les plans
 

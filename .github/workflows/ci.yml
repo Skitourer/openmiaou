@@ -61,3 +61,43 @@ jobs:
         run: npm run check
       - name: Known vulnerabilities
         run: npm audit
+
+  head-board:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: software/head-board/host
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the tools
+        run: |
+          sudo apt-get update --quiet
+          sudo apt-get install --quiet --yes clang-tidy-18 libgtest-dev ninja-build
+          pipx install uv==0.11.32
+      - name: Format
+        run: git ls-files .. | grep -E '\.(cpp|hpp)$' | xargs uvx clang-format@18.1.8 --dry-run --Werror
+      - name: Tests with sanitizers
+        run: cmake --workflow --preset sanitizers
+      - name: Analysis
+        run: git ls-files . ../components | grep -E '\.cpp$' | xargs -P 4 -n 1 clang-tidy-18 -p build/sanitizers --quiet
+      - name: Head program with the brain
+        run: |
+          cmake --preset release
+          cmake --build --preset release --target head_preview
+          cd ../../brain
+          OPENMIAOU_HEAD_PREVIEW="$PWD/../head-board/host/build/release/head_preview" \
+            uv run --locked pytest --no-cov tests/test_head_board.py
+
+  head-board-firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0.3
+    defaults:
+      run:
+        shell: bash
+        working-directory: software/head-board
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build for the ESP32-S3
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py build

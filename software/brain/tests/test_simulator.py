@@ -40,7 +40,16 @@ def request(
 
 
 @pytest.mark.parametrize(
-    "path", ["/", "/main.js", "/drawing.js", "/geometry.js", "/style.css", "/sounds/meow.wav"]
+    "path",
+    [
+        "/",
+        "/main.js",
+        "/drawing.js",
+        "/eye-picture.js",
+        "/geometry.js",
+        "/style.css",
+        "/sounds/meow.wav",
+    ],
 )
 def test_page_files_are_served_with_security_headers(server: SimulatorServer, path: str) -> None:
     response, content = request(server, "GET", path)

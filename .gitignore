@@ -5,6 +5,9 @@
 
 # Generated
 build/
+managed_components/
+software/head-board/sdkconfig
+software/head-board/sdkconfig.old
 __pycache__/
 .coverage
 .venv/

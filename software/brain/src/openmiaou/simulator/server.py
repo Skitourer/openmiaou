@@ -8,9 +8,11 @@ from functools import cache
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
+from pathlib import Path
 from typing import Final
 
 from openmiaou.head import Head
+from openmiaou.simulator.head_board import SimulatedHeadBoard
 from openmiaou.simulator.session import InvalidStimulusError, Session, parse_stimulus
 from openmiaou.sounds import synthesize, to_wav
 from openmiaou.speech import load_recordings
@@ -24,6 +26,7 @@ PAGE_FILES: Final = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/main.js": ("main.js", "text/javascript; charset=utf-8"),
     "/drawing.js": ("drawing.js", "text/javascript; charset=utf-8"),
+    "/eye-picture.js": ("eye-picture.js", "text/javascript; charset=utf-8"),
     "/geometry.js": ("geometry.js", "text/javascript; charset=utf-8"),
 }
 SECURITY_HEADERS: Final = {
@@ -47,9 +50,16 @@ class SimulatorServer(ThreadingHTTPServer):
 
     daemon_threads = True
 
-    def __init__(self, port: int, session: Session, language: str) -> None:
+    def __init__(
+        self,
+        port: int,
+        session: Session,
+        language: str,
+        head_board: SimulatedHeadBoard | None = None,
+    ) -> None:
         super().__init__((ADDRESS, port), SimulatorHandler)
         self.session = session
+        self.eye_picture: bytes | None = None
         texts = load_texts(language)
         page = files("openmiaou.simulator").joinpath("web")
         self.resources = {
@@ -57,7 +67,12 @@ class SimulatorServer(ThreadingHTTPServer):
             for path, (name, content_type) in PAGE_FILES.items()
         }
         recordings = load_recordings(language)
-        content = {"language": language, "texts": texts, "recorded": sorted(recordings)}
+        content = {
+            "language": language,
+            "texts": texts,
+            "recorded": sorted(recordings),
+            "head_board": head_board is not None,
+        }
         self.resources["/texts.json"] = (
             json.dumps(content).encode(),
             "application/json",
@@ -65,6 +80,11 @@ class SimulatorServer(ThreadingHTTPServer):
         self.resources |= _sound_files()
         for phrase, recording in recordings.items():
             self.resources[f"/phrases/{phrase}.wav"] = (recording, "audio/wav")
+
+    def run_head_board(self, head_board: SimulatedHeadBoard) -> None:
+        """Have the head program draw every new state, forever."""
+        while True:
+            self.eye_picture = head_board.show(self.session.wait_for_step().state)
 
 
 class SimulatorHandler(BaseHTTPRequestHandler):
@@ -78,6 +98,8 @@ class SimulatorHandler(BaseHTTPRequestHandler):
             self._send(HTTPStatus.FORBIDDEN)
         elif self.path == "/states":
             self._stream_states()
+        elif self.path == "/eye" and self.server.eye_picture is not None:
+            self._send(HTTPStatus.OK, self.server.eye_picture, "application/octet-stream")
         elif resource := self.server.resources.get(self.path):
             self._send(HTTPStatus.OK, *resource)
         else:
@@ -147,10 +169,17 @@ def main() -> None:
     port = int(os.environ.get("OPENMIAOU_SIMULATOR_PORT", "8765"))
     language = os.environ.get("OPENMIAOU_LANGUAGE", "en")
     session = Session(Head())
-    server = SimulatorServer(port, session, language)
+    program = os.environ.get("OPENMIAOU_HEAD_PREVIEW")
+    head_board = SimulatedHeadBoard(Path(program)) if program else None
+    server = SimulatorServer(port, session, language, head_board)
+    if head_board is not None:
+        threading.Thread(target=server.run_head_board, args=(head_board,), daemon=True).start()
     threading.Thread(target=session.run, daemon=True).start()
     print(f"http://{ADDRESS}:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         server.server_close()
+    finally:
+        if head_board is not None:
+            head_board.stop()

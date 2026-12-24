@@ -1,6 +1,7 @@
 /** Page of the simulator: sends what the person does, shows what the head does. */
 
 import { drawHead } from "./drawing.js";
+import { EYE_SIZE, toImage } from "./eye-picture.js";
 import { pointerDirection } from "./geometry.js";
 
 /** @typedef {import("./drawing.js").HeadState} HeadState */
@@ -8,8 +9,17 @@ import { pointerDirection } from "./geometry.js";
 /** The server forgets a person after 3 seconds without news. */
 const REFRESH_PERIOD = 1000;
 
-/** @type {{ language: string, texts: Record<string, string>, recorded: string[] }} */
-const { language, texts, recorded } = await (await fetch("/texts.json")).json();
+/**
+ * @type {{
+ *   language: string, texts: Record<string, string>, recorded: string[], head_board: boolean
+ * }}
+ */
+const {
+  language,
+  texts,
+  recorded,
+  head_board: headBoard,
+} = await (await fetch("/texts.json")).json();
 
 /** @type {{ person: import("./geometry.js").Direction | null, petted: boolean }} */
 const lasting = { person: null, petted: false };
@@ -120,9 +130,22 @@ function setText(target, value) {
 function drawLatest() {
   const context = scene.getContext("2d");
   if (context && latest) {
-    drawHead(context, latest);
+    drawHead(context, latest, headBoard ? eyePicture : null);
   }
   requestAnimationFrame(drawLatest);
+}
+
+/** Picture of an eye drawn by the program of the head board. */
+const eyePicture = new OffscreenCanvas(EYE_SIZE, EYE_SIZE);
+
+async function refreshEyePicture() {
+  const response = await fetch("/eye");
+  if (response.ok) {
+    const pixels = toImage(new Uint8Array(await response.arrayBuffer()));
+    const image = new ImageData(pixels, EYE_SIZE, EYE_SIZE);
+    eyePicture.getContext("2d")?.putImageData(image, 0, 0);
+  }
+  requestAnimationFrame(() => void refreshEyePicture());
 }
 
 /** @param {boolean} petted */
@@ -183,3 +206,6 @@ const states = new EventSource("/states");
 states.addEventListener("message", (event) => showState(JSON.parse(event.data)));
 states.addEventListener("error", () => setText(status, text("page.disconnected")));
 requestAnimationFrame(drawLatest);
+if (headBoard) {
+  void refreshEyePicture();
+}
