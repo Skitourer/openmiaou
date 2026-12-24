@@ -1,0 +1,26 @@
+partdown 2
+part "Carte de tête (yeux, oreilles, toucher)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 12 g
+  color "#2f7d4f"
+  bought
+  // Deux vis M2 dans les plots de l'étrier ; les prises hautes sont dessous
+  sketch board_plan on xy(249) { b = rect(31.6, 37, center: [0, -0.5]) - circle(d: 2.4, center: [13.5, 7.4]) - circle(d: 2.4, center: [-13.5, 2]) }
+  board = extrude(board_plan, 1.6)
+  sketch xiao_plan on xy(250.6) { s = rect(17.8, 21, center: [0, 4.2]) }
+  xiao = extrude(xiao_plan, 4.3)
+  color xiao "#2a2d35"
+  sketch sh_plug_plan on xy(250.6) { s = rect(7.9, 7.6, center: [-5, -15.2]) }
+  sh_plug = extrude(sh_plug_plan, 5.5)
+  color sh_plug "#e9e4d6"
+  sketch ear_plugs_plan on xy(235) { s = rect(7.8, 2.6, center: [-12, 15.4]) + rect(7.8, 2.6, center: [12, 15.4]) }
+  ear_plugs = extrude(ear_plugs_plan, 14)
+  color ear_plugs "#2a2d35"
+  sketch ph_plug_plan on xy(241) { s = rect(10, 5, center: [4, -13.7]) }
+  ph_plug = extrude(ph_plug_plan, 8)
+  color ph_plug "#e9e4d6"
+  sketch cap_plan on xy(241.3) { cap = circle(d: 6.3, center: [-5.2, -14]) }
+  cap = extrude(cap_plan, 7.7)
+  color cap "#8a8f98"
+  frame home = place(origin: [0, 0, -6], z: [0, 0, 1])
+}

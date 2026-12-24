@@ -1,0 +1,9 @@
+partdown 2
+part "Bus du servo de bascule (3 fils)" {
+  material "TPU 95A"
+  color "#c93a3a"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[-15.2, 38.2, 74.8], [-17, 37.6, 74.2], [-22, 37, 75], [-28, 32, 79], [-28.5, 26, 86], [-25, 21.8, 90.5], [-19.8, 21.2, 91]], d: 2.2)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

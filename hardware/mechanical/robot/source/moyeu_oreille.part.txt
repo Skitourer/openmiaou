@@ -1,0 +1,23 @@
+partdown 2
+part "Moyeu d'oreille" {
+  material "PETG"
+  color "#5b5e66"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Il passe par le trou du crâne, s'emmanche sur l'axe cannelé et se bloque par la vis fournie avec le servo
+  sketch stem_plan on xy(1.8) { stem = circle(d: 7.4) }
+  stem = extrude(stem_plan, 9.4, down: true)
+  // Tenon décalé : une oreille gauche ne va pas sur un moyeu droit
+  sketch tenon_plan on xy(1.8) { tenon = rect(16, 6.2, center: [-1, 0.5], corner: 0.8) }
+  tenon = extrude(tenon_plan, 6.4)
+  sketch bore_plan on xy(-4.3) { bore = circle(d: 4.7) }
+  bore = cut(bore_plan, depth: 8)
+  sketch screw_plan on xy(20) { screw = circle(d: 2.3) }
+  screw = cut(screw_plan)
+  sketch head_plan on xy(20) { head = circle(d: 4.3) }
+  head = cut(head_plan, depth: 22.3)
+  // Avant-trous des deux vis M2 x 6 de l'oreille
+  sketch side_plan on xz(2) { holes = circle(d: 1.7, center: [4.6, 5]) + circle(d: 1.7, center: [-6.6, 5]) }
+  side = cut(side_plan, depth: 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

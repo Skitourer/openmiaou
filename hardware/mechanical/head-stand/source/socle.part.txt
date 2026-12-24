@@ -1,0 +1,25 @@
+partdown 2
+part "Fond du socle" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  sketch floor_plan on xy(78.4) { floor = circle(d: 152) - circle(d: 44, center: [0, -18]) }
+  floor = extrude(floor_plan, 3)
+  // Colonnes du pont, une décalée comme détrompeur, inserts M3 par le dessus
+  sketch col_plan on xy(80) { cols = circle(d: 10, center: [50, -25]) + circle(d: 10, center: [-50, -25]) + circle(d: 10, center: [50, 25]) + circle(d: 10, center: [-50, 32]) }
+  cols = extrude(col_plan, 22)
+  sketch col_hole_plan on xy(120) { holes = circle(d: 4, center: [50, -25]) + circle(d: 4, center: [-50, -25]) + circle(d: 4, center: [50, 25]) + circle(d: 4, center: [-50, 32]) }
+  col_holes = cut(col_hole_plan, depth: 26)
+  // Bossages des coques, inserts M3 par le dessous
+  sketch boss_plan on xy(80) { bosses = circle(d: 9, center: [35, -60]) + circle(d: 9, center: [-35, -60]) + circle(d: 9, center: [35, 60]) + circle(d: 9, center: [-35, 60]) }
+  bosses = extrude(boss_plan, 6)
+  sketch insert_plan on xy { holes = circle(d: 4, center: [35, -60]) + circle(d: 4, center: [-35, -60]) + circle(d: 4, center: [35, 60]) + circle(d: 4, center: [-35, 60]) }
+  inserts = cut(insert_plan)
+  // Plots de l'adaptateur de servos, entraxe 37 x 28 mm
+  sketch ad_plan on xy(80) { plots = circle(d: 5.5, center: [18.5, 32.5]) + circle(d: 5.5, center: [-18.5, 32.5]) + circle(d: 5.5, center: [18.5, 60.5]) + circle(d: 5.5, center: [-18.5, 60.5]) }
+  ad_plots = extrude(ad_plan, 5)
+  sketch ad_hole_plan on xy(100) { holes = circle(d: 1.7, center: [18.5, 32.5]) + circle(d: 1.7, center: [-18.5, 32.5]) + circle(d: 1.7, center: [18.5, 60.5]) + circle(d: 1.7, center: [-18.5, 60.5]) }
+  ad_holes = cut(ad_hole_plan, depth: 19.6)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

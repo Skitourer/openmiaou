@@ -1,0 +1,11 @@
+partdown 2
+part "Batterie 3S (3 x 18650)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 146 g
+  color "#5fa8d3"
+  bought
+  // rough: pack Keeppower 3S1P 4000 mAh, 70,1 x 55,5 x 19,2 mm (±0,25) selon le vendeur ; sortie des fils à relever sur la pièce reçue
+  sketch block_plan on xy(36.0) { block = rect(70.1, 55.5, center: [0, 0], corner: 1) }
+  block = extrude(block_plan, 19.2)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

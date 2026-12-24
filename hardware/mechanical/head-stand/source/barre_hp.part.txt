@@ -1,0 +1,11 @@
+partdown 2
+part "Barrette du haut-parleur" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Elle ferme les deux glissières : le haut-parleur ne peut plus remonter
+  sketch bar_plan on xy(138.30) { bar = rect(48, 7, center: [0, -51.1], corner: 2.5) - circle(d: 2.8, center: [22.2, -51.7]) - circle(d: 2.8, center: [-22.2, -51.7]) }
+  bar = extrude(bar_plan, 2)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

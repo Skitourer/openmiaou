@@ -1,0 +1,9 @@
+partdown 2
+part "Fils du haut-parleur" {
+  material "TPU 95A"
+  color "#3a9d5d"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[23, -9, 116.5], [25, -10.1, 114.5], [27, -11.5, 114], [36, -12.1, 114], [38, -13.1, 114], [39.9, -16, 114], [39.9, -22, 114], [38, -25, 114], [26, -36.9, 114], [23, -38.3, 113.6], [15, -41.8, 110.4], [12, -44.4, 110]], d: 2)], detail: 0.6)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

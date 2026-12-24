@@ -1,0 +1,25 @@
+partdown 2
+part "Support du module de charge" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Debout sur le pont, à gauche du Pi, dans l'air qui entre : le module chauffe loin de la coque et loin du support
+  sketch foot_plan on xy(115.6) { foot = rect(9.1, 35.5, center: [-51, 8.45], corner: 1) }
+  foot = extrude(foot_plan, 3)
+  sketch wall_plan on yz(-48.7) { wall = rect(30, 38, center: [0, 134.6], corner: 1.5) - rect(18, 16, center: [0, 137.6], corner: 2) }
+  wall = extrude(wall_plan, 2.3)
+  // Pion détrompeur dans le pont, et une vis M3 x 8 dans l'insert
+  sketch peg_plan on xy(113.2) { peg = circle(d: 4, center: [-50, -5.6]) }
+  peg = extrude(peg_plan, 3)
+  sketch screw_plan on xy(130) { hole = circle(d: 3.4, center: [-51, 21.5]) }
+  screw = cut(screw_plan, depth: 20)
+  sketch driver_plan on xy(160) { well = circle(d: 6.6, center: [-51, 21.5]) }
+  driver = cut(driver_plan, depth: 41.4)
+  // Quatre plots de 5 mm : le module reste écarté du plastique, vis M2,5 x 10 par la gauche
+  sketch post_plan on yz(-53.7) { posts = circle(d: 5, center: [-11.5, 124.6]) + circle(d: 5, center: [11.5, 124.6]) + circle(d: 5, center: [-11.5, 150.6]) + circle(d: 5, center: [11.5, 150.6]) }
+  posts = extrude(post_plan, 5.2)
+  sketch pilot_plan on yz(-46) { pilots = circle(d: 2.1, center: [-11.5, 124.6]) + circle(d: 2.1, center: [11.5, 124.6]) + circle(d: 2.1, center: [-11.5, 150.6]) + circle(d: 2.1, center: [11.5, 150.6]) }
+  pilots = cut(pilot_plan, depth: 10)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

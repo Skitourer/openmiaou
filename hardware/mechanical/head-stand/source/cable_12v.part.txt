@@ -1,0 +1,9 @@
+partdown 2
+part "Alimentation 12 V des servos" {
+  material "TPU 95A"
+  color "#2a2d35"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[-8, 66.4, 92], [-8, 84, 92]], d: 4.4)], detail: 0.6)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Aimant Ø6 x 12 (gamelle)" {
+  material "NdFeB" (density: 0.0075 g/mm3)
+  color "#aeb4bd"
+  bought
+  // Aimanté dans sa longueur ; collé à l'époxy dans le porte-prises, enfermé par le poitrail vissé
+  sketch rod_plan on yz(-6) { rod = circle(d: 6, center: [-44.8, 43.4]) }
+  rod = extrude(rod_plan, 12)
+  frame home = place(origin: [0, 9.5, -10], z: [0, 0, 1])
+}

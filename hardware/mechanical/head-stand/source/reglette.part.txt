@@ -1,0 +1,31 @@
+partdown 2
+part "Réglette de connexion du Pi" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 12 g
+  color "#2f7d4f"
+  bought
+  // Elle se pose sur les 40 broches du Pi ; son aile droite porte l'ampli
+  sketch socket_plan on xy(111.7) { socket = rect(52, 6.2, center: [10, -19]) - rect(51, 5.2, center: [10, -19]) }
+  socket = extrude(socket_plan, 8.5)
+  color socket "#2a2d35"
+  sketch board_plan on xy(120.2) { board = polygon([[-19.5, -23.4], [41, -23.4], [41, -4], [39.9, -4], [39.9, -0.8], [41, -0.8], [41, 5], [37, 5], [37, 8.8], [24, 8.8], [24, 5], [22.3, 5], [22.3, -0.8], [23.4, -0.8], [23.4, -4], [22.3, -4], [22.3, -14.4], [-19.5, -14.4]]) }
+  board = extrude(board_plan, 1.6)
+  sketch plugs_plan on xy(121.8) { s = rect(24.6, 7, center: [-6.6, -18.9]) + rect(12.6, 7, center: [12.6, -18.9]) }
+  plugs = extrude(plugs_plan, 8)
+  color plugs "#e9e4d6"
+  sketch fan_plug_plan on xy(121.8) { s = rect(6.9, 5, center: [30.5, 4]) }
+  fan_plug = extrude(fan_plug_plan, 8)
+  color fan_plug "#e9e4d6"
+  // Fusibles réarmables : tête (2 A) et ventilateur (0,5 A)
+  sketch fuses_plan on xy(121.8) { s = rect(3.2, 4.5, center: [22.6, -19]) + rect(3.2, 4.5, center: [27.2, -19]) }
+  fuses = extrude(fuses_plan, 1.5)
+  color fuses "#3f6fb0"
+  // Prise de la carte d'extension (V2), brochage Qwiic, et son fusible de 0,2 A
+  sketch ext_plug_plan on xy(121.8) { s = rect(2.9, 6, center: [38, -12]) }
+  ext_plug = extrude(ext_plug_plan, 4.25)
+  color ext_plug "#e9e4d6"
+  sketch ext_fuse_plan on xy(121.8) { s = rect(1.25, 2, center: [34.1, -10]) }
+  ext_fuse = extrude(ext_fuse_plan, 0.6)
+  color ext_fuse "#3f6fb0"
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

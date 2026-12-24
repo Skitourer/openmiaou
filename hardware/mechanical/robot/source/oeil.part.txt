@@ -1,0 +1,12 @@
+partdown 2
+part "Œil (écran rond 1,28 pouce)" {
+  material "Glass" (density: 0.0025 g/mm3)
+  mass 9 g
+  color "#595e69"
+  bought
+  param side: count = 1 in -1..1 "Côté"
+  // Dalle ronde de 37,5 mm
+  sketch disc_plan on xz(51) { disc = circle(d: 37.5, center: [38.5 * side, 226.5]) }
+  disc = extrude(disc_plan, 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

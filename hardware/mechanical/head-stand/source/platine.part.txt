@@ -1,0 +1,33 @@
+partdown 2
+part "Platine de moteur-roue" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Le moteur s'y visse à plat sur la table ; la platine descend ensuite dans deux crochets et se bloque par 2 vis extérieures
+  sketch plate_plan on yz(50) { plate = rect(26, 64, center: [1, 78.5], corner: 2) + rect(10, 11, center: [13.5, 99], corner: 2) }
+  plate = extrude(plate_plan, 5)
+  sketch hub_plan on yz(55) { hub = circle(d: 38.5, center: [0, 60]) }
+  hub = extrude(hub_plan, 4)
+  // Logements des deux crochets du châssis
+  sketch hook_plan on xz(20) { h = rect(3, 30, center: [53.7, 39.4]) }
+  hooks = cut(hook_plan, depth: 15.8)
+  sketch hook_plan_b on xz(-4.2) { h = rect(3, 30, center: [53.7, 39.4]) }
+  hooks_b = cut(hook_plan_b, depth: 20)
+  sketch foot_plan on yz(56) { foot = rect(12, 6, center: [10.2, 44.4]) + rect(12, 6, center: [-10.2, 44.4]) }
+  foot = cut(foot_plan, depth: 10)
+  // Prise et câble du moteur par la fenêtre du haut ; 3 vis autotaraudeuses 2,5 x 10, têtes noyées
+  sketch bore_plan on yz(80) { bores = rect(10, 6.4, center: [0, 70.2], corner: 1) + circle(d: 2.8, center: [0, 51]) + circle(d: 2.8, center: [7.794, 64.5]) + circle(d: 2.8, center: [-7.794, 64.5]) }
+  bores = cut(bore_plan)
+  sketch head_plan on yz(54) { heads = circle(d: 5.4, center: [0, 51]) + circle(d: 5.4, center: [7.794, 64.5]) + circle(d: 5.4, center: [-7.794, 64.5]) }
+  heads = cut(head_plan, depth: 10)
+  // Vis extérieures, têtes noyées, hors du disque du moteur
+  sketch out_plan on yz(80) { holes = circle(d: 3.4, center: [13.4, 99]) + circle(d: 3.4, center: [-7, 106.3]) }
+  outs = cut(out_plan)
+  sketch out_head_plan on yz(62) { heads = circle(d: 6.4, center: [13.4, 99]) + circle(d: 6.4, center: [-7, 106.3]) }
+  out_heads = cut(out_head_plan, depth: 10.2)
+  // Insert laiton M3 de la joue de flanc
+  sketch cheek_plan on yz(60) { hole = circle(d: 4, center: [-8, 99.7]) }
+  cheek_insert = cut(cheek_plan, depth: 12)
+  frame home = place(origin: [-10, 0, -10], z: [0, 0, 1])
+}

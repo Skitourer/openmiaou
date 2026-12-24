@@ -1,0 +1,15 @@
+partdown 2
+part "Moteur-roue DDSM210, partie fixe" {
+  material "ABS"
+  mass 60 g
+  color "#23252a"
+  bought
+  // Bossage fixe : 3 trous lisses de 2,3 mm, prof. 6, pour vis autotaraudeuses ; prise ZH 4 broches sur le côté
+  sketch hub_plan on xy { hub = circle(d: 25) - circle(d: 12.8) }
+  hub = extrude(hub_plan, 11.5)
+  sketch plug_plan on xy(6) { p = rect(8.4, 5, center: [0, 9.8]) }
+  plug = cut(plug_plan, depth: 6)
+  sketch hole_plan on xy(6) { holes = circle(d: 2.3, center: [0, -9]) + circle(d: 2.3, center: [7.794, 4.5]) + circle(d: 2.3, center: [-7.794, 4.5]) }
+  holes = cut(hole_plan, depth: 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

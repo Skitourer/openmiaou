@@ -1,0 +1,9 @@
+partdown 2
+part "Alimentation USB-C du Pi" {
+  material "TPU 95A"
+  color "#2a2d35"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[31.3, 36.9, 110.8], [31.3, 50, 110.8], [30, 60, 107], [18, 67, 97], [12, 73, 92], [11, 84, 91]], d: 4)], detail: 0.6)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

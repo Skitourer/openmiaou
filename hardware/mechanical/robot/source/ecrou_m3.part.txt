@@ -1,0 +1,10 @@
+partdown 2
+part "Écrou M3" {
+  material "Steel"
+  color "#8a8f98"
+  bought
+  designation "Écrou M3 hexagonal, 5,5 mm sur plats"
+  sketch nut_plan on xy(-1.2) { nut = polygon([[3.175, 0], [1.588, 2.75], [-1.588, 2.75], [-3.175, 0], [-1.588, -2.75], [1.588, -2.75]]) - circle(d: 2.6) }
+  nut = extrude(nut_plan, 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

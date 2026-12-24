@@ -1,0 +1,14 @@
+partdown 2
+part "Prise XT30 et fusible, sous la batterie" {
+  material "ABS"
+  mass 8 g
+  color "#e2b93b"
+  bought
+  // rough: volumes réservés. Trappe ouverte, la prise pend : on débranche avec les doigts et la batterie descend
+  sketch xt_plan on xy(37.5) { xt = rect(30, 10.4, center: [0, -7]) }
+  xt = extrude(xt_plan, 6)
+  sketch fuse_plan on xy(37.2) { fuse = rect(24, 11, center: [2, 8]) }
+  fuse = extrude(fuse_plan, 7)
+  color fuse "#2a2d35"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

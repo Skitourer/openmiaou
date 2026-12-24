@@ -1,0 +1,25 @@
+partdown 2
+part "Carte de charge 3S (BQ25798)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 12 g
+  color "#7a68b8"
+  bought
+  // Carte dessinée de 28 x 31 mm, quatre trous de 2,7 mm ; circuit à relire par une personne qualifiée
+  sketch board_plan on yz(-55.3) { board = rect(28, 31, center: [0, 137.6], corner: 1.5) - circle(d: 2.7, center: [-11.5, 124.6]) - circle(d: 2.7, center: [11.5, 124.6]) - circle(d: 2.7, center: [-11.5, 150.6]) - circle(d: 2.7, center: [11.5, 150.6]) }
+  board = extrude(board_plan, 1.6)
+  // Composants vers la coque ; prise couchée tournée vers l'avant du robot
+  sketch parts_plan on yz(-57.1) { parts = rect(17, 12.4, center: [4.6, 135.4]) + rect(12.6, 5.6, center: [-2.8, 125.7]) }
+  parts = extrude(parts_plan, 1.8)
+  color parts "#2a2d35"
+  sketch coil_plan on yz(-58.4) { coil = rect(4, 4, center: [4.6, 132.45]) }
+  coil = extrude(coil_plan, 3.1)
+  color coil "#55585f"
+  sketch plug_plan on yz(-60.8) { plug = rect(7.6, 15.9, center: [-9.5, 137.6]) }
+  plug = extrude(plug_plan, 5.5)
+  color plug "#efe9da"
+  // Deux condensateurs au dos, dans l'espace des plots
+  sketch back_plan on yz(-53.7) { back = rect(4.4, 4.4, center: [10.4, 132.4]) }
+  back = extrude(back_plan, 1.8)
+  color back "#2a2d35"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

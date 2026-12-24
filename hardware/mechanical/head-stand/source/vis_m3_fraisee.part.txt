@@ -1,0 +1,14 @@
+partdown 2
+part "Vis M3, tête fraisée six pans creux" {
+  material "Steel"
+  color "#5d636d"
+  bought
+  designation "Vis M3 x {len} tête fraisée six pans creux"
+  param len: length = 8 in 4..30 "Longueur"
+  // Filetage dessiné lisse, au diamètre du fond de filet. L'origine est sous la tête
+  sketch half on xz { s = polygon([[0, -len], [1.25, -len], [1.25, -2], [3, -0.25], [0, -0.25]]) }
+  screw = revolve(half, axis: y)
+  sketch key_plan on xy(-0.25) { key = polygon([[1.155, 0.000], [0.577, 1.000], [-0.577, 1.000], [-1.155, 0.000], [-0.577, -1.000], [0.577, -1.000]]) }
+  key = cut(key_plan, depth: 1.10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

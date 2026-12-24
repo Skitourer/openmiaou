@@ -1,0 +1,127 @@
+﻿Carte;Repères;Quantité;Composant;Référence fabricant ou type;Tension mini;Empreinte;Face
+carte-maison-arriere;H1;1;2x18 coudée 2,54;;;PinHeader_2x18_P2.54mm_Horizontal;dessous
+carte-maison-arriere;J1;1;JST PH 10 (Pi);JST B10B-PH-K;;JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical;dessus
+carte-maison-arriere;U1;1;Pololu D24V50F5;;;Pololu_D24V50F5;dessus
+carte-maison-arriere;U2;1;Waveshare RP2350-Zero;;;RP2350_Zero;dessous
+carte-maison-arriere;U3;1;Pololu 2798 (LSM6DSO);;;Pololu_2798;dessous
+carte-maison-arriere;Q11;1;AON6354;Alpha & Omega AON6354;30 V;AO_DFN-8-1EP_5.55x5.2mm_P1.27mm_EP4.12x4.6mm;dessus
+carte-maison-arriere;U5;1;LM74700QDBVRQ1;Texas Instruments LM74700QDBVRQ1;;SOT-23-6;dessus
+carte-maison-arriere;C12;1;100n 50V;céramique X7R;50 V;C_0603_1608Metric;dessus
+carte-maison-arriere;C13;1;22u 10V;céramique X5R ou X7R;10 V;C_0805_2012Metric;dessus
+carte-maison-arriere;D8;1;SS14;SS14 (tous fabricants);40 V 1 A;D_SMA;dessus
+carte-maison-arriere;F7;1;MF-MSMF110/24X-2 (1,1 A);Bourns MF-MSMF110/24X-2;24 V;Fuse_1812_4532Metric;dessus
+carte-maison-arriere;J2;1;JST PH 6 (module de charge);JST B6B-PH-SM4-TB;;JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical;dessus
+carte-maison-arriere;R6 R9 R11;3;100k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R7;1;47k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R8;1;4k7;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R10;1;27k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;C4 C5;2;100n;céramique X7R;50 V;C_0603_1608Metric;dessous
+carte-maison-arriere;R12;1;150k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R13 R14;2;2k2;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R15;1;220;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R16 R20;2;10k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R17;1;1M;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R18;1;1k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;R19;1;330;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-arriere;C6;1;10u;céramique X5R ou X7R;16 V;C_0805_2012Metric;dessous
+carte-maison-arriere;Q5 Q6;2;BSS138;onsemi BSS138;50 V;SOT-23;dessous
+carte-maison-arriere;D4;1;BAT54C;Nexperia BAT54C;30 V;SOT-23;dessous
+carte-maison-arriere;U4;1;74AHCT1G125;Texas Instruments SN74AHCT1G125DBVR;5 V;SOT-23-5;dessous
+carte-maison-avant;H1;1;vers carte arrière;;;PinHeader_2x18_P2.54mm_Vertical;dessus
+carte-maison-avant;J1;1;XT30 (batterie);Amass XT30UPB-M;;AMASS_XT30UPB-M_1x02_P5.0mm_Vertical;dessus
+carte-maison-avant;J2;1;5267-03A (queue);Molex 5267-03A (22-03-5035);;Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical;dessus
+carte-maison-avant;J3;1;5267-03A (cou);Molex 5267-03A (22-03-5035);;Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical;dessus
+carte-maison-avant;J4;1;5267-03A (pattes);Molex 5267-03A (22-03-5035);;Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical;dessus
+carte-maison-avant;J5;1;JST PH 6 (capteur de distance);JST B6B-PH-K;;JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical;dessus
+carte-maison-avant;J6;1;JST ZH 4 (moteur gauche);JST B4B-ZR;;JST_ZH_B4B-ZR;dessus
+carte-maison-avant;J7;1;JST ZH 4 (moteur droit);JST B4B-ZR;;JST_ZH_B4B-ZR;dessus
+carte-maison-avant;J12;1;JST PH 5 (interrupteur, bouton);JST B5B-PH-K;;JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical;dessus
+carte-maison-avant;J9;1;JST PH 4 (charge 5 V);JST B4B-PH-K;;JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical;dessus
+carte-maison-avant;J10;1;JST PH 2 (caresse du dos);JST B2B-PH-K;;JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical;dessus
+carte-maison-avant;J11;1;JST PH 3 (collier);JST B3B-PH-K;;JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical;dessus
+carte-maison-avant;J8;1;JST ZH 2 (sonde batterie);JST B2B-ZR;;JST_ZH_B2B-ZR;dessus
+carte-maison-avant;F1 F2 F3 F4 F5;5;MF-MSMF200/16X-2 (2 A);Bourns MF-MSMF200/16X-2;16 V;Fuse_1812_4532Metric;dessus
+carte-maison-avant;F6;1;MF-MSMF050-2 (0,5 A);Bourns MF-MSMF050-2;15 V;Fuse_1812_4532Metric;dessus
+carte-maison-avant;Q1 Q2 Q3 Q7 Q10;5;AON6407;Alpha & Omega AON6407;30 V;AO_DFN-8-1EP_5.55x5.2mm_P1.27mm_EP4.12x4.6mm;dessus
+carte-maison-avant;C1;1;100u 25V;électrolytique CMS 105 °C;25 V;CP_Elec_6.3x7.7;dessus
+carte-maison-avant;D1;1;SMBJ13A;Littelfuse SMBJ13A;13 V;D_SMB;dessus
+carte-maison-avant;D6;1;SMBJ15A;Littelfuse SMBJ15A;15 V;D_SMB;dessus
+carte-maison-avant;R1 R3 R21 R26;4;100k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-avant;D2 D3 D5;3;BZT52C12;BZT52C12 (Diodes Inc. BZT52C12-7-F);12 V;D_SOD-123;dessous
+carte-maison-avant;C2 C8 C9;3;100n;céramique X7R;50 V;C_0603_1608Metric;dessous
+carte-maison-avant;R2;1;22k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-avant;C3 C7;2;220n 50V;céramique X7R;50 V;C_0805_2012Metric;dessous
+carte-maison-avant;C10 C11;2;22n 50V;céramique X7R;50 V;C_0805_2012Metric;dessous
+carte-maison-avant;R4 R22;2;47k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-avant;R5 R24;2;4k7;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-avant;R23 R29 R27 R30 R28;5;1k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-avant;R25;1;10k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessous
+carte-maison-avant;Q4 Q8 Q9;3;BSS138;onsemi BSS138;50 V;SOT-23;dessous
+carte-maison-avant;D7;1;BAT54C;Nexperia BAT54C;30 V;SOT-23;dessous
+carte-maison-avant;U5 U6;2;74AHCT1G125;Texas Instruments SN74AHCT1G125DBVR;5 V;SOT-23-5;dessous
+carte-de-tete;U1;1;Seeed XIAO ESP32-S3 Plus;;;XIAO_ESP32S3_Plus;dessus
+carte-de-tete;J1 J2;2;8 fils soudés (écran);;;Fils_ecran_8;dessus
+carte-de-tete;J3 J4;2;barrette 3 (oreille);;;PinHeader_1x03_P2.54mm_Vertical;dessous
+carte-de-tete;J5;1;JST PH 4 (liaison Pi);JST B4B-PH-K;;JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical;dessous
+carte-de-tete;J6;1;JST PH 2 couchée (caresse);JST S2B-PH-SM4-TB;;JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal;dessus
+carte-de-tete;C1;1;100u 16V;électrolytique CMS 105 °C;16 V;CP_Elec_6.3x7.7;dessous
+carte-de-tete;D1;1;SS14;SS14 (tous fabricants);40 V 1 A;D_SMA;dessus
+carte-de-tete;R1;1;10k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-tete;C2;1;100n;céramique X7R;50 V;C_0603_1608Metric;dessus
+carte-de-tete;R2;1;1k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-tete;C3;1;10u;céramique X5R ou X7R;16 V;C_0805_2012Metric;dessus
+reglette-du-pi;J3;1;embase 2x20 CMS (dessous);;;PinSocket_2x20_P2.54mm_Vertical_SMD;dessous
+reglette-du-pi;J1;1;JST PH 10 (carte maison);JST B10B-PH-SM4-TB;;JST_PH_B10B-PH-SM4-TB_1x10-1MP_P2.00mm_Vertical;dessus
+reglette-du-pi;J2;1;JST PH 4 (tête);JST B4B-PH-SM4-TB;;JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;dessus
+reglette-du-pi;J4;1;5 fils (ampli DFR0954);;;Fils_ampli;dessus
+reglette-du-pi;C1 C2;2;22u 10V;céramique X5R ou X7R;10 V;C_0805_2012Metric;dessus
+reglette-du-pi;J5;1;JST PH 2 (ventilateur 5 V);JST B2B-PH-SM4-TB;;JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical;dessus
+reglette-du-pi;Q1;1;AO3400A;Alpha & Omega AO3400A;30 V;SOT-23;dessus
+reglette-du-pi;R1;1;10k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+reglette-du-pi;D1;1;1N4148W;Diodes Inc. 1N4148W-7-F;100 V;D_SOD-123;dessus
+reglette-du-pi;F1;1;MF-MSMF200/16X-2 (2 A);Bourns MF-MSMF200/16X-2;16 V;Fuse_1812_4532Metric;dessus
+reglette-du-pi;F2;1;MF-MSMF050-2 (0,5 A);Bourns MF-MSMF050-2;15 V;Fuse_1812_4532Metric;dessus
+reglette-du-pi;J6;1;JST SH 4 (extension V2, brochage Qwiic);JST BM04B-SRSS-TB;;JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical;dessus
+reglette-du-pi;F3;1;MF-PSMF020X-2 (0,2 A);Bourns MF-PSMF020X-2;9 V;Fuse_0805_2012Metric;dessus
+carte-de-charge;U1;1;BQ25798RQMR;Texas Instruments BQ25798RQMR;24 V;Texas_RQM0029A;dessus
+carte-de-charge;L1;1;2,2 uH XAL4030-222;Coilcraft XAL4030-222MEB;;L_Coilcraft_XAL4030-XXX;dessus
+carte-de-charge;J1;1;JST PH 6 couchée (carte arrière);JST S6B-PH-SM4-TB;;JST_PH_S6B-PH-SM4-TB_1x06-1MP_P2.00mm_Horizontal;dessus
+carte-de-charge;C1 C4 C2 C5 C3 C6 C9 C10;8;10u 25V;céramique X7R;25 V;C_1206_3216Metric;dessus
+carte-de-charge;C7 C8;2;10u 25V;céramique X7R;25 V;C_1206_3216Metric;dessous
+carte-de-charge;C11 C12;2;10u 16V;céramique X7R;16 V;C_0805_2012Metric;dessus
+carte-de-charge;C13 C14;2;100n 50V;céramique X7R;50 V;C_0402_1005Metric;dessus
+carte-de-charge;C15;1;100n 50V;céramique X7R;50 V;C_0402_1005Metric;dessous
+carte-de-charge;C16;1;4u7 10V;céramique X5R ou X7R;10 V;C_0603_1608Metric;dessus
+carte-de-charge;C17 C18;2;47n 50V;céramique X7R;50 V;C_0402_1005Metric;dessous
+carte-de-charge;C19;1;1n 50V;céramique X7R;50 V;C_0402_1005Metric;dessous
+carte-de-charge;Q1 Q2 Q3 Q4;4;AO3400A;Alpha & Omega AO3400A;30 V;SOT-23;dessus
+carte-de-charge;D1 D2;2;SMF5.0A;Littelfuse SMF5.0A;5 V;D_SMF;dessus
+carte-de-charge;D3 D4;2;BZT52C10;BZT52C10 (Diodes Inc. BZT52C10-7-F);10 V;D_SOD-123;dessous
+carte-de-charge;C20 C21;2;1u 25V;céramique X7R;50 V;C_0603_1608Metric;dessous
+carte-de-charge;R1;1;13k7;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-charge;R2;1;100k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-charge;R3;1;56k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-charge;R4;1;9k31;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-charge;R5;1;432k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-charge;R6;1;100;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-charge;R7 R8 R9;3;10k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-la-gamelle;J1;1;USB4125-GF-A (USB-C, 6 broches);GCT USB4125-GF-A;;USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal;dessus
+carte-de-la-gamelle;K1 K2 K3;3;KSK-1A66-1015;Standex KSK-1A66-1015 (contact reed, 10 à 15 AT);;Reed_KSK-1A66_P20;dessous
+carte-de-la-gamelle;P1;1;S-100 et R-100 (5 V);Smiths Interconnect (IDI) S-100, ressort léger, avec douille R-100;;Douille_R100;dessus
+carte-de-la-gamelle;P2;1;S-100 et R-100 (détection);Smiths Interconnect (IDI) S-100, ressort léger, avec douille R-100;;Douille_R100;dessus
+carte-de-la-gamelle;P3;1;S-100 et R-100 (masse);Smiths Interconnect (IDI) S-100, ressort léger, avec douille R-100;;Douille_R100;dessus
+carte-de-la-gamelle;U1;1;TPS2552DBVR-1;Texas Instruments TPS2552DBVR-1;;SOT-23-6;dessus
+carte-de-la-gamelle;F1;1;MF-MSMF200/16X-2 (2 A);Bourns MF-MSMF200/16X-2;16 V;Fuse_1812_4532Metric;dessus
+carte-de-la-gamelle;R1 R2;2;5k1;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-la-gamelle;R3;1;15k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-la-gamelle;R4;1;100;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-la-gamelle;R5;1;20k;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-la-gamelle;R6 R7;2;1k5;résistance 1 %, 0,1 W;;R_0603_1608Metric;dessus
+carte-de-la-gamelle;C1;1;4u7 25V;céramique X7R;25 V;C_0805_2012Metric;dessus
+carte-de-la-gamelle;C2 C4;2;100n;céramique X7R;50 V;C_0603_1608Metric;dessus
+carte-de-la-gamelle;C3;1;1u 25V;céramique X7R;50 V;C_0603_1608Metric;dessus
+carte-de-la-gamelle;C5;1;10n;céramique X7R;50 V;C_0603_1608Metric;dessus
+carte-de-la-gamelle;D1;1;SMF5.0A;Littelfuse SMF5.0A;5 V;D_SMF;dessus
+carte-de-la-gamelle;D2;1;PESD5V0S1BA;Nexperia PESD5V0S1BA;5 V;D_SOD-323;dessus
+carte-de-la-gamelle;D3;1;LED verte (charge);;;LED_0603_1608Metric;dessus
+carte-de-la-gamelle;D4;1;LED rouge (défaut);;;LED_0603_1608Metric;dessus

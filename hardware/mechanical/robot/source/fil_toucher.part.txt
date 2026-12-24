@@ -1,0 +1,9 @@
+partdown 2
+part "Fil de caresse" {
+  material "TPU 95A"
+  color "#3a9d5d"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[8, 0, 261.9], [10, -0.5, 261.2], [11.5, -2, 260.6], [12, -5, 260.5], [11.5, -8, 260.5], [5, -15, 260.4], [1, -20.9, 259.2], [-1, -21.9, 258.6], [-3, -21.9, 258.5], [-5, -20, 259]], d: 1)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

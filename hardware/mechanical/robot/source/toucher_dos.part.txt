@@ -1,0 +1,11 @@
+partdown 2
+part "Capteur tactile du dos" {
+  material "Copper"
+  color "#d98a4a"
+  bought
+  // rough: pastille de cuivre collée sous la coque
+  frame back = place(origin: [0, 52.4, 165.8], z: [0, 0.925, 0.38], x: [1, 0, 0])
+  sketch pad_plan on back { pad = circle(d: 20) }
+  pad = extrude(pad_plan, 0.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

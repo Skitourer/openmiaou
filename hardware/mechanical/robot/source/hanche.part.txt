@@ -1,0 +1,49 @@
+partdown 2
+part "Hanche de queue" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Berceau : il monte et descend, et porte le servo qui fait basculer la queue sur le côté
+  sketch drum_plan on yz { drum = (circle(d: 50, center: [50, 70]) - circle(d: 44.6, center: [50, 70])) & rect(40, 60, center: [70, 70]) }
+  drum = extrude(drum_plan, 78, both: true)
+  sketch disc_plan on yz(36) { disc = circle(d: 44.6, center: [50, 70]) + (circle(d: 50, center: [50, 70]) & rect(40, 60, center: [70, 70])) }
+  disc_r = extrude(disc_plan, 3)
+  sketch disc_plan_l on yz(-39) { disc = circle(d: 44.6, center: [50, 70]) + (circle(d: 50, center: [50, 70]) & rect(40, 60, center: [70, 70])) }
+  disc_l = extrude(disc_plan_l, 3)
+  // Platine et rails : le servo de bascule s'y visse par l'arrière
+  sketch pad_plan on yz(-36.5) { pad = circle(d: 45.5, center: [50, 70]) & (rect(5.95, 60, center: [70.225, 70])) }
+  pad = extrude(pad_plan, 73)
+  sketch rail_plan on yz(-36.5) { rails = circle(d: 45.5, center: [50, 70]) & (rect(28, 2.4, center: [60, 56.25])) }
+  rails = extrude(rail_plan, 73)
+  // Le rail du haut s'arrête avant la biellette
+  sketch top_rail_plan on yz(-36.5) { rail = circle(d: 45.5, center: [50, 70]) & rect(28, 2.4, center: [60, 83.75]) }
+  top_rail = extrude(top_rail_plan, 49.9)
+  // Butée à droite : le servo ne se loge que dans un sens
+  sketch stop_plan on yz(10.4) { stop = circle(d: 45.5, center: [50, 70]) & rect(22, 29, center: [58, 70]) }
+  stop = extrude(stop_plan, 3)
+  // Trois vis M2 x 6, têtes noyées dans le berceau, et un creux pour l’étiquette du servo
+  sketch roll_screw_plan on xz(-60) { holes = circle(d: 2.4, center: [-29, 80.25]) + circle(d: 2.4, center: [-29, 59.75]) + circle(d: 2.4, center: [-8.3, 80.25]) }
+  roll_screws = cut(roll_screw_plan, depth: 25)
+  sketch roll_head_plan on xz(-70.2) { heads = circle(d: 4.6, center: [-29, 80.25]) + circle(d: 4.6, center: [-29, 59.75]) + circle(d: 4.6, center: [-8.3, 80.25]) }
+  roll_heads = cut(roll_head_plan, depth: 15)
+  // Paliers : la hanche tourne sur les deux axes du châssis
+  sketch pivot_plan on yz { pivot = circle(d: 8.3, center: [50, 70]) }
+  pivots = cut(pivot_plan, both: true, depth: 90)
+  // Attache de la biellette, vis et rondelle noyées dans le flanc droit
+  sketch lug_plan on yz(33.1) { lug = circle(d: 13, center: [58.947, 83.265]) }
+  lug = extrude(lug_plan, 3)
+  sketch lug_bore_plan on yz(45) { bore = circle(d: 6.8, center: [58.947, 83.265]) }
+  lug_bore = cut(lug_bore_plan, depth: 14)
+  sketch lug_recess_plan on yz(45) { recess = circle(d: 9.8, center: [58.947, 83.265]) }
+  lug_recess = cut(lug_recess_plan, depth: 8.6)
+  // Passage de l'axe de la queue
+  sketch bore_plan on xz(-60) { bore = circle(d: 21.6, center: [0, 70]) }
+  bore = cut(bore_plan, depth: 25)
+  sketch label_plan on xz(-60) { label = rect(27, 15, center: [-21.6, 70]) }
+  label = cut(label_plan, depth: 8.7)
+  frame hip = place(origin: [0, 50, 70], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll = place(origin: [0, 50, 70], z: [0, 1, 0], x: [1, 0, 0])
+  frame roll_servo = place(origin: [0, 50, 70], z: [0, 1, 0], x: [-1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

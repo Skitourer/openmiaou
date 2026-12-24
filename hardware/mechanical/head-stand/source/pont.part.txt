@@ -1,0 +1,46 @@
+partdown 2
+part "Pont du socle" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Mêmes trous que le pont du robot : le Pi et l'étagère passeront de l'un à l'autre
+  sketch deck_plan on xy(102) { deck = circle(d: 134) - rect(80, 40, center: [0, 67]) }
+  deck = extrude(deck_plan, 3.6)
+  // Plots du Raspberry Pi, vis M2,5
+  sketch pi_plan on xy(105) { plots = circle(d: 6, center: [39, 30]) + circle(d: 6, center: [39, -19]) + circle(d: 6, center: [-19, 30]) + circle(d: 6, center: [-19, -19]) }
+  pi_plots = extrude(pi_plan, 2.6)
+  sketch pi_hole_plan on xy(120) { holes = circle(d: 2.1, center: [39, 30]) + circle(d: 2.1, center: [39, -19]) + circle(d: 2.1, center: [-19, 30]) + circle(d: 2.1, center: [-19, -19]) }
+  pi_holes = cut(pi_hole_plan)
+  sketch post_plan on xy(120) { holes = circle(d: 3.4, center: [21, 37]) + circle(d: 3.4, center: [-21, 37]) + circle(d: 3.4, center: [25, -28.5]) + circle(d: 3.4, center: [-25, -28.5]) + circle(d: 3.4, center: [50, -25]) + circle(d: 3.4, center: [-50, -25]) + circle(d: 3.4, center: [50, 25]) + circle(d: 3.4, center: [-50, 32]) }
+  post_holes = cut(post_plan)
+  // Fraisures sous le pont : mêmes vis fraisées d'entretoises que sur le robot
+  sketch sink_plan_1 on xz(28.5) { cone = polygon([[25, 101.6], [28.4, 101.6], [28.4, 102], [26.7, 103.7], [25, 103.7]]) }
+  sink_1 = cut(sink_plan_1, axis: y, at: 25)
+  sketch sink_plan_2 on xz(-37) { cone = polygon([[21, 101.6], [24.4, 101.6], [24.4, 102], [22.7, 103.7], [21, 103.7]]) }
+  sink_2 = cut(sink_plan_2, axis: y, at: 21)
+  sketch sink_plan_3 on xz(-37) { cone = polygon([[-21, 101.6], [-17.6, 101.6], [-17.6, 102], [-19.3, 103.7], [-21, 103.7]]) }
+  sink_3 = cut(sink_plan_3, axis: y, at: -21)
+  sketch sink_plan_4 on xz(28.5) { cone = polygon([[-25, 101.6], [-21.6, 101.6], [-21.6, 102], [-23.3, 103.7], [-25, 103.7]]) }
+  sink_4 = cut(sink_plan_4, axis: y, at: -25)
+  // Support du haut-parleur : son cadre descend dans deux glissières, une barrette et deux vis M2,5 x 10 le ferment par le dessus
+  sketch rail_plan on xy(105.5) { rails = rect(7, 8, center: [21.5, -51.4]) + rect(7, 8, center: [-21.5, -51.4]) + rect(48, 8, center: [0, -51.4]) }
+  rails = extrude(rail_plan, 32.80)
+  sketch window_plan on xz(58) { window = rect(36.6, 26, center: [0, 124]) + rect(36.6, 30, center: [0, 138]) }
+  window = cut(window_plan, depth: 20)
+  sketch slot_plan on xy(148.30) { slot = rect(40.6, 3.1, center: [0, -51.7]) }
+  slot = cut(slot_plan, depth: 38.65)
+  sketch stop_plan on xy(148.30) { stops = circle(d: 2.1, center: [22.2, -51.7]) + circle(d: 2.1, center: [-22.2, -51.7]) }
+  stops = cut(stop_plan, depth: 18)
+  // Passages de colliers pour les câbles
+  sketch tie_plan on xy(120) { ties = rect(1.8, 4.5, center: [10.6, -30]) + rect(1.8, 4.5, center: [14, -30]) + rect(1.8, 4.5, center: [-10.6, -30]) + rect(1.8, 4.5, center: [-14, -30]) }
+  cable_ties = cut(tie_plan)
+  // Passage des fils vers le bas
+  sketch wire_plan on xy(120) { wires = rect(16, 9, center: [0, -30], corner: 2) + rect(9, 24, center: [-54, 3], corner: 2) }
+  wires = cut(wire_plan)
+  // Détrompeur : ce plot gêne les prises USB si le Pi est posé à l'envers
+  sketch pi_key_plan on xy(105) { key = circle(d: 4, center: [45.7, 20]) }
+  pi_key = extrude(pi_key_plan, 10)
+  frame pan_axis = place(origin: [0, 0, 195], z: [0, 0, 1], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

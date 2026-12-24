@@ -1,0 +1,11 @@
+partdown 2
+part "Insert laiton M3" {
+  material "Brass"
+  color "#d8a93a"
+  bought
+  designation "Insert à chaud M3, 5,7 mm de long"
+  // Posé au fer dans un trou de 4 mm, au ras de la face
+  sketch ring_plan on xy(-5.7) { ring = circle(d: 3.96) - circle(d: 2.6) }
+  ring = extrude(ring_plan, 5.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

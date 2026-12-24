@@ -1,0 +1,13 @@
+partdown 2
+part "Adaptateur de bus servo" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 20 g
+  color "#3fb7a8"
+  bought
+  // rough: carte 42 x 33 mm, prise ronde 5,5 x 2,1
+  sketch board_plan on xy(85) { board = rect(42, 33, center: [0, 46.5], corner: 2) - circle(d: 2.5, center: [18.5, 32.5]) - circle(d: 2.5, center: [-18.5, 32.5]) - circle(d: 2.5, center: [18.5, 60.5]) - circle(d: 2.5, center: [-18.5, 60.5]) }
+  board = extrude(board_plan, 1.6)
+  sketch jack_plan on xy(86.6) { jack = rect(9, 14, center: [-8, 57]) }
+  jack = extrude(jack_plan, 11)
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

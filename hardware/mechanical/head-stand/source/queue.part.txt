@@ -1,0 +1,59 @@
+partdown 2
+part "Queue" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param tip: count = 0 in 0..1 "0 : base, 1 : bout"
+
+  // Grande queue de chat : béquille au repos, bras de levier quand elle bascule sur le côté
+  tail = sculpt([
+    limb([[0, 84, 70], [0, 93, 70], [0, 103, 65], [0, 110.5, 52], [0, 115.5, 33], [0, 123, 16.5], [0, 139, 18.5], [0, 153, 37], [0, 163.5, 75], [0, 158, 124], [0, 157, 170], [0, 162, 230], [0, 184, 290]], d: [27, 27, 27, 27.5, 27.5, 27, 26, 25, 23, 21, 20.5, 19, 17], blend: 5),
+    slab(circle(d: 27), 12, on: xy, round: 1, at: [0, 125, 7.5], blend: 4)
+  ], blend: 5, detail: 0.7)
+  // Épaulement plat : il vient toucher le bord du moyeu, 0,3 mm de jeu
+  sketch root_plan on yz { clear = rect(60, 300, center: [60.3, 100]) }
+  root = cut(root_plan)
+  // Tenon en D, 0,3 mm de jeu tout autour, bout aminci pour le guider
+  sketch spigot_plan on xz(-94) { spigot = circle(d: 18.4, center: [0, 70]) & rect(30, 30, center: [0, 62.1]) }
+  spigot = extrude(spigot_plan, 14.2)
+  sketch tip_guide_plan on xz(-80) { guide = circle(d: 16.6, center: [0, 70]) & rect(30, 30, center: [0, 61.2]) }
+  tip_guide = extrude(tip_guide_plan, 2)
+  // Deux méplats : les inserts entrent droit
+  sketch flat_plan on yz(20) { flat = circle(d: 6.4, center: [84, 70]) }
+  flat_r = cut(flat_plan, depth: 11.4)
+  sketch flat_plan_l on yz(-8.6) { flat = circle(d: 6.4, center: [84, 70]) }
+  flat_l = cut(flat_plan_l, depth: 11.4)
+  // Inserts M3 des deux vis de côté
+  sketch insert_plan on yz(9.4) { hole = circle(d: 4, center: [84, 70]) }
+  insert_r = cut(insert_plan, depth: 6.7)
+  sketch insert_plan_l on yz(-2.7) { hole = circle(d: 4, center: [84, 70]) }
+  insert_l = cut(insert_plan_l, depth: 6.7)
+  // Méplat du patin
+  sketch pad_plan on xy(2) { flat = circle(d: 90, center: [0, 125]) }
+  pad_seat = cut(pad_plan, depth: 20)
+  // Centrage du patin, puis insert M3 : la vis monte à travers le patin
+  sketch pad_hole_plan on xy(5.3) { centre = circle(d: 10.6, center: [0, 125]) }
+  pad_hole = cut(pad_hole_plan, depth: 10)
+  sketch pad_insert_plan on xy(12.8) { hole = circle(d: 4, center: [0, 125]) }
+  pad_insert = cut(pad_insert_plan, depth: 10)
+  // Séparation du bout, pour imprimer la queue en deux
+  sketch tip_plan on yz { side = polygon([[0, [400, -100][tip]], [250, [400, -100][tip]], [250, 110], [0, 110]]) }
+  tip_cut = cut(tip_plan)
+  // Emmanchement du bout : tenon à méplat de 18 mm dans la base, 0,3 mm de jeu, une vis M3 x 8 de chaque côté
+  sketch tip_socket_plan on xy([110, 310][tip]) { socket = circle(d: 12.6, center: [0, 161]) & rect(30, 30, center: [0, 150.7]) }
+  tip_socket = cut(tip_socket_plan, depth: 18.5)
+  sketch tip_tenon_plan on xy([80, 92][tip]) { tenon = circle(d: [6, 12][tip], center: [0, 161]) & rect(30, 30, center: [0, 150.4]) }
+  tip_tenon = extrude(tip_tenon_plan, [2, 20][tip])
+  sketch tip_screw_plan on yz([40, 7][tip]) { right = circle(d: [3.4, 4][tip], center: [161, 104]) }
+  tip_screw = cut(tip_screw_plan, depth: [40, 7.7][tip])
+  sketch tip_screw_plan_l on yz([0, 0.7][tip]) { left = circle(d: [3.4, 4][tip], center: [161, 97]) }
+  tip_screw_l = cut(tip_screw_plan_l, depth: [40, 7.7][tip])
+  sketch tip_head_plan on yz([40, 60][tip]) { head = circle(d: 6.4, center: [161, 104]) }
+  tip_head = cut(tip_head_plan, depth: [32.2, 1][tip])
+  sketch tip_head_plan_l on yz([-7.8, -60][tip]) { head = circle(d: 6.4, center: [161, 97]) }
+  tip_head_l = cut(tip_head_plan_l, depth: [32, 1][tip])
+
+  frame roll = place(origin: [0, 50, 70], z: [0, 1, 0], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,56 @@
+partdown 2
+part "Cou" {
+  material "PETG"
+  color "#5b5e66"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Calotte centrée sur l'axe d'inclinaison : la tête pivote autour sans ouvrir de fente
+  let r_out = 49
+  let r_in = 46.2
+  sketch half on xz { cup = path([0, 154], line([11.5, 154]), line([11.5, 163.5]), line([24, 163.5]), line([24, 216 - sqrt(r_out * r_out - 576)]), arc([sqrt(r_out * r_out - 196), 230], center: [0, 216], way: ccw), line([sqrt(r_in * r_in - 196), 230]), arc([21.5, 216 - sqrt(r_in * r_in - 462.25)], center: [0, 216], way: cw), line([21.5, 167.5]), line([0, 167.5])) }
+  cup = revolve(half, axis: y)
+  // Passage des câbles vers la tête, devant le servo
+  sketch cable_plan on xy(180) { slot = rect(18, 7.5, center: [0, -16.4], corner: 3) }
+  cable = cut(cable_plan, depth: 20)
+  // Encoche au bord : la nappe et les fils passent dans la tête
+  sketch lip_plan on xz(70) { lip = rect(19, 36, center: [0, 237], corner: 2) }
+  lip = cut(lip_plan, depth: 50)
+  // Bord relevé devant : il ferme la gorge quand le chat lève la tête de 40°
+  sketch rim_plan on yz { above = polygon([[-24.3, 209], [-70, 247.4], [-70, 300], [70, 300], [70, 209]]) }
+  rim = cut(rim_plan)
+  // Place pour les servos d'oreilles, qui descendent quand la tête se lève
+  sketch ear_room_plan on xy(260) { room = rect(34, 66, center: [48, 38]) + rect(34, 66, center: [-48, 38]) }
+  ear_room = cut(ear_room_plan, depth: 61)
+  // Montants du servo d'inclinaison
+  sketch post_plan on xy(166.5) { post = rect(30, 4, center: [0, 15]) }
+  post = extrude(post_plan, 55.5)
+  // Quatre blocs pris dans la calotte : le servo de tête s'y visse par les flancs, 2 vis M2 de chaque côté
+  sketch block_plan on yz(17.3) { blocks = rect(5.5, 27.5, center: [10.25, 177.25]) + rect(5.5, 27.5, center: [-10.25, 177.25]) }
+  blocks_r = extrude(block_plan, 14)
+  sketch block_plan_l on yz(-28.7) { blocks = rect(5.5, 22.3, center: [10.25, 174.65]) + rect(5.5, 22.3, center: [-10.25, 174.65]) }
+  blocks_l = extrude(block_plan_l, 14)
+  inside_only = cut(where: [x * x + y * y + (z - 216) * (z - 216) - 48.9 * 48.9 > 0, x * x + y * y - 23.95 * 23.95 > 0], detail: 0.6)
+  sketch side_plan on yz(45) { holes = circle(d: 2.4, center: [10.25, 187]) + circle(d: 2.4, center: [-10.25, 187]) }
+  side_r = cut(side_plan, depth: 45)
+  sketch side_plan_l on yz { holes = circle(d: 2.4, center: [10.25, 183.2]) + circle(d: 2.4, center: [-10.25, 183.2]) }
+  side_l = cut(side_plan_l, depth: 45)
+  sketch side_well_plan on yz(60.3) { wells = circle(d: 5, center: [10.25, 187]) + circle(d: 5, center: [-10.25, 187]) }
+  side_wells_r = cut(side_well_plan, depth: 40)
+  sketch side_well_plan_l on yz(-17.6) { wells = circle(d: 5, center: [10.25, 183.2]) + circle(d: 5, center: [-10.25, 183.2]) }
+  side_wells_l = cut(side_well_plan_l, depth: 40)
+  // Encoches au bord : la clé atteint les vis basses de l'étrier
+  sketch key_plan on yz(66) { notch = rect(17.5, 12, center: [0, 213.4], corner: 3) }
+  key_r = cut(key_plan, depth: 32)
+  sketch key_plan_l on yz(-34) { notch = rect(17.5, 12, center: [0, 213.4], corner: 3) }
+  key_l = cut(key_plan_l, depth: 26)
+  // Palonnier du servo de cou : 4 vis M3 x 6 par le dessus, creux pour sa vis centrale
+  sketch pan_plan on xy(190) { holes = circle(d: 3.4, center: [4.95, 4.95]) + circle(d: 3.4, center: [-4.95, 4.95]) + circle(d: 3.4, center: [4.95, -4.95]) + circle(d: 3.4, center: [-4.95, -4.95]) }
+  pan_holes = cut(pan_plan, depth: 40)
+  sketch pan_well_plan on xy(167.6) { wells = circle(d: 6.4, center: [4.95, 4.95]) + circle(d: 6.4, center: [-4.95, 4.95]) + circle(d: 6.4, center: [4.95, -4.95]) + circle(d: 6.4, center: [-4.95, -4.95]) }
+  pan_wells = cut(pan_well_plan, depth: 9.6)
+  sketch pan_head_plan on xy(156.2) { head = circle(d: 6.4) }
+  pan_head = cut(pan_head_plan, depth: 5)
+  frame pan = place(origin: [0, 0, 162.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt = place(origin: [0, 0, 216], z: [1, 0, 0], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

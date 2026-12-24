@@ -1,0 +1,10 @@
+partdown 2
+part "Connecteur du cou" {
+  material "ABS"
+  color "#e9e4d6"
+  bought
+  // Débrancher ici libère la tête, avec la nappe de la caméra
+  sketch p on xy(128.8) { p = rect(8, 16, center: [-24, 0], corner: 1) }
+  plug = extrude(p, 7)
+  frame home = place(origin: [0, 0, -35], z: [0, 0, 1])
+}

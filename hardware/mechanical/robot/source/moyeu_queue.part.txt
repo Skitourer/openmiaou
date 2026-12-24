@@ -1,0 +1,32 @@
+partdown 2
+part "Moyeu de queue" {
+  material "PETG"
+  color "#d9cfbd"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  // Vissé au servo de bascule, tournevis tout droit ; la queue s'emboîte dedans
+  sketch hub_plan on xz(-77) { hub = circle(d: 20, center: [0, 70]) }
+  hub = extrude(hub_plan, 6.95)
+  sketch cup_plan on xz(-90) { cup = circle(d: 27, center: [0, 70]) }
+  cup = extrude(cup_plan, 14.3)
+  // Logement en D : la queue n'entre que dans un sens
+  sketch socket_plan on xz(-77.6) { socket = circle(d: 19, center: [0, 70]) & rect(30, 30, center: [0, 62.4]) }
+  socket = cut(socket_plan, depth: 30)
+  // Entrée évasée : le tenon se centre tout seul
+  sketch mouth_plan on xz(-88.8) { mouth = circle(d: 21, center: [0, 70]) & rect(30, 30, center: [0, 63.4]) }
+  mouth = cut(mouth_plan, depth: 10)
+  sketch horn_plan on xz(-60) { holes = circle(d: 3.4, center: [4.95, 74.95]) + circle(d: 3.4, center: [-4.95, 74.95]) + circle(d: 3.4, center: [4.95, 65.05]) + circle(d: 3.4, center: [-4.95, 65.05]) }
+  horn_holes = cut(horn_plan, depth: 60)
+  sketch well_plan on xz(-74.1) { wells = circle(d: 6.4, center: [4.95, 74.95]) + circle(d: 6.4, center: [-4.95, 74.95]) + circle(d: 6.4, center: [4.95, 65.05]) + circle(d: 6.4, center: [-4.95, 65.05]) }
+  wells = cut(well_plan, depth: 60)
+  sketch head_plan on xz(-67.3) { head = circle(d: 6.4, center: [0, 70]) }
+  head = cut(head_plan, depth: 5)
+  // Une vis M3 x 8 de chaque côté bloque la queue
+  sketch side_plan on yz(30) { side = circle(d: 3.4, center: [84, 70]) }
+  side = cut(side_plan, depth: 60)
+  sketch side_head_plan on yz(30) { side = circle(d: 6.4, center: [84, 70]) }
+  side_head_r = cut(side_head_plan, depth: 18.5)
+  sketch side_head_plan_l on yz(-11.5) { side = circle(d: 6.4, center: [84, 70]) }
+  side_head_l = cut(side_head_plan_l, depth: 18.5)
+  frame roll = place(origin: [0, 50, 70], z: [0, 1, 0], x: [1, 0, 0])
+}

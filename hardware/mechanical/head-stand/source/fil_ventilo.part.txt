@@ -1,0 +1,9 @@
+partdown 2
+part "Fil du ventilateur" {
+  material "TPU 95A"
+  color "#c93a3a"
+  bought
+  // rough: trajet du câble
+  run = sculpt([limb([[30.5, 4, 140.5], [30.5, 4.2, 144], [30.4, 6.6, 148], [32.9, 9.9, 152], [33.9, 10.9, 154], [34, 10.9, 159], [33.5, 8.7, 161]], d: 1.4)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

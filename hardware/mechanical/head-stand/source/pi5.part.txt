@@ -1,0 +1,27 @@
+partdown 2
+part "Raspberry Pi 5" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 50 g
+  color "#4fa36b"
+  bought
+  // rough: carte, prises USB et réseau, ventilateur ; hauteurs à relever sur la carte reçue
+  sketch board_plan on xy(107.6) { board = rect(85, 56, center: [0, 5.5], corner: 3) - circle(d: 2.7, center: [39, 30]) - circle(d: 2.7, center: [39, -19]) - circle(d: 2.7, center: [-19, 30]) - circle(d: 2.7, center: [-19, -19]) }
+  board = extrude(board_plan, 1.6)
+  sketch port_plan on xy(109.2) { ports = rect(21, 15, center: [-35, -12.3]) + rect(17.5, 13.5, center: [-36.75, 5.7]) + rect(17.5, 13.5, center: [-36.75, 23.7]) }
+  ports = extrude(port_plan, 16)
+  color ports "#c8ccd4"
+  sketch usb_plan on xy(109.2) { usb = rect(9, 7.4, center: [31.3, 31]) }
+  usb = extrude(usb_plan, 3.2)
+  color usb "#c8ccd4"
+  sketch cooler_plan on xy(109.2) { cooler = rect(38, 40, center: [2, 5.5], corner: 2) - rect(16, 16, center: [-10, 20]) }
+  cooler = extrude(cooler_plan, 11.5)
+  color cooler "#7d8390"
+  // Barrette GPIO et les deux connecteurs de caméra
+  sketch gpio_plan on xy(109.2) { gpio = rect(50.8, 5, center: [10, -19]) }
+  gpio = extrude(gpio_plan, 8.5)
+  color gpio "#2a2d35"
+  sketch csi_plan on xy(109.2) { csi = rect(3, 14, center: [-11, 21]) + rect(3, 14, center: [-4.6, 21]) }
+  csi = extrude(csi_plan, 2.6)
+  color csi "#e9e4d6"
+  frame home = place(origin: [0, 0, -10], z: [0, 0, 1])
+}

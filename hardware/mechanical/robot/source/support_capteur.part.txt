@@ -1,0 +1,27 @@
+partdown 2
+part "Support du capteur de distance" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Il partage les deux vis M3 du support du haut-parleur ; la carte se visse par l'avant sur deux plots
+  sketch plate_plan on xz(47.8) { plate = rect(80, 4, center: [0, 110.6]) + rect(19, 25, center: [0, 100.1], corner: 1.5) }
+  plate = extrude(plate_plan, 2.4)
+  sketch tab_plan on xy(108.6) { tabs = rect(9, 14, center: [35.5, -43.2]) + rect(9, 14, center: [-35.5, -43.2]) }
+  tabs = extrude(tab_plan, 2)
+  sketch hole_plan on xy(130) { holes = circle(d: 3.4, center: [36, -40.4]) + circle(d: 3.4, center: [-36, -40.4]) }
+  holes = cut(hole_plan)
+  sketch well_plan on xy(130) { wells = circle(d: 6.4, center: [36, -40.4]) + circle(d: 6.4, center: [-36, -40.4]) }
+  wells = cut(well_plan, depth: 19.4)
+  sketch post_plan on xz(50.2) { posts = circle(d: 5, center: [6.35, 96.6]) + circle(d: 5, center: [-6.35, 96.6]) + rect(6, 2.5, center: [0, 92.6]) }
+  posts = extrude(post_plan, 5)
+  sketch pilot_plan on xz(60) { pilots = circle(d: 1.7, center: [6.35, 96.6]) + circle(d: 1.7, center: [-6.35, 96.6]) }
+  pilots = cut(pilot_plan, depth: 20)
+  // Fentes du collier qui retient le câble
+  sketch tie_plan on xz(60) { ties = rect(1.8, 4.5, center: [-7.4, 91]) + rect(1.8, 4.5, center: [-4.2, 91]) }
+  ties = cut(tie_plan, depth: 20)
+  // Reste à 0,4 mm de l'intérieur du poitrail
+  sketch room_half on xz(-10.5) { room = path([0, 26.3], line([42.2, 26.3]), spline([[62.3, 43.9], [71.7, 86.2], [64.8, 132], [51.4, 172.1], [38.4, 192]]), line([0, 192])) }
+  room = cut(room_half, axis: y, outside: true)
+  frame home = place(origin: [0, 10.5, -10], z: [0, 0, 1])
+}

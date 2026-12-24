@@ -1,0 +1,18 @@
+partdown 2
+part "Caméra (Raspberry Pi Camera Module 3)" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 4 g
+  color "#2f7d4f"
+  bought
+  // Carte 25 x 24 mm, objectif dans l'axe de la truffe
+  sketch board_plan on xz(50.9) { board = rect(25, 23.9, center: [0, 203.6], corner: 2) - circle(d: 2.2, center: [10.5, 206]) - circle(d: 2.2, center: [10.5, 193.5]) - circle(d: 2.2, center: [-10.5, 206]) - circle(d: 2.2, center: [-10.5, 193.5]) }
+  board = extrude(board_plan, 1.1)
+  // rough: bloc de l'objectif
+  sketch lens_plan on xz(52) { lens = rect(8.5, 8.5, center: [0, 206]) }
+  lens = extrude(lens_plan, 7.6)
+  color lens "#2a2d35"
+  // Connecteur de la nappe, au dos en haut (image retournée par le logiciel)
+  sketch plug_plan on xz(48.1) { plug = rect(21, 5.5, center: [0, 212.2]) }
+  plug = extrude(plug_plan, 2.8)
+  frame home = place(origin: [0, 11, 1.7], z: [0, 0, 1])
+}

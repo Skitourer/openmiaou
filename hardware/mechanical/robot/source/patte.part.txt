@@ -1,0 +1,33 @@
+partdown 2
+part "Patte avant motorisée" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Patte qui repousse le sol pour relever le chat, et qui limite la bascule vers l'avant
+  leg = sculpt([
+    slab(circle(d: 34), 11, on: yz, round: 3, at: [62, -37, 100]),
+    limb([[62, -39, 95.5], [62, -66, 64], [60, -88, 34]], d: [[11, 29, 29], [11, 24, 24], [14, 22, 22]], blend: 4),
+    ball([56, -96, 25.5], d: [26, 41, 22], blend: 6),
+    cut(limb([[51.5, -120, 23], [51.5, -112, 32], [51.5, -99, 39]], d: 2.4), blend: 0.6),
+    cut(limb([[60, -120, 23], [60, -112, 32], [60, -99, 39]], d: 2.4), blend: 0.6)
+  ], blend: 4, detail: 0.7)
+  // Semelle plate
+  sketch sole_plan on xy(16) { sole = rect(200, 300) }
+  sole = cut(sole_plan, depth: 30)
+  // Jeu avec la roue et la cloison de l'épaule
+  sketch wheel_side on yz(100) { side = rect(400, 400) }
+  wheel_gap = cut(wheel_side, depth: 32.3)
+  sketch hub_side on yz(56.8) { hub = circle(d: 62, center: [-37, 100]) }
+  hub_gap = cut(hub_side, depth: 30)
+  // Moyeu vissé sur le palonnier : 3 vis M3 x 6 au fond de puits, creux pour la vis centrale
+  sketch hub_plan on yz(55) { hub = circle(d: 20, center: [-37, 100]) }
+  hub = extrude(hub_plan, 4)
+  sketch horn_plan on yz(80) { holes = circle(d: 3.4, center: [-32.05, 104.95]) + circle(d: 3.4, center: [-41.95, 104.95]) + circle(d: 3.4, center: [-41.95, 95.05]) }
+  horn_holes = cut(horn_plan, depth: 30)
+  sketch well_plan on yz(89) { wells = circle(d: 6.4, center: [-32.05, 104.95]) + circle(d: 6.4, center: [-41.95, 104.95]) + circle(d: 6.4, center: [-41.95, 95.05]) }
+  wells = cut(well_plan, depth: 30)
+  sketch head_plan on yz(57.2) { head = circle(d: 6.4, center: [-37, 100]) }
+  head = cut(head_plan, depth: 5)
+  frame shoulder = place(origin: [0, -37, 100], z: [1, 0, 0], x: [0, 1, 0])
+}

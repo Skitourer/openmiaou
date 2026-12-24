@@ -1,0 +1,20 @@
+partdown 2
+part "Conduit du ventilateur" {
+  material "PETG"
+  color "#b9bec8"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Il mène l'air jusqu'à la grille de la coque et serre le ventilateur : 3 vis M3 x 16
+  sketch flange_plan on yz(39.5) { flange = rect(30, 30, center: [-6.5, 139], corner: 3) - circle(d: 27, center: [-6.5, 139]) }
+  flange = extrude(flange_plan, 2)
+  sketch wall_plan on yz(41.5) { wall = rect(30, 30, center: [-6.5, 139], corner: 3) - rect(26.8, 26.8, center: [-6.5, 139], corner: 1) }
+  wall = extrude(wall_plan, 19)
+  sketch well_plan on yz(80) { wells = circle(d: 6.4, center: [-18.5, 127]) + circle(d: 6.4, center: [-18.5, 151]) + circle(d: 6.4, center: [5.5, 151]) }
+  wells = cut(well_plan, depth: 38.5)
+  sketch hole_plan on yz(80) { holes = circle(d: 3.4, center: [-18.5, 127]) + circle(d: 3.4, center: [-18.5, 151]) + circle(d: 3.4, center: [5.5, 151]) }
+  holes = cut(hole_plan, depth: 41)
+  // Reste à 0,6 mm de l'intérieur des coques
+  sketch room_half on xz { room = path([0, 6.3], line([42, 6.3]), spline([[62.1, 23.9], [71.5, 66.2], [64.6, 112], [51.2, 152.1], [38.2, 172]]), line([0, 172])) }
+  room = cut(room_half, axis: y, outside: true)
+  frame home = place(origin: [0, 0, -30], z: [0, 0, 1])
+}

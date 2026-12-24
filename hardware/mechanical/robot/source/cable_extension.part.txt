@@ -1,0 +1,9 @@
+partdown 2
+part "Réglette vers la carte d'extension (V2, 4 fils)" {
+  material "TPU 95A"
+  color "#3fb7a8"
+  bought
+  // rough: trajet du câble, posé seulement avec la carte d'extension
+  run = sculpt([limb([[38, -12, 136.5], [38.2, -11, 141], [38.6, -4, 145], [38.6, 6, 147], [38, 12.5, 150], [36, 15, 157], [34, 16.5, 166], [32, 17, 172], [28.5, 17, 174], [25, 17, 174]], d: 1.8)], detail: 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
