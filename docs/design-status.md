@@ -23,7 +23,7 @@ Everything comes from calculations and simulations: nothing has been measured on
 | S4 | Ceiling of 4 km/h set | The setting in software |
 | S5 | Wheels cut off by the board when the charger is connected | Lift and stall detection, in software |
 | S7 | 7.5 A fuse proposed close to the battery | The battery model with its protection, and validation of the fuse |
-| S9 | Rules written: nothing to the internet, "guest" mode | The software |
+| S9 | "Guest" and sleep modes in the [head software](head-software.md), in simulation | Cutting the real camera and microphone |
 
 ## To be tested on the real parts
 
@@ -42,7 +42,7 @@ Everything comes from calculations and simulations: nothing has been measured on
 | No. | What was checked |
 | --- | --- |
 | R2 | 35 cm high, everything scaled up, same proportions |
-| R3, R4, R5 | Wheels, camera, voice, Wi-Fi and moving head in place; the software remains to be written |
+| R3, R4, R5 | Wheels, camera, voice, Wi-Fi and moving head in place; gaze and cat sounds [in simulation](head-software.md), the rest of the software remains to be written |
 | R8, R9, R10 | Three steps kept, parts sized for the MK3S, nothing ordered or printed |
 | M1, M3, M4 | Load-bearing skeleton, side cheeks near the wheels, planned fit clearances |
 | M7, M8, M9 | Distance sensor mounted, spaces reserved, buttons on the back. The expansion board mount is drawn, to be checked with the real board |

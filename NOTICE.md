@@ -10,4 +10,9 @@
   shapes drawn from manufacturer dimensions. Names and trademarks belong to their owners;
   no affiliation is implied.
 - **Standards**: safety documents cite EN, IEC and IPC standards without reproducing them.
+- **Robot's voice**: the recorded phrases in `software/brain/src/openmiaou/recordings` were made
+  with the "siwis" voice of [Piper](https://huggingface.co/rhasspy/piper-voices), then raised in
+  pitch. The voice comes from the
+  [SIWIS corpus](https://datashare.is.ed.ac.uk/handle/10283/2353) (CC BY 4.0). Neither Piper
+  (GPL-3.0) nor the voice model is included.
 - **three.js** (MIT) is downloaded by the video tool and is not included.

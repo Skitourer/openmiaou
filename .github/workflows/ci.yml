@@ -21,3 +21,43 @@ jobs:
         run: python3 scripts/check_private_data.py
       - name: Test the private data check
         run: python3 -m unittest discover -s scripts
+
+  brain:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: software/brain
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install uv
+        run: pipx install uv==0.11.32
+      - name: Install the locked dependencies
+        run: uv sync --locked
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Lint and security rules
+        run: uv run ruff check .
+      - name: Types
+        run: uv run pyright
+      - name: Tests and coverage
+        run: uv run pytest
+      - name: Known vulnerabilities
+        run: |
+          uv export --quiet --locked --no-emit-project --output-file "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 --disable-pip --require-hashes -r "$RUNNER_TEMP/requirements.txt"
+
+  simulator-page:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: software/brain
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Format, types and tests
+        run: npm run check
+      - name: Known vulnerabilities
+        run: npm audit

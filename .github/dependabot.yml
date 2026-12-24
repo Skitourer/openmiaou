@@ -7,3 +7,17 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /software/brain
+    schedule:
+      interval: weekly
+    groups:
+      brain:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /software/brain
+    schedule:
+      interval: weekly
+    groups:
+      simulator-page:
+        patterns: ["*"]

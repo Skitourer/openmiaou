@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  touch-action: none;
+}
+
+p {
+  min-height: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+#phrase {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+
+button:active {
+  background: #2fb3a8;
+}

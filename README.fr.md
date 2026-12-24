@@ -25,7 +25,7 @@ maison et utilise des cartes électroniques sur mesure.
 | --- | --- |
 | Modèle 3D | Complet à 35 cm, contrôlé par simulation, rien d’imprimé |
 | Cartes électroniques | Six cartes dessinées, relecture qualifiée à faire, rien de fabriqué |
-| Logiciel | Pas encore écrit |
+| Logiciel | [Logiciel de la tête](docs/head-software.fr.md) en simulation : regard, émotions, sons de chat, modes de confidentialité. Rien ne tourne encore sur du vrai matériel |
 
 ## Contenu
 
@@ -34,6 +34,7 @@ maison et utilise des cartes électroniques sur mesure.
 | [hardware/mechanical](hardware/mechanical) | Modèle 3D du robot et de sa tête sur socle de bureau |
 | [hardware/electronics](hardware/electronics) | Fichiers KiCad, schémas, liste des composants et contrôles |
 | [docs](docs) | Exigences, sécurité, câblage, montage, tests et liste d’achat |
+| [software](software/brain) | Cerveau du robot et son simulateur |
 | [tools](tools) | Scripts des contrôles mécaniques, des calculs de température et des films de montage |
 
 Commencer par les [exigences](docs/requirements.fr.md) et le
@@ -41,7 +42,7 @@ Commencer par les [exigences](docs/requirements.fr.md) et le
 
 ## Licences
 
-- Code (`scripts`, `tools`, et les scripts de `hardware/electronics/generators` et
+- Code (`software`, `scripts`, `tools`, et les scripts de `hardware/electronics/generators` et
   `hardware/electronics/validation`) : [MIT](LICENSE)
 - Cartes et pièces 3D (reste de `hardware`) : [CERN-OHL-P-2.0](hardware/LICENSE)
 - Documentation (`docs` et les fichiers Markdown) : [CC BY 4.0](docs/LICENSE)

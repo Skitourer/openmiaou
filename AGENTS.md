@@ -260,5 +260,7 @@ approved. An approval covers the proposed action only.
 - **Privacy**: this repository is public. Nothing about the household: names, ages, home
   layout, network, absences, alarm settings. Household configuration stays in `.env`.
 - **Check**: `python scripts/check_private_data.py`; tests: `uvx pytest scripts`.
+- **Software**: `software/brain` (Python and simulator page), commands in
+  `docs/head-software.md`. Simulator port: 8765.
 - **Glossary**: carte maison = body board (front and rear halves); réglette = Pi header board;
   gamelle = charging dock; nappe = camera ribbon; socle = head stand; poitrail = chest shell.

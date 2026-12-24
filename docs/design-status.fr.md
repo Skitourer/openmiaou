@@ -23,7 +23,7 @@ Tout vient de calculs et de simulations : rien n’a été mesuré sur un vrai r
 | S4 | Plafond de 4 km/h fixé | Le réglage dans le logiciel |
 | S5 | Roues coupées par la carte quand le chargeur est branché | La détection de soulèvement et de blocage, dans le logiciel |
 | S7 | Fusible de 7,5 A proposé près de la batterie | Le modèle de batterie avec sa protection, et la validation du fusible |
-| S9 | Règles écrites : rien vers Internet, mode « invités » | Le logiciel |
+| S9 | Modes « invités » et sommeil dans le [logiciel de la tête](head-software.fr.md), en simulation | Couper la vraie caméra et le vrai micro |
 
 ## À essayer sur les vraies pièces
 
@@ -42,7 +42,7 @@ Tout vient de calculs et de simulations : rien n’a été mesuré sur un vrai r
 | N° | Ce qui a été vérifié |
 | --- | --- |
 | R2 | 35 cm de haut, tout agrandi, mêmes proportions |
-| R3, R4, R5 | Roues, caméra, voix, wifi et tête mobile en place ; le logiciel reste à écrire |
+| R3, R4, R5 | Roues, caméra, voix, wifi et tête mobile en place ; regard et sons de chat [en simulation](head-software.fr.md), le reste du logiciel est à écrire |
 | R8, R9, R10 | Trois étapes conservées, pièces à la taille de la MK3S, rien de commandé ni d’imprimé |
 | M1, M3, M4 | Squelette porteur, joues de flanc près des roues, jeux d’emboîtement prévus |
 | M7, M8, M9 | Capteur de distance monté, places réservées, boutons dans le dos. Le support de la carte d’extension est dessiné, à contrôler avec la vraie carte |

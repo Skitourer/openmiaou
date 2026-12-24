@@ -24,7 +24,7 @@ at you, show emotions and talk. Printable at home, with custom circuit boards.
 | --- | --- |
 | 3D model | Complete at 35 cm, checked by simulation, nothing printed |
 | Circuit boards | Six boards drawn, qualified review pending, nothing manufactured |
-| Software | Not written yet |
+| Software | [Head software](docs/head-software.md) running in simulation: gaze, emotions, cat sounds, privacy modes. Nothing runs on real hardware yet |
 
 ## Contents
 
@@ -33,6 +33,7 @@ at you, show emotions and talk. Printable at home, with custom circuit boards.
 | [hardware/mechanical](hardware/mechanical) | 3D model of the robot and of its head on a desk stand |
 | [hardware/electronics](hardware/electronics) | KiCad files, schematics, component list and checks |
 | [docs](docs) | Requirements, safety, wiring, assembly, tests and parts list |
+| [software](software/brain) | Brain of the robot and its simulator |
 | [tools](tools) | Scripts behind the mechanical checks, thermal estimates and assembly videos |
 
 Start with the [requirements](docs/requirements.md) and the
@@ -40,7 +41,7 @@ Start with the [requirements](docs/requirements.md) and the
 
 ## Licences
 
-- Code (`scripts`, `tools`, and the scripts in `hardware/electronics/generators` and
+- Code (`software`, `scripts`, `tools`, and the scripts in `hardware/electronics/generators` and
   `hardware/electronics/validation`): [MIT](LICENSE)
 - Boards and 3D parts (rest of `hardware`): [CERN-OHL-P-2.0](hardware/LICENSE)
 - Documentation (`docs` and the Markdown files): [CC BY 4.0](docs/LICENSE)

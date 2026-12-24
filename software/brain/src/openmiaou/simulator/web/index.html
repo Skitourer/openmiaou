@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenMiaou</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas id="scene" width="960" height="720" role="img"></canvas>
+      <p id="status" aria-live="polite"></p>
+      <p id="phrase" aria-live="polite"></p>
+      <p data-text="page.hint"></p>
+      <div class="buttons">
+        <button type="button" id="pet" data-text="page.pet"></button>
+        <button type="button" id="talk" data-text="page.talk"></button>
+        <button type="button" id="noise" data-text="page.noise"></button>
+        <button type="button" id="sleep"></button>
+        <button type="button" id="guest"></button>
+        <button type="button" id="sound" data-text="page.sound"></button>
+      </div>
+    </main>
+  </body>
+</html>
