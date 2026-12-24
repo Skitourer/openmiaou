@@ -15,6 +15,11 @@
   pitch. The voice comes from the
   [SIWIS corpus](https://datashare.is.ed.ac.uk/handle/10283/2353) (CC BY 4.0). Neither Piper
   (GPL-3.0) nor the voice model is included.
+- **Face detection model**: `software/brain/src/openmiaou/models` contains the unmodified YuNet model
+  from the [OpenCV Zoo](https://huggingface.co/opencv/face_detection_yunet) (MIT, copyright 2020
+  Shiqi Yu, licence next to the model).
+- **OpenCV** (Apache-2.0) and **NumPy** (BSD-3-Clause) are installed with the head software and are
+  not included.
 - **ESP-IDF** and the **esp_lcd_gc9a01** driver (Apache-2.0, Espressif) are downloaded when the head
   board program is built and are not included.
 - **three.js** (MIT) is downloaded by the video tool and is not included.

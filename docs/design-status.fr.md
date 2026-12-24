@@ -42,7 +42,7 @@ Tout vient de calculs et de simulations : rien n’a été mesuré sur un vrai r
 | N° | Ce qui a été vérifié |
 | --- | --- |
 | R2 | 35 cm de haut, tout agrandi, mêmes proportions |
-| R3, R4, R5 | Roues, caméra, voix, wifi et tête mobile en place ; regard et sons de chat [en simulation](head-software.fr.md), le reste du logiciel est à écrire |
+| R3, R4, R5 | Roues, caméra, voix, wifi et tête mobile en place ; regard, détection des visages et sons de chat [en simulation](head-software.fr.md), le reste du logiciel est à écrire |
 | R8, R9, R10 | Trois étapes conservées, pièces à la taille de la MK3S, rien de commandé ni d’imprimé |
 | M1, M3, M4 | Squelette porteur, joues de flanc près des roues, jeux d’emboîtement prévus |
 | M7, M8, M9 | Capteur de distance monté, places réservées, boutons dans le dos. Le support de la carte d’extension est dessiné, à contrôler avec la vraie carte |

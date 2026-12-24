@@ -5,8 +5,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-# This file and its test contain the forbidden patterns on purpose.
-SKIPPED = {"scripts/check_private_data.py", "scripts/test_check_private_data.py"}
+SKIPPED = {
+    # This file and its test contain the forbidden patterns on purpose.
+    "scripts/check_private_data.py",
+    "scripts/test_check_private_data.py",
+    # Licence of another project, to be kept word for word with the public address of its author.
+    "software/brain/src/openmiaou/models/LICENSE",
+}
 PATTERNS = {
     "absolute local path": re.compile(r"(?<![\w.])/(?:home|root|mnt|Users)/\w|[A-Z]:\\Users\\\w"),
     "e-mail address": re.compile(r"[\w.+-]+@(?!users\.noreply\.github\.com)[\w-]+\.[a-z]{2,}\b(?!\()"),
